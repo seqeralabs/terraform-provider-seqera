@@ -18,6 +18,15 @@ const (
 func (e SeqeraComputeCloudInstanceTypeSize) ToPointer() *SeqeraComputeCloudInstanceTypeSize {
 	return &e
 }
+
+// SeqeraComputeCloudInstanceTypeSizeValues returns every known SeqeraComputeCloudInstanceTypeSize value in schema order.
+func SeqeraComputeCloudInstanceTypeSizeValues() []SeqeraComputeCloudInstanceTypeSize {
+	return []SeqeraComputeCloudInstanceTypeSize{
+		SeqeraComputeCloudInstanceTypeSizeSmall,
+		SeqeraComputeCloudInstanceTypeSizeMedium,
+		SeqeraComputeCloudInstanceTypeSizeLarge,
+	}
+}
 func (e *SeqeraComputeCloudInstanceTypeSize) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -19,6 +19,13 @@ const (
 func (e TowerAgentCredentialProviderType) ToPointer() *TowerAgentCredentialProviderType {
 	return &e
 }
+
+// TowerAgentCredentialProviderTypeValues returns every known TowerAgentCredentialProviderType value in schema order.
+func TowerAgentCredentialProviderTypeValues() []TowerAgentCredentialProviderType {
+	return []TowerAgentCredentialProviderType{
+		TowerAgentCredentialProviderTypeTwAgent,
+	}
+}
 func (e *TowerAgentCredentialProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

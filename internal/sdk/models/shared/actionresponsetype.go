@@ -17,6 +17,14 @@ const (
 func (e ActionResponseType) ToPointer() *ActionResponseType {
 	return &e
 }
+
+// ActionResponseTypeValues returns every known ActionResponseType value in schema order.
+func ActionResponseTypeValues() []ActionResponseType {
+	return []ActionResponseType{
+		ActionResponseTypePipeline,
+		ActionResponseTypeAgent,
+	}
+}
 func (e *ActionResponseType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

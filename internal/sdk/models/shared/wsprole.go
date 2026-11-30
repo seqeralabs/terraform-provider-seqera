@@ -22,6 +22,19 @@ const (
 func (e WspRole) ToPointer() *WspRole {
 	return &e
 }
+
+// WspRoleValues returns every known WspRole value in schema order.
+func WspRoleValues() []WspRole {
+	return []WspRole{
+		WspRoleOwner,
+		WspRoleAdmin,
+		WspRoleMaintain,
+		WspRoleLaunch,
+		WspRoleConnect,
+		WspRoleView,
+		WspRoleProject,
+	}
+}
 func (e *WspRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

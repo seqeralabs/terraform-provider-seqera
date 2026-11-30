@@ -21,6 +21,18 @@ const (
 func (e Feature) ToPointer() *Feature {
 	return &e
 }
+
+// FeatureValues returns every known Feature value in schema order.
+func FeatureValues() []Feature {
+	return []Feature{
+		FeatureAmd,
+		FeatureArm,
+		FeatureSched,
+		FeatureGpu,
+		FeatureFpga,
+		FeatureNvme,
+	}
+}
 func (e *Feature) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

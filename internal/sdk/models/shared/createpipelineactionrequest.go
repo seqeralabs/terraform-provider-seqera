@@ -21,6 +21,17 @@ const (
 func (e CreatePipelineActionRequestSource) ToPointer() *CreatePipelineActionRequestSource {
 	return &e
 }
+
+// CreatePipelineActionRequestSourceValues returns every known CreatePipelineActionRequestSource value in schema order.
+func CreatePipelineActionRequestSourceValues() []CreatePipelineActionRequestSource {
+	return []CreatePipelineActionRequestSource{
+		CreatePipelineActionRequestSourceGithub,
+		CreatePipelineActionRequestSourceTower,
+		CreatePipelineActionRequestSourceBucket,
+		CreatePipelineActionRequestSourceCron,
+		CreatePipelineActionRequestSourcePipelineStatus,
+	}
+}
 func (e *CreatePipelineActionRequestSource) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -1,4 +1,4 @@
-speakeasyVersion: 1.811.0
+speakeasyVersion: 1.813.1
 sources:
     Seqera API:
         sourceNamespace: seqera-api
@@ -15,7 +15,7 @@ targets:
         sourceBlobDigest: sha256:468e3eea4021888d73520c7b9952e14c0f5b399679e86edc3c7072274610e577
 workflow:
     workflowVersion: 1.0.0
-    speakeasyVersion: 1.811.0
+    speakeasyVersion: 1.813.1
     sources:
         Seqera API:
             inputs:

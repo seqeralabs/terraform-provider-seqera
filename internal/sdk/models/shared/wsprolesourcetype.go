@@ -17,6 +17,14 @@ const (
 func (e WspRoleSourceType) ToPointer() *WspRoleSourceType {
 	return &e
 }
+
+// WspRoleSourceTypeValues returns every known WspRoleSourceType value in schema order.
+func WspRoleSourceTypeValues() []WspRoleSourceType {
+	return []WspRoleSourceType{
+		WspRoleSourceTypeIndividual,
+		WspRoleSourceTypeTeam,
+	}
+}
 func (e *WspRoleSourceType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

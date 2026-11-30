@@ -16,6 +16,13 @@ const (
 func (e DataStudioQueryAttribute) ToPointer() *DataStudioQueryAttribute {
 	return &e
 }
+
+// DataStudioQueryAttributeValues returns every known DataStudioQueryAttribute value in schema order.
+func DataStudioQueryAttributeValues() []DataStudioQueryAttribute {
+	return []DataStudioQueryAttribute{
+		DataStudioQueryAttributeLabels,
+	}
+}
 func (e *DataStudioQueryAttribute) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

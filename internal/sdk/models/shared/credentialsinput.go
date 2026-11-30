@@ -39,6 +39,29 @@ const (
 func (e CredentialsProviderType) ToPointer() *CredentialsProviderType {
 	return &e
 }
+
+// CredentialsProviderTypeValues returns every known CredentialsProviderType value in schema order.
+func CredentialsProviderTypeValues() []CredentialsProviderType {
+	return []CredentialsProviderType{
+		CredentialsProviderTypeAws,
+		CredentialsProviderTypeAzure,
+		CredentialsProviderTypeAzureEntra,
+		CredentialsProviderTypeAzureCloud,
+		CredentialsProviderTypeGoogle,
+		CredentialsProviderTypeGithub,
+		CredentialsProviderTypeGithubApp,
+		CredentialsProviderTypeGitlab,
+		CredentialsProviderTypeBitbucket,
+		CredentialsProviderTypeSSH,
+		CredentialsProviderTypeK8s,
+		CredentialsProviderTypeContainerReg,
+		CredentialsProviderTypeTwAgent,
+		CredentialsProviderTypeCodecommit,
+		CredentialsProviderTypeGitea,
+		CredentialsProviderTypeAzurerepos,
+		CredentialsProviderTypeSeqeracompute,
+	}
+}
 func (e *CredentialsProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -244,6 +267,14 @@ const (
 
 func (e CredentialsStatus1) ToPointer() *CredentialsStatus1 {
 	return &e
+}
+
+// CredentialsStatus1Values returns every known CredentialsStatus1 value in schema order.
+func CredentialsStatus1Values() []CredentialsStatus1 {
+	return []CredentialsStatus1{
+		CredentialsStatus1Available,
+		CredentialsStatus1Invalid,
+	}
 }
 func (e *CredentialsStatus1) UnmarshalJSON(data []byte) error {
 	var v string

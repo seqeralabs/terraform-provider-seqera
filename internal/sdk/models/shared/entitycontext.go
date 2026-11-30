@@ -19,6 +19,16 @@ const (
 func (e EntityContext) ToPointer() *EntityContext {
 	return &e
 }
+
+// EntityContextValues returns every known EntityContext value in schema order.
+func EntityContextValues() []EntityContext {
+	return []EntityContext{
+		EntityContextUser,
+		EntityContextOrganization,
+		EntityContextWorkspace,
+		EntityContextSystem,
+	}
+}
 func (e *EntityContext) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

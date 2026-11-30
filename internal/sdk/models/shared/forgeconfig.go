@@ -26,6 +26,16 @@ const (
 func (e AllocStrategy) ToPointer() *AllocStrategy {
 	return &e
 }
+
+// AllocStrategyValues returns every known AllocStrategy value in schema order.
+func AllocStrategyValues() []AllocStrategy {
+	return []AllocStrategy{
+		AllocStrategyBestFit,
+		AllocStrategyBestFitProgressive,
+		AllocStrategySpotCapacityOptimized,
+		AllocStrategySpotPriceCapacityOptimized,
+	}
+}
 func (e *AllocStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -59,6 +69,14 @@ const (
 
 func (e ForgeConfigType) ToPointer() *ForgeConfigType {
 	return &e
+}
+
+// ForgeConfigTypeValues returns every known ForgeConfigType value in schema order.
+func ForgeConfigTypeValues() []ForgeConfigType {
+	return []ForgeConfigType{
+		ForgeConfigTypeSpot,
+		ForgeConfigTypeEc2,
+	}
 }
 func (e *ForgeConfigType) UnmarshalJSON(data []byte) error {
 	var v string

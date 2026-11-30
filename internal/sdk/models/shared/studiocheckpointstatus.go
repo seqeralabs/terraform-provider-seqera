@@ -19,6 +19,16 @@ const (
 func (e StudioCheckpointStatus) ToPointer() *StudioCheckpointStatus {
 	return &e
 }
+
+// StudioCheckpointStatusValues returns every known StudioCheckpointStatus value in schema order.
+func StudioCheckpointStatusValues() []StudioCheckpointStatus {
+	return []StudioCheckpointStatus{
+		StudioCheckpointStatusEmpty,
+		StudioCheckpointStatusInterim,
+		StudioCheckpointStatusFinalized,
+		StudioCheckpointStatusInvalid,
+	}
+}
 func (e *StudioCheckpointStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

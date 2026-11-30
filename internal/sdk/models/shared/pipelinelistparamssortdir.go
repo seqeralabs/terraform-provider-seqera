@@ -17,6 +17,14 @@ const (
 func (e PipelineListParamsSortDir) ToPointer() *PipelineListParamsSortDir {
 	return &e
 }
+
+// PipelineListParamsSortDirValues returns every known PipelineListParamsSortDir value in schema order.
+func PipelineListParamsSortDirValues() []PipelineListParamsSortDir {
+	return []PipelineListParamsSortDir{
+		PipelineListParamsSortDirAscending,
+		PipelineListParamsSortDirDescending,
+	}
+}
 func (e *PipelineListParamsSortDir) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

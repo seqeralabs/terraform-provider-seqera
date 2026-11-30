@@ -33,6 +33,28 @@ const (
 func (e LaunchDbDtoPlatform) ToPointer() *LaunchDbDtoPlatform {
 	return &e
 }
+
+// LaunchDbDtoPlatformValues returns every known LaunchDbDtoPlatform value in schema order.
+func LaunchDbDtoPlatformValues() []LaunchDbDtoPlatform {
+	return []LaunchDbDtoPlatform{
+		LaunchDbDtoPlatformAwsBatch,
+		LaunchDbDtoPlatformAwsCloud,
+		LaunchDbDtoPlatformGoogleLifesciences,
+		LaunchDbDtoPlatformGoogleBatch,
+		LaunchDbDtoPlatformGoogleCloud,
+		LaunchDbDtoPlatformAzureBatch,
+		LaunchDbDtoPlatformAzureCloud,
+		LaunchDbDtoPlatformK8sPlatform,
+		LaunchDbDtoPlatformEksPlatform,
+		LaunchDbDtoPlatformGkePlatform,
+		LaunchDbDtoPlatformUgePlatform,
+		LaunchDbDtoPlatformSlurmPlatform,
+		LaunchDbDtoPlatformLsfPlatform,
+		LaunchDbDtoPlatformAltairPlatform,
+		LaunchDbDtoPlatformMoabPlatform,
+		LaunchDbDtoPlatformSeqeracomputePlatform,
+	}
+}
 func (e *LaunchDbDtoPlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -91,6 +113,19 @@ const (
 
 func (e LaunchDbDtoStatus) ToPointer() *LaunchDbDtoStatus {
 	return &e
+}
+
+// LaunchDbDtoStatusValues returns every known LaunchDbDtoStatus value in schema order.
+func LaunchDbDtoStatusValues() []LaunchDbDtoStatus {
+	return []LaunchDbDtoStatus{
+		LaunchDbDtoStatusCreating,
+		LaunchDbDtoStatusAvailable,
+		LaunchDbDtoStatusDisabled,
+		LaunchDbDtoStatusDeleting,
+		LaunchDbDtoStatusErrored,
+		LaunchDbDtoStatusInvalid,
+		LaunchDbDtoStatusDeleted,
+	}
 }
 func (e *LaunchDbDtoStatus) UnmarshalJSON(data []byte) error {
 	var v string
@@ -340,6 +375,14 @@ const (
 
 func (e LaunchDbDtoSyntaxParser) ToPointer() *LaunchDbDtoSyntaxParser {
 	return &e
+}
+
+// LaunchDbDtoSyntaxParserValues returns every known LaunchDbDtoSyntaxParser value in schema order.
+func LaunchDbDtoSyntaxParserValues() []LaunchDbDtoSyntaxParser {
+	return []LaunchDbDtoSyntaxParser{
+		LaunchDbDtoSyntaxParserV1,
+		LaunchDbDtoSyntaxParserV2,
+	}
 }
 func (e *LaunchDbDtoSyntaxParser) UnmarshalJSON(data []byte) error {
 	var v string

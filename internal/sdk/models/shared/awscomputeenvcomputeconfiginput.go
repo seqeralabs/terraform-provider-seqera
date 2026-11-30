@@ -19,6 +19,13 @@ const (
 func (e AWSComputeEnvComputeConfigPlatform) ToPointer() *AWSComputeEnvComputeConfigPlatform {
 	return &e
 }
+
+// AWSComputeEnvComputeConfigPlatformValues returns every known AWSComputeEnvComputeConfigPlatform value in schema order.
+func AWSComputeEnvComputeConfigPlatformValues() []AWSComputeEnvComputeConfigPlatform {
+	return []AWSComputeEnvComputeConfigPlatform{
+		AWSComputeEnvComputeConfigPlatformAwsBatch,
+	}
+}
 func (e *AWSComputeEnvComputeConfigPlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

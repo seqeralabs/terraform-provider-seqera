@@ -20,6 +20,16 @@ const (
 func (e ClientSecretStatus) ToPointer() *ClientSecretStatus {
 	return &e
 }
+
+// ClientSecretStatusValues returns every known ClientSecretStatus value in schema order.
+func ClientSecretStatusValues() []ClientSecretStatus {
+	return []ClientSecretStatus{
+		ClientSecretStatusActive,
+		ClientSecretStatusExpiring,
+		ClientSecretStatusExpired,
+		ClientSecretStatusRevoked,
+	}
+}
 func (e *ClientSecretStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

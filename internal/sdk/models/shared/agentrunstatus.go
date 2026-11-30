@@ -20,6 +20,17 @@ const (
 func (e AgentRunStatus) ToPointer() *AgentRunStatus {
 	return &e
 }
+
+// AgentRunStatusValues returns every known AgentRunStatus value in schema order.
+func AgentRunStatusValues() []AgentRunStatus {
+	return []AgentRunStatus{
+		AgentRunStatusPending,
+		AgentRunStatusRunning,
+		AgentRunStatusCompleted,
+		AgentRunStatusFailed,
+		AgentRunStatusCancelled,
+	}
+}
 func (e *AgentRunStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

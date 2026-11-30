@@ -19,6 +19,13 @@ const (
 func (e AzureCredentialProviderType) ToPointer() *AzureCredentialProviderType {
 	return &e
 }
+
+// AzureCredentialProviderTypeValues returns every known AzureCredentialProviderType value in schema order.
+func AzureCredentialProviderTypeValues() []AzureCredentialProviderType {
+	return []AzureCredentialProviderType{
+		AzureCredentialProviderTypeAzure,
+	}
+}
 func (e *AzureCredentialProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

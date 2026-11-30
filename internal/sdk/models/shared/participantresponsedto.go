@@ -19,6 +19,16 @@ const (
 func (e ParticipantResponseDtoOrgRole) ToPointer() *ParticipantResponseDtoOrgRole {
 	return &e
 }
+
+// ParticipantResponseDtoOrgRoleValues returns every known ParticipantResponseDtoOrgRole value in schema order.
+func ParticipantResponseDtoOrgRoleValues() []ParticipantResponseDtoOrgRole {
+	return []ParticipantResponseDtoOrgRole{
+		ParticipantResponseDtoOrgRoleOwner,
+		ParticipantResponseDtoOrgRoleMember,
+		ParticipantResponseDtoOrgRoleCollaborator,
+		ParticipantResponseDtoOrgRoleServiceAccount,
+	}
+}
 func (e *ParticipantResponseDtoOrgRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -48,6 +58,14 @@ const (
 
 func (e ParticipantResponseDtoUserType) ToPointer() *ParticipantResponseDtoUserType {
 	return &e
+}
+
+// ParticipantResponseDtoUserTypeValues returns every known ParticipantResponseDtoUserType value in schema order.
+func ParticipantResponseDtoUserTypeValues() []ParticipantResponseDtoUserType {
+	return []ParticipantResponseDtoUserType{
+		ParticipantResponseDtoUserTypeHuman,
+		ParticipantResponseDtoUserTypeServiceAccount,
+	}
 }
 func (e *ParticipantResponseDtoUserType) UnmarshalJSON(data []byte) error {
 	var v string

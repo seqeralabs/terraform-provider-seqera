@@ -20,6 +20,15 @@ const (
 func (e StopReason) ToPointer() *StopReason {
 	return &e
 }
+
+// StopReasonValues returns every known StopReason value in schema order.
+func StopReasonValues() []StopReason {
+	return []StopReason{
+		StopReasonCreditsRunOut,
+		StopReasonLifespanExpired,
+		StopReasonSpotReclamation,
+	}
+}
 func (e *StopReason) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

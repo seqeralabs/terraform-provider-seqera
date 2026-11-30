@@ -17,6 +17,14 @@ const (
 func (e ActionQueryAttribute) ToPointer() *ActionQueryAttribute {
 	return &e
 }
+
+// ActionQueryAttributeValues returns every known ActionQueryAttribute value in schema order.
+func ActionQueryAttributeValues() []ActionQueryAttribute {
+	return []ActionQueryAttribute{
+		ActionQueryAttributeLabels,
+		ActionQueryAttributeLastTrigger,
+	}
+}
 func (e *ActionQueryAttribute) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

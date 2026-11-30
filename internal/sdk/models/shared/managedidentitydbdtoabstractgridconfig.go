@@ -20,6 +20,17 @@ const (
 func (e ManagedIdentityDbDtoAbstractGridConfigPlatform) ToPointer() *ManagedIdentityDbDtoAbstractGridConfigPlatform {
 	return &e
 }
+
+// ManagedIdentityDbDtoAbstractGridConfigPlatformValues returns every known ManagedIdentityDbDtoAbstractGridConfigPlatform value in schema order.
+func ManagedIdentityDbDtoAbstractGridConfigPlatformValues() []ManagedIdentityDbDtoAbstractGridConfigPlatform {
+	return []ManagedIdentityDbDtoAbstractGridConfigPlatform{
+		ManagedIdentityDbDtoAbstractGridConfigPlatformAltairPlatform,
+		ManagedIdentityDbDtoAbstractGridConfigPlatformLsfPlatform,
+		ManagedIdentityDbDtoAbstractGridConfigPlatformMoabPlatform,
+		ManagedIdentityDbDtoAbstractGridConfigPlatformSlurmPlatform,
+		ManagedIdentityDbDtoAbstractGridConfigPlatformUgePlatform,
+	}
+}
 func (e *ManagedIdentityDbDtoAbstractGridConfigPlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -19,6 +19,13 @@ const (
 func (e SlurmCEComputeConfigPlatform) ToPointer() *SlurmCEComputeConfigPlatform {
 	return &e
 }
+
+// SlurmCEComputeConfigPlatformValues returns every known SlurmCEComputeConfigPlatform value in schema order.
+func SlurmCEComputeConfigPlatformValues() []SlurmCEComputeConfigPlatform {
+	return []SlurmCEComputeConfigPlatform{
+		SlurmCEComputeConfigPlatformSlurmPlatform,
+	}
+}
 func (e *SlurmCEComputeConfigPlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

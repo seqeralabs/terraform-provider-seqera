@@ -69,6 +69,15 @@ const (
 func (e SchedConfigProvisioningModel) ToPointer() *SchedConfigProvisioningModel {
 	return &e
 }
+
+// SchedConfigProvisioningModelValues returns every known SchedConfigProvisioningModel value in schema order.
+func SchedConfigProvisioningModelValues() []SchedConfigProvisioningModel {
+	return []SchedConfigProvisioningModel{
+		SchedConfigProvisioningModelSpot,
+		SchedConfigProvisioningModelSpotFirst,
+		SchedConfigProvisioningModelOndemand,
+	}
+}
 func (e *SchedConfigProvisioningModel) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

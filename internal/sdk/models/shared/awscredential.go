@@ -19,6 +19,13 @@ const (
 func (e AWSCredentialProviderType) ToPointer() *AWSCredentialProviderType {
 	return &e
 }
+
+// AWSCredentialProviderTypeValues returns every known AWSCredentialProviderType value in schema order.
+func AWSCredentialProviderTypeValues() []AWSCredentialProviderType {
+	return []AWSCredentialProviderType{
+		AWSCredentialProviderTypeAws,
+	}
+}
 func (e *AWSCredentialProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +51,15 @@ const (
 
 func (e Mode) ToPointer() *Mode {
 	return &e
+}
+
+// ModeValues returns every known Mode value in schema order.
+func ModeValues() []Mode {
+	return []Mode{
+		ModeKeys,
+		ModeRole,
+		ModeWorkloadIdentity,
+	}
 }
 func (e *Mode) UnmarshalJSON(data []byte) error {
 	var v string

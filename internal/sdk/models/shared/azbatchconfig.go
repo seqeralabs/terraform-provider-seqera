@@ -27,6 +27,15 @@ const (
 func (e DeleteJobsOnCompletion) ToPointer() *DeleteJobsOnCompletion {
 	return &e
 }
+
+// DeleteJobsOnCompletionValues returns every known DeleteJobsOnCompletion value in schema order.
+func DeleteJobsOnCompletionValues() []DeleteJobsOnCompletion {
+	return []DeleteJobsOnCompletion{
+		DeleteJobsOnCompletionOnSuccess,
+		DeleteJobsOnCompletionAlways,
+		DeleteJobsOnCompletionNever,
+	}
+}
 func (e *DeleteJobsOnCompletion) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

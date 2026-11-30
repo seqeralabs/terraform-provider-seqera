@@ -19,6 +19,13 @@ const (
 func (e CodecommitCredentialProviderType) ToPointer() *CodecommitCredentialProviderType {
 	return &e
 }
+
+// CodecommitCredentialProviderTypeValues returns every known CodecommitCredentialProviderType value in schema order.
+func CodecommitCredentialProviderTypeValues() []CodecommitCredentialProviderType {
+	return []CodecommitCredentialProviderType{
+		CodecommitCredentialProviderTypeCodecommit,
+	}
+}
 func (e *CodecommitCredentialProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

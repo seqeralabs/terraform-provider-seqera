@@ -19,6 +19,15 @@ const (
 func (e CreateAgentActionRequestSource) ToPointer() *CreateAgentActionRequestSource {
 	return &e
 }
+
+// CreateAgentActionRequestSourceValues returns every known CreateAgentActionRequestSource value in schema order.
+func CreateAgentActionRequestSourceValues() []CreateAgentActionRequestSource {
+	return []CreateAgentActionRequestSource{
+		CreateAgentActionRequestSourceBucket,
+		CreateAgentActionRequestSourceCron,
+		CreateAgentActionRequestSourcePipelineStatus,
+	}
+}
 func (e *CreateAgentActionRequestSource) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

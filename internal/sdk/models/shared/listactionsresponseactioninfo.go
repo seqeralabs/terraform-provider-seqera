@@ -22,6 +22,17 @@ const (
 func (e ListActionsResponseActionInfoSource) ToPointer() *ListActionsResponseActionInfoSource {
 	return &e
 }
+
+// ListActionsResponseActionInfoSourceValues returns every known ListActionsResponseActionInfoSource value in schema order.
+func ListActionsResponseActionInfoSourceValues() []ListActionsResponseActionInfoSource {
+	return []ListActionsResponseActionInfoSource{
+		ListActionsResponseActionInfoSourceGithub,
+		ListActionsResponseActionInfoSourceTower,
+		ListActionsResponseActionInfoSourceBucket,
+		ListActionsResponseActionInfoSourceCron,
+		ListActionsResponseActionInfoSourcePipelineStatus,
+	}
+}
 func (e *ListActionsResponseActionInfoSource) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

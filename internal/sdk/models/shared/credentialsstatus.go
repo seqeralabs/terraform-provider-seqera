@@ -17,6 +17,14 @@ const (
 func (e CredentialsStatus) ToPointer() *CredentialsStatus {
 	return &e
 }
+
+// CredentialsStatusValues returns every known CredentialsStatus value in schema order.
+func CredentialsStatusValues() []CredentialsStatus {
+	return []CredentialsStatus{
+		CredentialsStatusAvailable,
+		CredentialsStatusInvalid,
+	}
+}
 func (e *CredentialsStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

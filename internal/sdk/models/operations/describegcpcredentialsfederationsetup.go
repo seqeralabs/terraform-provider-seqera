@@ -20,6 +20,13 @@ const (
 func (e DescribeGCPCredentialsFederationSetupProvider) ToPointer() *DescribeGCPCredentialsFederationSetupProvider {
 	return &e
 }
+
+// DescribeGCPCredentialsFederationSetupProviderValues returns every known DescribeGCPCredentialsFederationSetupProvider value in schema order.
+func DescribeGCPCredentialsFederationSetupProviderValues() []DescribeGCPCredentialsFederationSetupProvider {
+	return []DescribeGCPCredentialsFederationSetupProvider{
+		DescribeGCPCredentialsFederationSetupProviderGoogle,
+	}
+}
 func (e *DescribeGCPCredentialsFederationSetupProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

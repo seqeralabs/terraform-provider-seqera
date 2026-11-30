@@ -18,6 +18,15 @@ const (
 func (e AuditLogTargetStateMetadataStatus) ToPointer() *AuditLogTargetStateMetadataStatus {
 	return &e
 }
+
+// AuditLogTargetStateMetadataStatusValues returns every known AuditLogTargetStateMetadataStatus value in schema order.
+func AuditLogTargetStateMetadataStatusValues() []AuditLogTargetStateMetadataStatus {
+	return []AuditLogTargetStateMetadataStatus{
+		AuditLogTargetStateMetadataStatusRecorded,
+		AuditLogTargetStateMetadataStatusUnrecorded,
+		AuditLogTargetStateMetadataStatusUnapplicable,
+	}
+}
 func (e *AuditLogTargetStateMetadataStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

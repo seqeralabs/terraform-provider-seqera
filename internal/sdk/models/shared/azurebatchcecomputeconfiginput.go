@@ -19,6 +19,13 @@ const (
 func (e AzureBatchCEComputeConfigPlatform) ToPointer() *AzureBatchCEComputeConfigPlatform {
 	return &e
 }
+
+// AzureBatchCEComputeConfigPlatformValues returns every known AzureBatchCEComputeConfigPlatform value in schema order.
+func AzureBatchCEComputeConfigPlatformValues() []AzureBatchCEComputeConfigPlatform {
+	return []AzureBatchCEComputeConfigPlatform{
+		AzureBatchCEComputeConfigPlatformAzureBatch,
+	}
+}
 func (e *AzureBatchCEComputeConfigPlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

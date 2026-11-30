@@ -16,6 +16,13 @@ const (
 func (e DataLinkType) ToPointer() *DataLinkType {
 	return &e
 }
+
+// DataLinkTypeValues returns every known DataLinkType value in schema order.
+func DataLinkTypeValues() []DataLinkType {
+	return []DataLinkType{
+		DataLinkTypeBucket,
+	}
+}
 func (e *DataLinkType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -19,6 +19,13 @@ const (
 func (e ContainerRegistryCredentialProviderType) ToPointer() *ContainerRegistryCredentialProviderType {
 	return &e
 }
+
+// ContainerRegistryCredentialProviderTypeValues returns every known ContainerRegistryCredentialProviderType value in schema order.
+func ContainerRegistryCredentialProviderTypeValues() []ContainerRegistryCredentialProviderType {
+	return []ContainerRegistryCredentialProviderType{
+		ContainerRegistryCredentialProviderTypeContainerReg,
+	}
+}
 func (e *ContainerRegistryCredentialProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

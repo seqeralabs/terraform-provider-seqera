@@ -17,6 +17,14 @@ const (
 func (e TraceProcessingStatus) ToPointer() *TraceProcessingStatus {
 	return &e
 }
+
+// TraceProcessingStatusValues returns every known TraceProcessingStatus value in schema order.
+func TraceProcessingStatusValues() []TraceProcessingStatus {
+	return []TraceProcessingStatus{
+		TraceProcessingStatusOk,
+		TraceProcessingStatusKo,
+	}
+}
 func (e *TraceProcessingStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

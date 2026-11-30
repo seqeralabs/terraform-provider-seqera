@@ -17,6 +17,14 @@ const (
 func (e LineageProvisioningMode) ToPointer() *LineageProvisioningMode {
 	return &e
 }
+
+// LineageProvisioningModeValues returns every known LineageProvisioningMode value in schema order.
+func LineageProvisioningModeValues() []LineageProvisioningMode {
+	return []LineageProvisioningMode{
+		LineageProvisioningModeAuto,
+		LineageProvisioningModeManual,
+	}
+}
 func (e *LineageProvisioningMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

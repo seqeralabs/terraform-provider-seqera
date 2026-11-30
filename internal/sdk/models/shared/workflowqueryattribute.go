@@ -20,6 +20,17 @@ const (
 func (e WorkflowQueryAttribute) ToPointer() *WorkflowQueryAttribute {
 	return &e
 }
+
+// WorkflowQueryAttributeValues returns every known WorkflowQueryAttribute value in schema order.
+func WorkflowQueryAttributeValues() []WorkflowQueryAttribute {
+	return []WorkflowQueryAttribute{
+		WorkflowQueryAttributeOptimized,
+		WorkflowQueryAttributeLabels,
+		WorkflowQueryAttributeMessages,
+		WorkflowQueryAttributeMinimal,
+		WorkflowQueryAttributePipelineInfo,
+	}
+}
 func (e *WorkflowQueryAttribute) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -20,6 +20,17 @@ const (
 func (e CreateManagedIdentityRequestPlatform) ToPointer() *CreateManagedIdentityRequestPlatform {
 	return &e
 }
+
+// CreateManagedIdentityRequestPlatformValues returns every known CreateManagedIdentityRequestPlatform value in schema order.
+func CreateManagedIdentityRequestPlatformValues() []CreateManagedIdentityRequestPlatform {
+	return []CreateManagedIdentityRequestPlatform{
+		CreateManagedIdentityRequestPlatformAltairPlatform,
+		CreateManagedIdentityRequestPlatformLsfPlatform,
+		CreateManagedIdentityRequestPlatformMoabPlatform,
+		CreateManagedIdentityRequestPlatformSlurmPlatform,
+		CreateManagedIdentityRequestPlatformUgePlatform,
+	}
+}
 func (e *CreateManagedIdentityRequestPlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

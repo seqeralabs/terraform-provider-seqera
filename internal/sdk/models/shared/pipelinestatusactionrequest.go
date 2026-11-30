@@ -21,6 +21,18 @@ const (
 func (e RunStatusEnum) ToPointer() *RunStatusEnum {
 	return &e
 }
+
+// RunStatusEnumValues returns every known RunStatusEnum value in schema order.
+func RunStatusEnumValues() []RunStatusEnum {
+	return []RunStatusEnum{
+		RunStatusEnumSubmitted,
+		RunStatusEnumRunning,
+		RunStatusEnumSucceeded,
+		RunStatusEnumFailed,
+		RunStatusEnumCancelled,
+		RunStatusEnumUnknown,
+	}
+}
 func (e *RunStatusEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

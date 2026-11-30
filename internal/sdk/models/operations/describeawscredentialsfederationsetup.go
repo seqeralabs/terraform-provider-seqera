@@ -20,6 +20,13 @@ const (
 func (e DescribeAWSCredentialsFederationSetupProvider) ToPointer() *DescribeAWSCredentialsFederationSetupProvider {
 	return &e
 }
+
+// DescribeAWSCredentialsFederationSetupProviderValues returns every known DescribeAWSCredentialsFederationSetupProvider value in schema order.
+func DescribeAWSCredentialsFederationSetupProviderValues() []DescribeAWSCredentialsFederationSetupProvider {
+	return []DescribeAWSCredentialsFederationSetupProvider{
+		DescribeAWSCredentialsFederationSetupProviderAws,
+	}
+}
 func (e *DescribeAWSCredentialsFederationSetupProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -17,6 +17,14 @@ const (
 func (e OrgIdpGroupSource) ToPointer() *OrgIdpGroupSource {
 	return &e
 }
+
+// OrgIdpGroupSourceValues returns every known OrgIdpGroupSource value in schema order.
+func OrgIdpGroupSourceValues() []OrgIdpGroupSource {
+	return []OrgIdpGroupSource{
+		OrgIdpGroupSourceScim,
+		OrgIdpGroupSourceManual,
+	}
+}
 func (e *OrgIdpGroupSource) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

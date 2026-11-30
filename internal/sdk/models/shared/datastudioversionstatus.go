@@ -19,6 +19,16 @@ const (
 func (e DataStudioVersionStatus) ToPointer() *DataStudioVersionStatus {
 	return &e
 }
+
+// DataStudioVersionStatusValues returns every known DataStudioVersionStatus value in schema order.
+func DataStudioVersionStatusValues() []DataStudioVersionStatus {
+	return []DataStudioVersionStatus{
+		DataStudioVersionStatusRecommended,
+		DataStudioVersionStatusDeprecated,
+		DataStudioVersionStatusExperimental,
+		DataStudioVersionStatusUnsupported,
+	}
+}
 func (e *DataStudioVersionStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

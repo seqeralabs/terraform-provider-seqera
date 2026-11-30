@@ -17,6 +17,14 @@ const (
 func (e SourceTeamType) ToPointer() *SourceTeamType {
 	return &e
 }
+
+// SourceTeamTypeValues returns every known SourceTeamType value in schema order.
+func SourceTeamTypeValues() []SourceTeamType {
+	return []SourceTeamType{
+		SourceTeamTypeRegular,
+		SourceTeamTypeSystemOwners,
+	}
+}
 func (e *SourceTeamType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

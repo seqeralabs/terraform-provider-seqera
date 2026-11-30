@@ -19,6 +19,13 @@ const (
 func (e GiteaCredentialProviderType) ToPointer() *GiteaCredentialProviderType {
 	return &e
 }
+
+// GiteaCredentialProviderTypeValues returns every known GiteaCredentialProviderType value in schema order.
+func GiteaCredentialProviderTypeValues() []GiteaCredentialProviderType {
+	return []GiteaCredentialProviderType{
+		GiteaCredentialProviderTypeGitea,
+	}
+}
 func (e *GiteaCredentialProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

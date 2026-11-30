@@ -34,6 +34,29 @@ const (
 func (e ComputeEnvResponseDtoPlatform) ToPointer() *ComputeEnvResponseDtoPlatform {
 	return &e
 }
+
+// ComputeEnvResponseDtoPlatformValues returns every known ComputeEnvResponseDtoPlatform value in schema order.
+func ComputeEnvResponseDtoPlatformValues() []ComputeEnvResponseDtoPlatform {
+	return []ComputeEnvResponseDtoPlatform{
+		ComputeEnvResponseDtoPlatformAwsBatch,
+		ComputeEnvResponseDtoPlatformAwsCloud,
+		ComputeEnvResponseDtoPlatformSeqeracomputePlatform,
+		ComputeEnvResponseDtoPlatformGoogleBatch,
+		ComputeEnvResponseDtoPlatformGoogleCloud,
+		ComputeEnvResponseDtoPlatformAzureBatch,
+		ComputeEnvResponseDtoPlatformAzureCloud,
+		ComputeEnvResponseDtoPlatformK8sPlatform,
+		ComputeEnvResponseDtoPlatformEksPlatform,
+		ComputeEnvResponseDtoPlatformGkePlatform,
+		ComputeEnvResponseDtoPlatformUgePlatform,
+		ComputeEnvResponseDtoPlatformSlurmPlatform,
+		ComputeEnvResponseDtoPlatformLsfPlatform,
+		ComputeEnvResponseDtoPlatformAltairPlatform,
+		ComputeEnvResponseDtoPlatformMoabPlatform,
+		ComputeEnvResponseDtoPlatformLocalPlatform,
+		ComputeEnvResponseDtoPlatformGoogleLifesciences,
+	}
+}
 func (e *ComputeEnvResponseDtoPlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

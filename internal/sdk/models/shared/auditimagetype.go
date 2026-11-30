@@ -55,6 +55,52 @@ const (
 func (e AuditImageType) ToPointer() *AuditImageType {
 	return &e
 }
+
+// AuditImageTypeValues returns every known AuditImageType value in schema order.
+func AuditImageTypeValues() []AuditImageType {
+	return []AuditImageType{
+		AuditImageTypeUser,
+		AuditImageTypePipeline,
+		AuditImageTypeComputeEnv,
+		AuditImageTypeWorkspace,
+		AuditImageTypeTeam,
+		AuditImageTypeTeamMember,
+		AuditImageTypeOrganization,
+		AuditImageTypeLabel,
+		AuditImageTypeLabelAssignment,
+		AuditImageTypeParticipant,
+		AuditImageTypeCredentials,
+		AuditImageTypeCustomRole,
+		AuditImageTypeOrgSsoConnection,
+		AuditImageTypeCreditInfo,
+		AuditImageTypeCreditPurchase,
+		AuditImageTypeBudget,
+		AuditImageTypeDataStudio,
+		AuditImageTypeDataStudioConnection,
+		AuditImageTypeDataLink,
+		AuditImageTypeDataLinkMetadata,
+		AuditImageTypeDataLinkFile,
+		AuditImageTypeAction,
+		AuditImageTypeAgent,
+		AuditImageTypeAgentRun,
+		AuditImageTypeAiChatThread,
+		AuditImageTypeWorkflow,
+		AuditImageTypeDataset,
+		AuditImageTypeDatasetVersion,
+		AuditImageTypeManagedCredentials,
+		AuditImageTypeManagedIdentity,
+		AuditImageTypeUserRole,
+		AuditImageTypeMember,
+		AuditImageTypeOauthConsent,
+		AuditImageTypePipelineSecret,
+		AuditImageTypeAccessToken,
+		AuditImageTypeUserSSHPublicKey,
+		AuditImageTypeIdpGroup,
+		AuditImageTypeScimToken,
+		AuditImageTypeServiceAccount,
+		AuditImageTypeOauthClientSecret,
+	}
+}
 func (e *AuditImageType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

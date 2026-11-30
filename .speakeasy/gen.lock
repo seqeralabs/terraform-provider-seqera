@@ -3,8 +3,8 @@ id: 9eba9f63-fbb7-47c2-b957-92fb58cab346
 management:
   docChecksum: 85fa0eec0a3b709c56074ad3c20084e3
   docVersion: 1.274.4
-  speakeasyVersion: 1.811.0
-  generationVersion: 2.968.1
+  speakeasyVersion: 1.813.1
+  generationVersion: 2.969.4
   releaseVersion: 0.45.0
   configChecksum: 88df1a9b176be92a01ed194c2ca109dc
 persistentEdits:
@@ -15,7 +15,7 @@ features:
   terraform:
     additionalDependencies: 0.1.0
     constsAndDefaults: 0.3.2
-    core: 3.50.7
+    core: 3.50.8
     deepObjectParams: 0.1.0
     deprecations: 2.82.0
     formatBinary: 0.2.0
