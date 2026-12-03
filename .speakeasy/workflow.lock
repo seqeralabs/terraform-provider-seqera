@@ -2,8 +2,8 @@ speakeasyVersion: 1.813.1
 sources:
     Seqera API:
         sourceNamespace: seqera-api
-        sourceRevisionDigest: sha256:cd545669dd53ae252f42f5dfb1eda5b3ec9479a264a24e30ffcd1dd35ffb6ec1
-        sourceBlobDigest: sha256:cc6c1a0cd8042bbc88500113316d8b3e289166cebf8ded5df2420ff666e88341
+        sourceRevisionDigest: sha256:83f0d9419b6777a44129030efefbdafe38db1377ec6497f9230e06ffdb16a5eb
+        sourceBlobDigest: sha256:417ea3795e7220c223b08c8a8e7ffdb566985416fed153cea9686b5de521b7bd
         tags:
             - latest
             - 1.280.0
@@ -11,8 +11,8 @@ targets:
     seqera:
         source: Seqera API
         sourceNamespace: seqera-api
-        sourceRevisionDigest: sha256:cd545669dd53ae252f42f5dfb1eda5b3ec9479a264a24e30ffcd1dd35ffb6ec1
-        sourceBlobDigest: sha256:cc6c1a0cd8042bbc88500113316d8b3e289166cebf8ded5df2420ff666e88341
+        sourceRevisionDigest: sha256:83f0d9419b6777a44129030efefbdafe38db1377ec6497f9230e06ffdb16a5eb
+        sourceBlobDigest: sha256:417ea3795e7220c223b08c8a8e7ffdb566985416fed153cea9686b5de521b7bd
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.813.1
@@ -28,6 +28,7 @@ workflow:
                 - location: overlays/agents.yaml
                 - location: overlays/api-description.yaml
                 - location: overlays/aws-compute-env.yaml
+                - location: overlays/budgets.yaml
                 - location: overlays/compute-env-aws-batch.yaml
                 - location: overlays/compute-env-aws-cloud.yaml
                 - location: overlays/compute-env-azure-batch.yaml

@@ -12,7 +12,7 @@ type DeleteWorkspaceBudgetRequest struct {
 	OrgID int64 `pathParam:"style=simple,explode=false,name=orgId"`
 	// Workspace numeric identifier
 	WorkspaceID int64 `pathParam:"style=simple,explode=false,name=workspaceId"`
-	// Budget type
+	// Budget type: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens.
 	Type shared.BudgetType `pathParam:"style=simple,explode=false,name=type"`
 	// Why the budget is removed, kept in the budget change history (at most 1000 characters)
 	Reason *string `queryParam:"style=form,explode=true,name=reason"`

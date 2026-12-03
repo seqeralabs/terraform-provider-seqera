@@ -113,6 +113,7 @@ Available configuration:
 * [seqera_kubernetes_credential](docs/resources/kubernetes_credential.md)
 * [seqera_labels](docs/resources/labels.md)
 * [seqera_managed_compute_ce](docs/resources/managed_compute_ce.md)
+* [seqera_org_budget](docs/resources/org_budget.md)
 * [seqera_orgs](docs/resources/orgs.md)
 * [seqera_pipeline](docs/resources/pipeline.md)
 * [seqera_pipeline_action](docs/resources/pipeline_action.md)
@@ -127,6 +128,9 @@ Available configuration:
 * [seqera_tower_agent_credential](docs/resources/tower_agent_credential.md)
 * [seqera_workflows](docs/resources/workflows.md)
 * [seqera_workspace](docs/resources/workspace.md)
+* [seqera_workspace_budget](docs/resources/workspace_budget.md)
+* [seqera_workspace_budget_agent](docs/resources/workspace_budget_agent.md)
+* [seqera_workspace_budget_member](docs/resources/workspace_budget_member.md)
 * [seqera_workspace_lineage_settings](docs/resources/workspace_lineage_settings.md)
 * [seqera_workspace_studios_settings](docs/resources/workspace_studios_settings.md)
 
