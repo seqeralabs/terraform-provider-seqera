@@ -1,8 +1,12 @@
 # Unreleased
 
+FEATURES:
+
+- **New budget resources: `seqera_org_budget`, `seqera_workspace_budget`, `seqera_workspace_budget_member` and `seqera_workspace_budget_agent`.** Each sets the monthly budget of one type, `CPU_HOURS` (CPU hours of pipeline runs and Studios) or `TOKENS` (Co-Scientist tokens), of an organization, a workspace, a workspace member or a workspace agent. Arguments: `org_id`, `type`, `amount` (zero or more), `reason`, plus `workspace_id` on the workspace, member and agent budgets, `user_id` on the member budget and `agent_id` on the agent budget. Changing `amount` updates the budget in place; changing any other argument except `reason` replaces it. A budget applies per calendar month (UTC) and counts the usage of the whole month, also when it is set during it. `reason` is kept in Platform's budget change history: it is sent when the budget is set, changed or destroyed, and never read back, so it causes no drift. Usage figures are not exposed. Organization and workspace budgets require the organization owner role, member and agent budgets the workspace owner or admin role; service accounts cannot manage budgets, so use a personal access token. Platform has no endpoint that returns a single budget, so the provider reads a budget from the budget list of its organization, workspace or agent; a budget removed outside Terraform is dropped from the state and planned for re-creation. Import with a slash-separated ID, for example `1234/CPU_HOURS`, `1234/5678/CPU_HOURS`, `1234/5678/42/TOKENS` or `1234/5678/<agent_id>/TOKENS`.
+
 NOTES:
 
-- **Seqera Platform API spec updated to 1.280.0.** No resource or data source changes. The new budgets and Studio task-debug endpoints are available in the SDK but not yet exposed as resources.
+- **Seqera Platform API spec updated to 1.280.0.** The budget write endpoints are exposed through the new budget resources above; the budget changes, statement, check and user budget endpoints, and the Studio task-debug endpoints, are available in the SDK only.
 
 # v0.45.0
 
