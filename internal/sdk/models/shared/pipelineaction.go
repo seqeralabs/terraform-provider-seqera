@@ -23,6 +23,17 @@ const (
 func (e PipelineActionSource) ToPointer() *PipelineActionSource {
 	return &e
 }
+
+// PipelineActionSourceValues returns every known PipelineActionSource value in schema order.
+func PipelineActionSourceValues() []PipelineActionSource {
+	return []PipelineActionSource{
+		PipelineActionSourceGithub,
+		PipelineActionSourceTower,
+		PipelineActionSourceBucket,
+		PipelineActionSourceCron,
+		PipelineActionSourcePipelineStatus,
+	}
+}
 func (e *PipelineActionSource) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -141,6 +152,16 @@ const (
 
 func (e PipelineActionStatus) ToPointer() *PipelineActionStatus {
 	return &e
+}
+
+// PipelineActionStatusValues returns every known PipelineActionStatus value in schema order.
+func PipelineActionStatusValues() []PipelineActionStatus {
+	return []PipelineActionStatus{
+		PipelineActionStatusCreating,
+		PipelineActionStatusActive,
+		PipelineActionStatusError,
+		PipelineActionStatusPaused,
+	}
 }
 func (e *PipelineActionStatus) UnmarshalJSON(data []byte) error {
 	var v string

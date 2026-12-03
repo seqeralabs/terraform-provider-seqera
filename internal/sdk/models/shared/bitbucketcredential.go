@@ -19,6 +19,13 @@ const (
 func (e BitbucketCredentialProviderType) ToPointer() *BitbucketCredentialProviderType {
 	return &e
 }
+
+// BitbucketCredentialProviderTypeValues returns every known BitbucketCredentialProviderType value in schema order.
+func BitbucketCredentialProviderTypeValues() []BitbucketCredentialProviderType {
+	return []BitbucketCredentialProviderType{
+		BitbucketCredentialProviderTypeBitbucket,
+	}
+}
 func (e *BitbucketCredentialProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

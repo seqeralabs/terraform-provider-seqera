@@ -22,6 +22,19 @@ const (
 func (e ComputeEnvStatus) ToPointer() *ComputeEnvStatus {
 	return &e
 }
+
+// ComputeEnvStatusValues returns every known ComputeEnvStatus value in schema order.
+func ComputeEnvStatusValues() []ComputeEnvStatus {
+	return []ComputeEnvStatus{
+		ComputeEnvStatusCreating,
+		ComputeEnvStatusAvailable,
+		ComputeEnvStatusDisabled,
+		ComputeEnvStatusDeleting,
+		ComputeEnvStatusErrored,
+		ComputeEnvStatusInvalid,
+		ComputeEnvStatusDeleted,
+	}
+}
 func (e *ComputeEnvStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

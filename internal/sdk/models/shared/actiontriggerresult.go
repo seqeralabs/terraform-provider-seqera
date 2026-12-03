@@ -20,6 +20,17 @@ const (
 func (e ActionTriggerResult) ToPointer() *ActionTriggerResult {
 	return &e
 }
+
+// ActionTriggerResultValues returns every known ActionTriggerResult value in schema order.
+func ActionTriggerResultValues() []ActionTriggerResult {
+	return []ActionTriggerResult{
+		ActionTriggerResultPending,
+		ActionTriggerResultLaunched,
+		ActionTriggerResultLaunchFailed,
+		ActionTriggerResultSuppressedCycle,
+		ActionTriggerResultSuppressedRate,
+	}
+}
 func (e *ActionTriggerResult) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

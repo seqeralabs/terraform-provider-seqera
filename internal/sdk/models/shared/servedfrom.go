@@ -19,6 +19,16 @@ const (
 func (e ServedFrom) ToPointer() *ServedFrom {
 	return &e
 }
+
+// ServedFromValues returns every known ServedFrom value in schema order.
+func ServedFromValues() []ServedFrom {
+	return []ServedFrom{
+		ServedFromEmbedded,
+		ServedFromStatic,
+		ServedFromLicman,
+		ServedFromCache,
+	}
+}
 func (e *ServedFrom) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

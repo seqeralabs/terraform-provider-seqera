@@ -17,6 +17,14 @@ const (
 func (e OrgAndWorkspaceDtoVisibility) ToPointer() *OrgAndWorkspaceDtoVisibility {
 	return &e
 }
+
+// OrgAndWorkspaceDtoVisibilityValues returns every known OrgAndWorkspaceDtoVisibility value in schema order.
+func OrgAndWorkspaceDtoVisibilityValues() []OrgAndWorkspaceDtoVisibility {
+	return []OrgAndWorkspaceDtoVisibility{
+		OrgAndWorkspaceDtoVisibilityPrivate,
+		OrgAndWorkspaceDtoVisibilityShared,
+	}
+}
 func (e *OrgAndWorkspaceDtoVisibility) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

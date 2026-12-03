@@ -2039,6 +2039,15 @@ const (
 func (e ComputeConfigDeleteJobsOnCompletion) ToPointer() *ComputeConfigDeleteJobsOnCompletion {
 	return &e
 }
+
+// ComputeConfigDeleteJobsOnCompletionValues returns every known ComputeConfigDeleteJobsOnCompletion value in schema order.
+func ComputeConfigDeleteJobsOnCompletionValues() []ComputeConfigDeleteJobsOnCompletion {
+	return []ComputeConfigDeleteJobsOnCompletion{
+		ComputeConfigDeleteJobsOnCompletionOnSuccess,
+		ComputeConfigDeleteJobsOnCompletionAlways,
+		ComputeConfigDeleteJobsOnCompletionNever,
+	}
+}
 func (e *ComputeConfigDeleteJobsOnCompletion) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -3088,6 +3097,15 @@ const (
 
 func (e SeqeraComputeConfigProvisioningModel) ToPointer() *SeqeraComputeConfigProvisioningModel {
 	return &e
+}
+
+// SeqeraComputeConfigProvisioningModelValues returns every known SeqeraComputeConfigProvisioningModel value in schema order.
+func SeqeraComputeConfigProvisioningModelValues() []SeqeraComputeConfigProvisioningModel {
+	return []SeqeraComputeConfigProvisioningModel{
+		SeqeraComputeConfigProvisioningModelSpot,
+		SeqeraComputeConfigProvisioningModelSpotFirst,
+		SeqeraComputeConfigProvisioningModelOndemand,
+	}
 }
 func (e *SeqeraComputeConfigProvisioningModel) UnmarshalJSON(data []byte) error {
 	var v string

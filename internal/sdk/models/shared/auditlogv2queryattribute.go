@@ -16,6 +16,13 @@ const (
 func (e AuditLogV2QueryAttribute) ToPointer() *AuditLogV2QueryAttribute {
 	return &e
 }
+
+// AuditLogV2QueryAttributeValues returns every known AuditLogV2QueryAttribute value in schema order.
+func AuditLogV2QueryAttributeValues() []AuditLogV2QueryAttribute {
+	return []AuditLogV2QueryAttribute{
+		AuditLogV2QueryAttributeState,
+	}
+}
 func (e *AuditLogV2QueryAttribute) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

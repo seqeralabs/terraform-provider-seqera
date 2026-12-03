@@ -19,6 +19,13 @@ const (
 func (e ManagedComputeCEComputeConfigPlatform) ToPointer() *ManagedComputeCEComputeConfigPlatform {
 	return &e
 }
+
+// ManagedComputeCEComputeConfigPlatformValues returns every known ManagedComputeCEComputeConfigPlatform value in schema order.
+func ManagedComputeCEComputeConfigPlatformValues() []ManagedComputeCEComputeConfigPlatform {
+	return []ManagedComputeCEComputeConfigPlatform{
+		ManagedComputeCEComputeConfigPlatformSeqeracomputePlatform,
+	}
+}
 func (e *ManagedComputeCEComputeConfigPlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -47,6 +54,15 @@ const (
 
 func (e InstanceSize) ToPointer() *InstanceSize {
 	return &e
+}
+
+// InstanceSizeValues returns every known InstanceSize value in schema order.
+func InstanceSizeValues() []InstanceSize {
+	return []InstanceSize{
+		InstanceSizeSmall,
+		InstanceSizeMedium,
+		InstanceSizeLarge,
+	}
 }
 func (e *InstanceSize) UnmarshalJSON(data []byte) error {
 	var v string

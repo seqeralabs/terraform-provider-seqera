@@ -17,6 +17,14 @@ const (
 func (e Visibility) ToPointer() *Visibility {
 	return &e
 }
+
+// VisibilityValues returns every known Visibility value in schema order.
+func VisibilityValues() []Visibility {
+	return []Visibility{
+		VisibilityPrivate,
+		VisibilityShared,
+	}
+}
 func (e *Visibility) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

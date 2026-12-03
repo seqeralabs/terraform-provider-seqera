@@ -20,6 +20,16 @@ const (
 func (e EventDelivery) ToPointer() *EventDelivery {
 	return &e
 }
+
+// EventDeliveryValues returns every known EventDelivery value in schema order.
+func EventDeliveryValues() []EventDelivery {
+	return []EventDelivery{
+		EventDeliveryNotConfigured,
+		EventDeliveryPendingConfirmation,
+		EventDeliveryActive,
+		EventDeliveryFailed,
+	}
+}
 func (e *EventDelivery) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -51,6 +61,15 @@ const (
 
 func (e LineageWorkspaceSettingsResponseStatus) ToPointer() *LineageWorkspaceSettingsResponseStatus {
 	return &e
+}
+
+// LineageWorkspaceSettingsResponseStatusValues returns every known LineageWorkspaceSettingsResponseStatus value in schema order.
+func LineageWorkspaceSettingsResponseStatusValues() []LineageWorkspaceSettingsResponseStatus {
+	return []LineageWorkspaceSettingsResponseStatus{
+		LineageWorkspaceSettingsResponseStatusAvailable,
+		LineageWorkspaceSettingsResponseStatusPending,
+		LineageWorkspaceSettingsResponseStatusErrored,
+	}
 }
 func (e *LineageWorkspaceSettingsResponseStatus) UnmarshalJSON(data []byte) error {
 	var v string

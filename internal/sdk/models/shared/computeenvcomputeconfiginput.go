@@ -33,6 +33,28 @@ const (
 func (e ComputeEnvComputeConfigPlatform) ToPointer() *ComputeEnvComputeConfigPlatform {
 	return &e
 }
+
+// ComputeEnvComputeConfigPlatformValues returns every known ComputeEnvComputeConfigPlatform value in schema order.
+func ComputeEnvComputeConfigPlatformValues() []ComputeEnvComputeConfigPlatform {
+	return []ComputeEnvComputeConfigPlatform{
+		ComputeEnvComputeConfigPlatformAwsBatch,
+		ComputeEnvComputeConfigPlatformAwsCloud,
+		ComputeEnvComputeConfigPlatformGoogleLifesciences,
+		ComputeEnvComputeConfigPlatformGoogleBatch,
+		ComputeEnvComputeConfigPlatformGoogleCloud,
+		ComputeEnvComputeConfigPlatformAzureBatch,
+		ComputeEnvComputeConfigPlatformAzureCloud,
+		ComputeEnvComputeConfigPlatformK8sPlatform,
+		ComputeEnvComputeConfigPlatformEksPlatform,
+		ComputeEnvComputeConfigPlatformGkePlatform,
+		ComputeEnvComputeConfigPlatformUgePlatform,
+		ComputeEnvComputeConfigPlatformSlurmPlatform,
+		ComputeEnvComputeConfigPlatformLsfPlatform,
+		ComputeEnvComputeConfigPlatformAltairPlatform,
+		ComputeEnvComputeConfigPlatformMoabPlatform,
+		ComputeEnvComputeConfigPlatformSeqeracomputePlatform,
+	}
+}
 func (e *ComputeEnvComputeConfigPlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -221,6 +243,19 @@ const (
 
 func (e ComputeEnvComputeConfigStatus) ToPointer() *ComputeEnvComputeConfigStatus {
 	return &e
+}
+
+// ComputeEnvComputeConfigStatusValues returns every known ComputeEnvComputeConfigStatus value in schema order.
+func ComputeEnvComputeConfigStatusValues() []ComputeEnvComputeConfigStatus {
+	return []ComputeEnvComputeConfigStatus{
+		ComputeEnvComputeConfigStatusCreating,
+		ComputeEnvComputeConfigStatusAvailable,
+		ComputeEnvComputeConfigStatusDisabled,
+		ComputeEnvComputeConfigStatusDeleting,
+		ComputeEnvComputeConfigStatusErrored,
+		ComputeEnvComputeConfigStatusInvalid,
+		ComputeEnvComputeConfigStatusDeleted,
+	}
 }
 func (e *ComputeEnvComputeConfigStatus) UnmarshalJSON(data []byte) error {
 	var v string

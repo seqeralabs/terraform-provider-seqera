@@ -18,6 +18,15 @@ const (
 func (e LabelType) ToPointer() *LabelType {
 	return &e
 }
+
+// LabelTypeValues returns every known LabelType value in schema order.
+func LabelTypeValues() []LabelType {
+	return []LabelType{
+		LabelTypeSimple,
+		LabelTypeResource,
+		LabelTypeAll,
+	}
+}
 func (e *LabelType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

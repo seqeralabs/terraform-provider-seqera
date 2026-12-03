@@ -18,6 +18,15 @@ const (
 func (e PodCleanupPolicy) ToPointer() *PodCleanupPolicy {
 	return &e
 }
+
+// PodCleanupPolicyValues returns every known PodCleanupPolicy value in schema order.
+func PodCleanupPolicyValues() []PodCleanupPolicy {
+	return []PodCleanupPolicy{
+		PodCleanupPolicyOnSuccess,
+		PodCleanupPolicyAlways,
+		PodCleanupPolicyNever,
+	}
+}
 func (e *PodCleanupPolicy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -18,6 +18,15 @@ const (
 func (e AuditActorActorType) ToPointer() *AuditActorActorType {
 	return &e
 }
+
+// AuditActorActorTypeValues returns every known AuditActorActorType value in schema order.
+func AuditActorActorTypeValues() []AuditActorActorType {
+	return []AuditActorActorType{
+		AuditActorActorTypeUser,
+		AuditActorActorTypeSystem,
+		AuditActorActorTypeServiceAccount,
+	}
+}
 func (e *AuditActorActorType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

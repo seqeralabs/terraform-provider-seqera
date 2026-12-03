@@ -19,6 +19,13 @@ const (
 func (e GCPCloudCEComputeConfigPlatform) ToPointer() *GCPCloudCEComputeConfigPlatform {
 	return &e
 }
+
+// GCPCloudCEComputeConfigPlatformValues returns every known GCPCloudCEComputeConfigPlatform value in schema order.
+func GCPCloudCEComputeConfigPlatformValues() []GCPCloudCEComputeConfigPlatform {
+	return []GCPCloudCEComputeConfigPlatform{
+		GCPCloudCEComputeConfigPlatformGoogleCloud,
+	}
+}
 func (e *GCPCloudCEComputeConfigPlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

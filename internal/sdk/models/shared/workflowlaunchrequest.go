@@ -18,6 +18,14 @@ const (
 func (e WorkflowLaunchRequestSyntaxParser) ToPointer() *WorkflowLaunchRequestSyntaxParser {
 	return &e
 }
+
+// WorkflowLaunchRequestSyntaxParserValues returns every known WorkflowLaunchRequestSyntaxParser value in schema order.
+func WorkflowLaunchRequestSyntaxParserValues() []WorkflowLaunchRequestSyntaxParser {
+	return []WorkflowLaunchRequestSyntaxParser{
+		WorkflowLaunchRequestSyntaxParserV1,
+		WorkflowLaunchRequestSyntaxParserV2,
+	}
+}
 func (e *WorkflowLaunchRequestSyntaxParser) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

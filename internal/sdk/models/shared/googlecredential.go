@@ -19,6 +19,13 @@ const (
 func (e GoogleCredentialProviderType) ToPointer() *GoogleCredentialProviderType {
 	return &e
 }
+
+// GoogleCredentialProviderTypeValues returns every known GoogleCredentialProviderType value in schema order.
+func GoogleCredentialProviderTypeValues() []GoogleCredentialProviderType {
+	return []GoogleCredentialProviderType{
+		GoogleCredentialProviderTypeGoogle,
+	}
+}
 func (e *GoogleCredentialProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

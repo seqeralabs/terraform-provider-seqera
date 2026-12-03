@@ -22,6 +22,17 @@ const (
 func (e ActionTriggerDtoSource) ToPointer() *ActionTriggerDtoSource {
 	return &e
 }
+
+// ActionTriggerDtoSourceValues returns every known ActionTriggerDtoSource value in schema order.
+func ActionTriggerDtoSourceValues() []ActionTriggerDtoSource {
+	return []ActionTriggerDtoSource{
+		ActionTriggerDtoSourceGithub,
+		ActionTriggerDtoSourceTower,
+		ActionTriggerDtoSourceBucket,
+		ActionTriggerDtoSourceCron,
+		ActionTriggerDtoSourcePipelineStatus,
+	}
+}
 func (e *ActionTriggerDtoSource) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

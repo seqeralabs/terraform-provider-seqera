@@ -25,6 +25,22 @@ const (
 func (e State) ToPointer() *State {
 	return &e
 }
+
+// StateValues returns every known State value in schema order.
+func StateValues() []State {
+	return []State{
+		StateUnknown,
+		StateQueued,
+		StateInitializing,
+		StateRunning,
+		StatePaused,
+		StateComplete,
+		StateExecutorError,
+		StateSystemError,
+		StateCanceled,
+		StateCanceling,
+	}
+}
 func (e *State) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

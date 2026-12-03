@@ -19,6 +19,13 @@ const (
 func (e SSHCredentialProviderType) ToPointer() *SSHCredentialProviderType {
 	return &e
 }
+
+// SSHCredentialProviderTypeValues returns every known SSHCredentialProviderType value in schema order.
+func SSHCredentialProviderTypeValues() []SSHCredentialProviderType {
+	return []SSHCredentialProviderType{
+		SSHCredentialProviderTypeSSH,
+	}
+}
 func (e *SSHCredentialProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

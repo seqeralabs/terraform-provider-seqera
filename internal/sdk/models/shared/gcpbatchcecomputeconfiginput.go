@@ -19,6 +19,13 @@ const (
 func (e GCPBatchCEComputeConfigPlatform) ToPointer() *GCPBatchCEComputeConfigPlatform {
 	return &e
 }
+
+// GCPBatchCEComputeConfigPlatformValues returns every known GCPBatchCEComputeConfigPlatform value in schema order.
+func GCPBatchCEComputeConfigPlatformValues() []GCPBatchCEComputeConfigPlatform {
+	return []GCPBatchCEComputeConfigPlatform{
+		GCPBatchCEComputeConfigPlatformGoogleBatch,
+	}
+}
 func (e *GCPBatchCEComputeConfigPlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

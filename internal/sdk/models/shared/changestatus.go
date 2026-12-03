@@ -19,6 +19,16 @@ const (
 func (e ChangeStatus) ToPointer() *ChangeStatus {
 	return &e
 }
+
+// ChangeStatusValues returns every known ChangeStatus value in schema order.
+func ChangeStatusValues() []ChangeStatus {
+	return []ChangeStatus{
+		ChangeStatusUnchanged,
+		ChangeStatusChanged,
+		ChangeStatusUnknown,
+		ChangeStatusUnavailable,
+	}
+}
 func (e *ChangeStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

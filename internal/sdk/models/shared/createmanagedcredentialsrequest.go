@@ -16,6 +16,13 @@ const (
 func (e CreateManagedCredentialsRequestProvider) ToPointer() *CreateManagedCredentialsRequestProvider {
 	return &e
 }
+
+// CreateManagedCredentialsRequestProviderValues returns every known CreateManagedCredentialsRequestProvider value in schema order.
+func CreateManagedCredentialsRequestProviderValues() []CreateManagedCredentialsRequestProvider {
+	return []CreateManagedCredentialsRequestProvider{
+		CreateManagedCredentialsRequestProviderSSH,
+	}
+}
 func (e *CreateManagedCredentialsRequestProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

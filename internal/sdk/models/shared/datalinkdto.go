@@ -18,6 +18,14 @@ const (
 func (e DataLinkDtoStatus) ToPointer() *DataLinkDtoStatus {
 	return &e
 }
+
+// DataLinkDtoStatusValues returns every known DataLinkDtoStatus value in schema order.
+func DataLinkDtoStatusValues() []DataLinkDtoStatus {
+	return []DataLinkDtoStatus{
+		DataLinkDtoStatusValid,
+		DataLinkDtoStatusInvalid,
+	}
+}
 func (e *DataLinkDtoStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -45,6 +53,15 @@ const (
 
 func (e Versioning) ToPointer() *Versioning {
 	return &e
+}
+
+// VersioningValues returns every known Versioning value in schema order.
+func VersioningValues() []Versioning {
+	return []Versioning{
+		VersioningEnabled,
+		VersioningSuspended,
+		VersioningDisabled,
+	}
 }
 func (e *Versioning) UnmarshalJSON(data []byte) error {
 	var v string

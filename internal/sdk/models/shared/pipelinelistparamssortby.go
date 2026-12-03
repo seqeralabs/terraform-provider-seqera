@@ -18,6 +18,15 @@ const (
 func (e PipelineListParamsSortBy) ToPointer() *PipelineListParamsSortBy {
 	return &e
 }
+
+// PipelineListParamsSortByValues returns every known PipelineListParamsSortBy value in schema order.
+func PipelineListParamsSortByValues() []PipelineListParamsSortBy {
+	return []PipelineListParamsSortBy{
+		PipelineListParamsSortByCreated,
+		PipelineListParamsSortByModified,
+		PipelineListParamsSortByName,
+	}
+}
 func (e *PipelineListParamsSortBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -19,6 +19,13 @@ const (
 func (e GithubCredentialProviderType) ToPointer() *GithubCredentialProviderType {
 	return &e
 }
+
+// GithubCredentialProviderTypeValues returns every known GithubCredentialProviderType value in schema order.
+func GithubCredentialProviderTypeValues() []GithubCredentialProviderType {
+	return []GithubCredentialProviderType{
+		GithubCredentialProviderTypeGithub,
+	}
+}
 func (e *GithubCredentialProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

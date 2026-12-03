@@ -18,6 +18,14 @@ const (
 func (e ActionLaunchRequestSyntaxParser) ToPointer() *ActionLaunchRequestSyntaxParser {
 	return &e
 }
+
+// ActionLaunchRequestSyntaxParserValues returns every known ActionLaunchRequestSyntaxParser value in schema order.
+func ActionLaunchRequestSyntaxParserValues() []ActionLaunchRequestSyntaxParser {
+	return []ActionLaunchRequestSyntaxParser{
+		ActionLaunchRequestSyntaxParserV1,
+		ActionLaunchRequestSyntaxParserV2,
+	}
+}
 func (e *ActionLaunchRequestSyntaxParser) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -19,6 +19,14 @@ const (
 func (e ProvisioningMode) ToPointer() *ProvisioningMode {
 	return &e
 }
+
+// ProvisioningModeValues returns every known ProvisioningMode value in schema order.
+func ProvisioningModeValues() []ProvisioningMode {
+	return []ProvisioningMode{
+		ProvisioningModeAuto,
+		ProvisioningModeManual,
+	}
+}
 func (e *ProvisioningMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

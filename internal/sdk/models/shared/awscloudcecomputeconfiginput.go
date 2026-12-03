@@ -19,6 +19,13 @@ const (
 func (e AwsCloudCEComputeConfigPlatform) ToPointer() *AwsCloudCEComputeConfigPlatform {
 	return &e
 }
+
+// AwsCloudCEComputeConfigPlatformValues returns every known AwsCloudCEComputeConfigPlatform value in schema order.
+func AwsCloudCEComputeConfigPlatformValues() []AwsCloudCEComputeConfigPlatform {
+	return []AwsCloudCEComputeConfigPlatform{
+		AwsCloudCEComputeConfigPlatformAwsCloud,
+	}
+}
 func (e *AwsCloudCEComputeConfigPlatform) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

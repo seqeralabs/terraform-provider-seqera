@@ -17,6 +17,14 @@ const (
 func (e PipelineSchemaAttributes) ToPointer() *PipelineSchemaAttributes {
 	return &e
 }
+
+// PipelineSchemaAttributesValues returns every known PipelineSchemaAttributes value in schema order.
+func PipelineSchemaAttributesValues() []PipelineSchemaAttributes {
+	return []PipelineSchemaAttributes{
+		PipelineSchemaAttributesSchema,
+		PipelineSchemaAttributesParams,
+	}
+}
 func (e *PipelineSchemaAttributes) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

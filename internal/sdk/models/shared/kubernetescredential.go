@@ -19,6 +19,13 @@ const (
 func (e KubernetesCredentialProviderType) ToPointer() *KubernetesCredentialProviderType {
 	return &e
 }
+
+// KubernetesCredentialProviderTypeValues returns every known KubernetesCredentialProviderType value in schema order.
+func KubernetesCredentialProviderTypeValues() []KubernetesCredentialProviderType {
+	return []KubernetesCredentialProviderType{
+		KubernetesCredentialProviderTypeK8s,
+	}
+}
 func (e *KubernetesCredentialProviderType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

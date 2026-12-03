@@ -20,6 +20,17 @@ const (
 func (e ActionSource) ToPointer() *ActionSource {
 	return &e
 }
+
+// ActionSourceValues returns every known ActionSource value in schema order.
+func ActionSourceValues() []ActionSource {
+	return []ActionSource{
+		ActionSourceGithub,
+		ActionSourceTower,
+		ActionSourceBucket,
+		ActionSourceCron,
+		ActionSourcePipelineStatus,
+	}
+}
 func (e *ActionSource) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

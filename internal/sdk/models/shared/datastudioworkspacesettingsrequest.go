@@ -19,6 +19,15 @@ const (
 func (e NameStrategy) ToPointer() *NameStrategy {
 	return &e
 }
+
+// NameStrategyValues returns every known NameStrategy value in schema order.
+func NameStrategyValues() []NameStrategy {
+	return []NameStrategy{
+		NameStrategyNone,
+		NameStrategyTagPrefix,
+		NameStrategyImageSuffix,
+	}
+}
 func (e *NameStrategy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

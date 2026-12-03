@@ -18,6 +18,15 @@ const (
 func (e ParticipantType) ToPointer() *ParticipantType {
 	return &e
 }
+
+// ParticipantTypeValues returns every known ParticipantType value in schema order.
+func ParticipantTypeValues() []ParticipantType {
+	return []ParticipantType{
+		ParticipantTypeMember,
+		ParticipantTypeTeam,
+		ParticipantTypeCollaborator,
+	}
+}
 func (e *ParticipantType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

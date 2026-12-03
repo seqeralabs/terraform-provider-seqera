@@ -19,6 +19,16 @@ const (
 func (e ActionStatus) ToPointer() *ActionStatus {
 	return &e
 }
+
+// ActionStatusValues returns every known ActionStatus value in schema order.
+func ActionStatusValues() []ActionStatus {
+	return []ActionStatus{
+		ActionStatusCreating,
+		ActionStatusActive,
+		ActionStatusError,
+		ActionStatusPaused,
+	}
+}
 func (e *ActionStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

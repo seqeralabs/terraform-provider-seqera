@@ -22,6 +22,19 @@ const (
 func (e DataStudioStatus) ToPointer() *DataStudioStatus {
 	return &e
 }
+
+// DataStudioStatusValues returns every known DataStudioStatus value in schema order.
+func DataStudioStatusValues() []DataStudioStatus {
+	return []DataStudioStatus{
+		DataStudioStatusStarting,
+		DataStudioStatusRunning,
+		DataStudioStatusStopping,
+		DataStudioStatusStopped,
+		DataStudioStatusErrored,
+		DataStudioStatusBuilding,
+		DataStudioStatusBuildFailed,
+	}
+}
 func (e *DataStudioStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

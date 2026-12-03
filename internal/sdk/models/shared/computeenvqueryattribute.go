@@ -17,6 +17,14 @@ const (
 func (e ComputeEnvQueryAttribute) ToPointer() *ComputeEnvQueryAttribute {
 	return &e
 }
+
+// ComputeEnvQueryAttributeValues returns every known ComputeEnvQueryAttribute value in schema order.
+func ComputeEnvQueryAttributeValues() []ComputeEnvQueryAttribute {
+	return []ComputeEnvQueryAttribute{
+		ComputeEnvQueryAttributeLabels,
+		ComputeEnvQueryAttributeResources,
+	}
+}
 func (e *ComputeEnvQueryAttribute) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

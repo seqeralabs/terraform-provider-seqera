@@ -18,6 +18,15 @@ const (
 func (e UpsertUserRequestWaveBuildNotification) ToPointer() *UpsertUserRequestWaveBuildNotification {
 	return &e
 }
+
+// UpsertUserRequestWaveBuildNotificationValues returns every known UpsertUserRequestWaveBuildNotification value in schema order.
+func UpsertUserRequestWaveBuildNotificationValues() []UpsertUserRequestWaveBuildNotification {
+	return []UpsertUserRequestWaveBuildNotification{
+		UpsertUserRequestWaveBuildNotificationAlwaysOn,
+		UpsertUserRequestWaveBuildNotificationOnError,
+		UpsertUserRequestWaveBuildNotificationAlwaysOff,
+	}
+}
 func (e *UpsertUserRequestWaveBuildNotification) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

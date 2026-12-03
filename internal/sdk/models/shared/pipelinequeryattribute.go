@@ -18,6 +18,15 @@ const (
 func (e PipelineQueryAttribute) ToPointer() *PipelineQueryAttribute {
 	return &e
 }
+
+// PipelineQueryAttributeValues returns every known PipelineQueryAttribute value in schema order.
+func PipelineQueryAttributeValues() []PipelineQueryAttribute {
+	return []PipelineQueryAttribute{
+		PipelineQueryAttributeOptimized,
+		PipelineQueryAttributeLabels,
+		PipelineQueryAttributeComputeEnv,
+	}
+}
 func (e *PipelineQueryAttribute) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

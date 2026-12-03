@@ -22,6 +22,19 @@ const (
 func (e TaskStatus) ToPointer() *TaskStatus {
 	return &e
 }
+
+// TaskStatusValues returns every known TaskStatus value in schema order.
+func TaskStatusValues() []TaskStatus {
+	return []TaskStatus{
+		TaskStatusNew,
+		TaskStatusSubmitted,
+		TaskStatusRunning,
+		TaskStatusCached,
+		TaskStatusCompleted,
+		TaskStatusFailed,
+		TaskStatusAborted,
+	}
+}
 func (e *TaskStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

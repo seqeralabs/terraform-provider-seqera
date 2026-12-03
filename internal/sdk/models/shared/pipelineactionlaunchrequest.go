@@ -18,6 +18,14 @@ const (
 func (e PipelineActionLaunchRequestSyntaxParser) ToPointer() *PipelineActionLaunchRequestSyntaxParser {
 	return &e
 }
+
+// PipelineActionLaunchRequestSyntaxParserValues returns every known PipelineActionLaunchRequestSyntaxParser value in schema order.
+func PipelineActionLaunchRequestSyntaxParserValues() []PipelineActionLaunchRequestSyntaxParser {
+	return []PipelineActionLaunchRequestSyntaxParser{
+		PipelineActionLaunchRequestSyntaxParserV1,
+		PipelineActionLaunchRequestSyntaxParserV2,
+	}
+}
 func (e *PipelineActionLaunchRequestSyntaxParser) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -16,6 +16,13 @@ const (
 func (e DatasetQueryAttribute) ToPointer() *DatasetQueryAttribute {
 	return &e
 }
+
+// DatasetQueryAttributeValues returns every known DatasetQueryAttribute value in schema order.
+func DatasetQueryAttributeValues() []DatasetQueryAttribute {
+	return []DatasetQueryAttribute{
+		DatasetQueryAttributeLabels,
+	}
+}
 func (e *DatasetQueryAttribute) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

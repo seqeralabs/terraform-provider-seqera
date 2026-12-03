@@ -21,6 +21,15 @@ const (
 func (e AgentActionSource) ToPointer() *AgentActionSource {
 	return &e
 }
+
+// AgentActionSourceValues returns every known AgentActionSource value in schema order.
+func AgentActionSourceValues() []AgentActionSource {
+	return []AgentActionSource{
+		AgentActionSourceBucket,
+		AgentActionSourceCron,
+		AgentActionSourcePipelineStatus,
+	}
+}
 func (e *AgentActionSource) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -135,6 +144,16 @@ const (
 
 func (e AgentActionStatus) ToPointer() *AgentActionStatus {
 	return &e
+}
+
+// AgentActionStatusValues returns every known AgentActionStatus value in schema order.
+func AgentActionStatusValues() []AgentActionStatus {
+	return []AgentActionStatus{
+		AgentActionStatusCreating,
+		AgentActionStatusActive,
+		AgentActionStatusError,
+		AgentActionStatusPaused,
+	}
 }
 func (e *AgentActionStatus) UnmarshalJSON(data []byte) error {
 	var v string
