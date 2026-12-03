@@ -12,8 +12,6 @@ type DeleteBudgetRequest struct {
 	OrgID int64 `pathParam:"style=simple,explode=false,name=orgId"`
 	// Budget type: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens.
 	Type shared.BudgetType `pathParam:"style=simple,explode=false,name=type"`
-	// Why the budget is removed, kept in the budget change history (at most 1000 characters)
-	Reason *string `queryParam:"style=form,explode=true,name=reason"`
 }
 
 func (d *DeleteBudgetRequest) GetOrgID() int64 {
@@ -28,13 +26,6 @@ func (d *DeleteBudgetRequest) GetType() shared.BudgetType {
 		return shared.BudgetType("")
 	}
 	return d.Type
-}
-
-func (d *DeleteBudgetRequest) GetReason() *string {
-	if d == nil {
-		return nil
-	}
-	return d.Reason
 }
 
 type DeleteBudgetResponse struct {

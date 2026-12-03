@@ -50,17 +50,10 @@ func (r *WorkspaceBudgetResourceModel) ToOperationsDeleteWorkspaceBudgetRequest(
 	workspaceID = r.WorkspaceID.ValueInt64()
 
 	typeVar := shared.BudgetType(r.Type.ValueString())
-	reason := new(string)
-	if !r.Reason.IsUnknown() && !r.Reason.IsNull() {
-		*reason = r.Reason.ValueString()
-	} else {
-		reason = nil
-	}
 	out := operations.DeleteWorkspaceBudgetRequest{
 		OrgID:       orgID,
 		WorkspaceID: workspaceID,
 		Type:        typeVar,
-		Reason:      reason,
 	}
 
 	return &out, diags

@@ -16,8 +16,6 @@ type DeleteWorkspaceBudgetAgentRequest struct {
 	Type shared.BudgetType `pathParam:"style=simple,explode=false,name=type"`
 	// Identifier of the workspace agent.
 	AgentID string `pathParam:"style=simple,explode=false,name=agentId"`
-	// Why the budget is removed, kept in the budget change history (at most 1000 characters)
-	Reason *string `queryParam:"style=form,explode=true,name=reason"`
 }
 
 func (d *DeleteWorkspaceBudgetAgentRequest) GetOrgID() int64 {
@@ -46,13 +44,6 @@ func (d *DeleteWorkspaceBudgetAgentRequest) GetAgentID() string {
 		return ""
 	}
 	return d.AgentID
-}
-
-func (d *DeleteWorkspaceBudgetAgentRequest) GetReason() *string {
-	if d == nil {
-		return nil
-	}
-	return d.Reason
 }
 
 type DeleteWorkspaceBudgetAgentResponse struct {

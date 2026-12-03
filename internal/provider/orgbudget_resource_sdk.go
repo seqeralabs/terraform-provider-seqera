@@ -47,16 +47,9 @@ func (r *OrgBudgetResourceModel) ToOperationsDeleteBudgetRequest(ctx context.Con
 	orgID = r.OrgID.ValueInt64()
 
 	typeVar := shared.BudgetType(r.Type.ValueString())
-	reason := new(string)
-	if !r.Reason.IsUnknown() && !r.Reason.IsNull() {
-		*reason = r.Reason.ValueString()
-	} else {
-		reason = nil
-	}
 	out := operations.DeleteBudgetRequest{
-		OrgID:  orgID,
-		Type:   typeVar,
-		Reason: reason,
+		OrgID: orgID,
+		Type:  typeVar,
 	}
 
 	return &out, diags

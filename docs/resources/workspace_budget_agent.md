@@ -49,7 +49,7 @@ resource "seqera_workspace_budget_agent" "triage_tokens" {
 
 ### Optional
 
-- `reason` (String) Why the budget is set, changed or removed, kept in the budget change history (at most 1000 characters). Sent with every change and when the budget is destroyed; never read back from Platform, so it causes no drift and is empty after import.
+- `reason` (String) Why the budget is set or changed, kept in the budget change history (at most 1000 characters). Sent when the budget is created or updated, not when it is destroyed, so Platform records a removal without a reason. Never read back from Platform, so it causes no drift and is empty after import.
 
 ## Import
 

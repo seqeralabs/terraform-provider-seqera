@@ -53,18 +53,11 @@ func (r *WorkspaceBudgetAgentResourceModel) ToOperationsDeleteWorkspaceBudgetAge
 	var agentID string
 	agentID = r.AgentID.ValueString()
 
-	reason := new(string)
-	if !r.Reason.IsUnknown() && !r.Reason.IsNull() {
-		*reason = r.Reason.ValueString()
-	} else {
-		reason = nil
-	}
 	out := operations.DeleteWorkspaceBudgetAgentRequest{
 		OrgID:       orgID,
 		WorkspaceID: workspaceID,
 		Type:        typeVar,
 		AgentID:     agentID,
-		Reason:      reason,
 	}
 
 	return &out, diags

@@ -53,18 +53,11 @@ func (r *WorkspaceBudgetMemberResourceModel) ToOperationsDeleteWorkspaceBudgetMe
 	var userID int64
 	userID = r.UserID.ValueInt64()
 
-	reason := new(string)
-	if !r.Reason.IsUnknown() && !r.Reason.IsNull() {
-		*reason = r.Reason.ValueString()
-	} else {
-		reason = nil
-	}
 	out := operations.DeleteWorkspaceBudgetMemberRequest{
 		OrgID:       orgID,
 		WorkspaceID: workspaceID,
 		Type:        typeVar,
 		UserID:      userID,
-		Reason:      reason,
 	}
 
 	return &out, diags

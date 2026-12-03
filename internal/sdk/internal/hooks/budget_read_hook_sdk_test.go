@@ -115,8 +115,8 @@ func TestBudgetReadSDK_ScopeGone(t *testing.T) {
 }
 
 // The member and agent resources write through overlay-declared paths with a
-// literal holder type; they must reach the upstream holder endpoint URLs, and
-// DELETE must carry the reason as a query parameter.
+// literal holder type; they must reach the upstream holder endpoint URLs.
+// DELETE carries no reason: it is only sent when a budget is set or changed.
 func TestBudgetHolderWritesHitUpstreamURLs(t *testing.T) {
 	var seen []string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -131,12 +131,11 @@ func TestBudgetHolderWritesHitUpstreamURLs(t *testing.T) {
 	defer srv.Close()
 	client := sdk.New(sdk.WithServerURL(srv.URL), sdk.WithSecurity(shared.Security{BearerAuth: sdk.Pointer("token")}))
 	ctx := context.Background()
-	reason := "offboarding"
 
 	if _, err := client.Budgets.UpdateWorkspaceBudgetMember(ctx, operations.UpdateWorkspaceBudgetMemberRequest{OrgID: 1, WorkspaceID: 2, Type: shared.BudgetTypeTokens, UserID: 42, UpdateBudgetRequest: shared.UpdateBudgetRequest{Amount: 5}}); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := client.Budgets.DeleteWorkspaceBudgetMember(ctx, operations.DeleteWorkspaceBudgetMemberRequest{OrgID: 1, WorkspaceID: 2, Type: shared.BudgetTypeTokens, UserID: 42, Reason: &reason}); err != nil {
+	if _, err := client.Budgets.DeleteWorkspaceBudgetMember(ctx, operations.DeleteWorkspaceBudgetMemberRequest{OrgID: 1, WorkspaceID: 2, Type: shared.BudgetTypeTokens, UserID: 42}); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := client.Budgets.UpdateWorkspaceBudgetAgent(ctx, operations.UpdateWorkspaceBudgetAgentRequest{OrgID: 1, WorkspaceID: 2, Type: shared.BudgetTypeCPUHours, AgentID: "agent-1", UpdateBudgetRequest: shared.UpdateBudgetRequest{Amount: 5}}); err != nil {
@@ -144,7 +143,7 @@ func TestBudgetHolderWritesHitUpstreamURLs(t *testing.T) {
 	}
 	want := []string{
 		"PUT /orgs/1/workspaces/2/budgets/TOKENS/holders/USER/42",
-		"DELETE /orgs/1/workspaces/2/budgets/TOKENS/holders/USER/42?reason=offboarding",
+		"DELETE /orgs/1/workspaces/2/budgets/TOKENS/holders/USER/42",
 		"PUT /orgs/1/workspaces/2/budgets/CPU_HOURS/holders/AGENT/agent-1",
 	}
 	if len(seen) != len(want) {
