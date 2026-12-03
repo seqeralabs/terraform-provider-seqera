@@ -44,6 +44,14 @@ func initHooks(h *Hooks) {
 	ceDeleteErrorHook := &CEDeleteErrorHook{}
 	h.registerAfterSuccessHook(ceDeleteErrorHook)
 
+	// Register budget read hook: Platform has no single-budget GET, so the
+	// synthetic Describe*Budget* reads declared in overlays/budgets.yaml are
+	// rewritten to the budget list/describe endpoints and their matching entry
+	// is reshaped into the single budget (404 when none is set)
+	budgetReadHook := &BudgetReadHook{}
+	h.registerBeforeRequestHook(budgetReadHook)
+	h.registerAfterSuccessHook(budgetReadHook)
+
 	// exampleHook := &ExampleHook{}
 
 	// h.registerSDKInitHook(exampleHook)
