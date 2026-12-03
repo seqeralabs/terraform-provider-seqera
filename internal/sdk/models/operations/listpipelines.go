@@ -16,11 +16,11 @@ type ListPipelinesRequest struct {
 	Max *int `queryParam:"style=form,explode=true,name=max"`
 	// Pagination offset
 	Offset *int `queryParam:"style=form,explode=true,name=offset"`
-	// Sort field (`NAME` by default)
+	// Sort field (`NAME` by default). The former names `CREATED` and `MODIFIED` are still accepted for `CREATED_DATE` and `UPDATED_DATE`.
 	SortBy *shared.PipelineListParamsSortBy `queryParam:"style=form,explode=true,name=sortBy"`
 	// Sort direction (`ASCENDING` by default)
 	SortDir *shared.PipelineListParamsSortDir `queryParam:"style=form,explode=true,name=sortDir"`
-	// Optional case-insensitive search of pipeline names and descriptions. Use double quotes for an exact match and `*` as a wildcard.
+	// Optional case-insensitive search of pipeline names and descriptions. Use double quotes for an exact match, and `*` at the start or end to match any text there.
 	Search *string `queryParam:"style=form,explode=true,name=search"`
 	// Filter visibility parameter
 	Visibility *string `queryParam:"style=form,explode=true,name=visibility"`

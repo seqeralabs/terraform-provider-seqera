@@ -5,7 +5,7 @@ package shared
 type Outputs struct {
 }
 
-type Request struct {
+type RunLogRequest struct {
 	Tags                     map[string]string `json:"tags,omitempty"`
 	WorkflowEngineParameters map[string]string `json:"workflow_engine_parameters,omitempty"`
 	WorkflowParams           *string           `json:"workflow_params,omitempty"`
@@ -14,42 +14,42 @@ type Request struct {
 	WorkflowURL              *string           `json:"workflow_url,omitempty"`
 }
 
-func (r *Request) GetTags() map[string]string {
+func (r *RunLogRequest) GetTags() map[string]string {
 	if r == nil {
 		return nil
 	}
 	return r.Tags
 }
 
-func (r *Request) GetWorkflowEngineParameters() map[string]string {
+func (r *RunLogRequest) GetWorkflowEngineParameters() map[string]string {
 	if r == nil {
 		return nil
 	}
 	return r.WorkflowEngineParameters
 }
 
-func (r *Request) GetWorkflowParams() *string {
+func (r *RunLogRequest) GetWorkflowParams() *string {
 	if r == nil {
 		return nil
 	}
 	return r.WorkflowParams
 }
 
-func (r *Request) GetWorkflowType() *string {
+func (r *RunLogRequest) GetWorkflowType() *string {
 	if r == nil {
 		return nil
 	}
 	return r.WorkflowType
 }
 
-func (r *Request) GetWorkflowTypeVersion() *string {
+func (r *RunLogRequest) GetWorkflowTypeVersion() *string {
 	if r == nil {
 		return nil
 	}
 	return r.WorkflowTypeVersion
 }
 
-func (r *Request) GetWorkflowURL() *string {
+func (r *RunLogRequest) GetWorkflowURL() *string {
 	if r == nil {
 		return nil
 	}
@@ -57,12 +57,12 @@ func (r *Request) GetWorkflowURL() *string {
 }
 
 type RunLog struct {
-	Outputs  *Outputs `json:"outputs,omitempty"`
-	Request  *Request `json:"request,omitempty"`
-	RunID    *string  `json:"run_id,omitempty"`
-	RunLog   *Log     `json:"run_log,omitempty"`
-	State    *State   `json:"state,omitempty"`
-	TaskLogs []Log    `json:"task_logs,omitempty"`
+	Outputs  *Outputs       `json:"outputs,omitempty"`
+	Request  *RunLogRequest `json:"request,omitempty"`
+	RunID    *string        `json:"run_id,omitempty"`
+	RunLog   *Log           `json:"run_log,omitempty"`
+	State    *State         `json:"state,omitempty"`
+	TaskLogs []Log          `json:"task_logs,omitempty"`
 }
 
 func (r *RunLog) GetOutputs() *Outputs {
@@ -72,7 +72,7 @@ func (r *RunLog) GetOutputs() *Outputs {
 	return r.Outputs
 }
 
-func (r *RunLog) GetRequest() *Request {
+func (r *RunLog) GetRequest() *RunLogRequest {
 	if r == nil {
 		return nil
 	}

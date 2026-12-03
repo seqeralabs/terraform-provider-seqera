@@ -6,14 +6,15 @@ type TriggerContext struct {
 }
 
 type LaunchAgentRequest struct {
-	AgentConfigID  *string                   `json:"agentConfigId,omitempty"`
+	// Configured agent id. The run acts as the service account the agent binds
+	AgentConfigID  string                    `json:"agentConfigId"`
 	Instructions   *string                   `json:"instructions,omitempty"`
 	TriggerContext map[string]TriggerContext `json:"triggerContext,omitempty"`
 }
 
-func (l *LaunchAgentRequest) GetAgentConfigID() *string {
+func (l *LaunchAgentRequest) GetAgentConfigID() string {
 	if l == nil {
-		return nil
+		return ""
 	}
 	return l.AgentConfigID
 }

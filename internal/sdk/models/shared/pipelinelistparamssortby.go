@@ -10,9 +10,9 @@ import (
 type PipelineListParamsSortBy string
 
 const (
-	PipelineListParamsSortByCreated  PipelineListParamsSortBy = "CREATED"
-	PipelineListParamsSortByModified PipelineListParamsSortBy = "MODIFIED"
-	PipelineListParamsSortByName     PipelineListParamsSortBy = "NAME"
+	PipelineListParamsSortByCreatedDate PipelineListParamsSortBy = "CREATED_DATE"
+	PipelineListParamsSortByUpdatedDate PipelineListParamsSortBy = "UPDATED_DATE"
+	PipelineListParamsSortByName        PipelineListParamsSortBy = "NAME"
 )
 
 func (e PipelineListParamsSortBy) ToPointer() *PipelineListParamsSortBy {
@@ -22,8 +22,8 @@ func (e PipelineListParamsSortBy) ToPointer() *PipelineListParamsSortBy {
 // PipelineListParamsSortByValues returns every known PipelineListParamsSortBy value in schema order.
 func PipelineListParamsSortByValues() []PipelineListParamsSortBy {
 	return []PipelineListParamsSortBy{
-		PipelineListParamsSortByCreated,
-		PipelineListParamsSortByModified,
+		PipelineListParamsSortByCreatedDate,
+		PipelineListParamsSortByUpdatedDate,
 		PipelineListParamsSortByName,
 	}
 }
@@ -33,9 +33,9 @@ func (e *PipelineListParamsSortBy) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	switch v {
-	case "CREATED":
+	case "CREATED_DATE":
 		fallthrough
-	case "MODIFIED":
+	case "UPDATED_DATE":
 		fallthrough
 	case "NAME":
 		*e = PipelineListParamsSortBy(v)
