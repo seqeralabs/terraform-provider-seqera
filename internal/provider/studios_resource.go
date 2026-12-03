@@ -55,28 +55,28 @@ type StudiosResource struct {
 
 // StudiosResourceModel describes the resource data model.
 type StudiosResourceModel struct {
-	AllowedUserIds      []types.Int64                    `tfsdk:"allowed_user_ids"`
-	AllowedUsers        []tfTypes.UserInfo               `tfsdk:"allowed_users"`
-	AutoStart           types.Bool                       `queryParam:"style=form,explode=true,name=autoStart" tfsdk:"auto_start"`
-	BaseImage           types.String                     `tfsdk:"base_image"`
-	ComputeEnvID        types.String                     `tfsdk:"compute_env_id"`
-	Configuration       *tfTypes.DataStudioConfiguration `tfsdk:"configuration"`
-	CustomIcon          types.String                     `tfsdk:"custom_icon"`
-	CustomIconID        types.String                     `tfsdk:"custom_icon_id"`
-	CustomImage         types.Bool                       `tfsdk:"custom_image"`
-	DataStudioToolURL   types.String                     `tfsdk:"data_studio_tool_url"`
-	Description         types.String                     `tfsdk:"description"`
-	ID                  types.String                     `tfsdk:"id"`
-	InitialCheckpointID types.Int64                      `tfsdk:"initial_checkpoint_id"`
-	IsPrivate           types.Bool                       `tfsdk:"is_private"`
-	LabelIds            []types.Int64                    `tfsdk:"label_ids"`
-	Name                types.String                     `tfsdk:"name"`
-	RemoteConfig        *tfTypes.RemoteConfig            `tfsdk:"remote_config"`
-	SessionID           types.String                     `tfsdk:"session_id"`
-	Spot                types.Bool                       `tfsdk:"spot"`
-	SSHDetails          *tfTypes.SSHDetails              `tfsdk:"ssh_details"`
-	WaveBuildURL        types.String                     `tfsdk:"wave_build_url"`
-	WorkspaceID         types.Int64                      `queryParam:"style=form,explode=true,name=workspaceId" tfsdk:"workspace_id"`
+	AllowedUserIds      []types.Int64                                `tfsdk:"allowed_user_ids"`
+	AllowedUsers        []tfTypes.UserInfo                           `tfsdk:"allowed_users"`
+	AutoStart           types.Bool                                   `queryParam:"style=form,explode=true,name=autoStart" tfsdk:"auto_start"`
+	BaseImage           types.String                                 `tfsdk:"base_image"`
+	ComputeEnvID        types.String                                 `tfsdk:"compute_env_id"`
+	Configuration       *tfTypes.DataStudioConfiguration             `tfsdk:"configuration"`
+	CustomIcon          types.String                                 `tfsdk:"custom_icon"`
+	CustomIconID        types.String                                 `tfsdk:"custom_icon_id"`
+	CustomImage         types.Bool                                   `tfsdk:"custom_image"`
+	DataStudioToolURL   types.String                                 `tfsdk:"data_studio_tool_url"`
+	Description         types.String                                 `tfsdk:"description"`
+	ID                  types.String                                 `tfsdk:"id"`
+	InitialCheckpointID types.Int64                                  `tfsdk:"initial_checkpoint_id"`
+	IsPrivate           types.Bool                                   `tfsdk:"is_private"`
+	LabelIds            []types.Int64                                `tfsdk:"label_ids"`
+	Name                types.String                                 `tfsdk:"name"`
+	RemoteConfig        *tfTypes.DataStudioCreateRequestRemoteConfig `tfsdk:"remote_config"`
+	SessionID           types.String                                 `tfsdk:"session_id"`
+	Spot                types.Bool                                   `tfsdk:"spot"`
+	SSHDetails          *tfTypes.DataStudioDtoSSHDetails             `tfsdk:"ssh_details"`
+	WaveBuildURL        types.String                                 `tfsdk:"wave_build_url"`
+	WorkspaceID         types.Int64                                  `queryParam:"style=form,explode=true,name=workspaceId" tfsdk:"workspace_id"`
 }
 
 func (r *StudiosResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {

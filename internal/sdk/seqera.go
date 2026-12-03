@@ -2,7 +2,7 @@
 
 package sdk
 
-// Generated from OpenAPI doc version 1.274.4 and generator version 2.969.4
+// Generated from OpenAPI doc version 1.280.0 and generator version 2.969.4
 
 import (
 	"context"
@@ -75,6 +75,8 @@ type Seqera struct {
 	Lineage *Lineage
 	// Organizations
 	Orgs *Orgs
+	// Monthly CPU-hour and token budgets of organizations, workspaces, members and agents
+	Budgets *Budgets
 	// Service accounts in an organization context
 	ServiceAccounts *ServiceAccounts
 	// Teams in an organization context
@@ -183,10 +185,10 @@ func New(opts ...SDKOption) *Seqera {
 	sdk := &Seqera{
 		SDKVersion: "0.45.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 0.45.0 2.969.4 1.274.4 github.com/seqeralabs/terraform-provider-seqera/internal/sdk",
+			UserAgent:         "speakeasy-sdk/terraform 0.45.0 2.969.4 1.280.0 github.com/seqeralabs/terraform-provider-seqera/internal/sdk",
 			SDKVersion:        "0.45.0",
 			GenVersion:        "2.969.4",
-			OpenAPIDocVersion: "1.274.4",
+			OpenAPIDocVersion: "1.280.0",
 			ServerList:        ServerList,
 		},
 		hooks: hooks.New(),
@@ -222,6 +224,7 @@ func New(opts ...SDKOption) *Seqera {
 	sdk.Launch = newLaunch(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Lineage = newLineage(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Orgs = newOrgs(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Budgets = newBudgets(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ServiceAccounts = newServiceAccounts(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Teams = newTeams(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Workspaces = newWorkspaces(sdk, sdk.sdkConfiguration, sdk.hooks)

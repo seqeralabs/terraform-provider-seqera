@@ -3,8 +3,17 @@
 package shared
 
 type CredentialsSetupValuesResponse struct {
+	// Read-only setup snippet to paste at the cloud provider: for AWS, the IAM role trust policy to attach to each role. It names the `aws` partition and an `<account-id>` placeholder, which the administrator replaces with each role's account. Null for other providers, or when the installation has no public address.
+	SetupSnippet *string `json:"setupSnippet,omitempty"`
 	// Labelled values to copy into the cloud provider console. Empty when the provider has nothing to surface.
 	SetupValues []CredentialsSetupValue `json:"setupValues,omitempty"`
+}
+
+func (c *CredentialsSetupValuesResponse) GetSetupSnippet() *string {
+	if c == nil {
+		return nil
+	}
+	return c.SetupSnippet
 }
 
 func (c *CredentialsSetupValuesResponse) GetSetupValues() []CredentialsSetupValue {

@@ -2,8 +2,8 @@
 
 package shared
 
-// RemoteConfig - Build the Studio from a Git repository. Platform reads `.seqera/studio-config.yaml` from the repository and builds the image with Wave on first start. Values set explicitly on the Studio take precedence over the repository configuration. Exactly one of `data_studio_tool_url` or `remote_config` must be set.
-type RemoteConfig struct {
+// DataStudioCreateRequestRemoteConfig - Build the Studio from a Git repository. Platform reads `.seqera/studio-config.yaml` from the repository and builds the image with Wave on first start. Values set explicitly on the Studio take precedence over the repository configuration. Exactly one of `data_studio_tool_url` or `remote_config` must be set.
+type DataStudioCreateRequestRemoteConfig struct {
 	// Commit SHA the Studio was created from. Resolved by Platform from `revision`; to pin a Studio to a commit, set `revision` to the full commit SHA.
 	CommitID *string `json:"commitId,omitempty"`
 	// URL of the Git repository containing the Studio configuration.
@@ -12,25 +12,25 @@ type RemoteConfig struct {
 	Revision *string `json:"revision,omitempty"`
 }
 
-func (r *RemoteConfig) GetCommitID() *string {
-	if r == nil {
+func (d *DataStudioCreateRequestRemoteConfig) GetCommitID() *string {
+	if d == nil {
 		return nil
 	}
-	return r.CommitID
+	return d.CommitID
 }
 
-func (r *RemoteConfig) GetRepository() string {
-	if r == nil {
+func (d *DataStudioCreateRequestRemoteConfig) GetRepository() string {
+	if d == nil {
 		return ""
 	}
-	return r.Repository
+	return d.Repository
 }
 
-func (r *RemoteConfig) GetRevision() *string {
-	if r == nil {
+func (d *DataStudioCreateRequestRemoteConfig) GetRevision() *string {
+	if d == nil {
 		return nil
 	}
-	return r.Revision
+	return d.Revision
 }
 
 type DataStudioCreateRequest struct {
@@ -50,7 +50,7 @@ type DataStudioCreateRequest struct {
 	LabelIds []int64 `json:"labelIds,omitempty"`
 	Name     string  `json:"name"`
 	// Build the Studio from a Git repository. Platform reads `.seqera/studio-config.yaml` from the repository and builds the image with Wave on first start. Values set explicitly on the Studio take precedence over the repository configuration. Exactly one of `data_studio_tool_url` or `remote_config` must be set.
-	RemoteConfig *RemoteConfig `json:"remoteConfig,omitempty"`
+	RemoteConfig *DataStudioCreateRequestRemoteConfig `json:"remoteConfig,omitempty"`
 	// Whether to use spot or on-demand instances. Studios using Spot instances are not compatible with batch compute environments.
 	Spot *bool `json:"spot,omitempty"`
 }
@@ -125,7 +125,7 @@ func (d *DataStudioCreateRequest) GetName() string {
 	return d.Name
 }
 
-func (d *DataStudioCreateRequest) GetRemoteConfig() *RemoteConfig {
+func (d *DataStudioCreateRequest) GetRemoteConfig() *DataStudioCreateRequestRemoteConfig {
 	if d == nil {
 		return nil
 	}

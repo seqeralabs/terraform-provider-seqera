@@ -5,7 +5,9 @@ package shared
 type ValidateCredentialsResponse struct {
 	// Provider-supplied error detail. Null when the credentials are valid.
 	Message *string `json:"message,omitempty"`
-	// Validation health resulting from the probe. AVAILABLE = the probe succeeded; INVALID = the provider authoritatively rejected the credentials; on a transient failure this carries the unchanged persisted status.
+	// Outcome of each role of Workload Identity credentials, in the order the roles are tried. Null for other credential types.
+	Roles []WorkloadIdentityRoleValidation `json:"roles,omitempty"`
+	// Validation health resulting from the probe. AVAILABLE = the probe succeeded; INVALID = the provider authoritatively rejected the credentials; PARTIALLY_INVALID = some roles of Workload Identity credentials are invalid, not all; on a transient failure this carries the unchanged persisted status.
 	Status *CredentialsStatus `json:"status,omitempty"`
 	// True when validation could not reach the provider (network error / 5xx). When true the persisted status is left untouched and MUST NOT be interpreted as an authoritative reject.
 	TransientError *bool `json:"transientError,omitempty"`
@@ -16,6 +18,13 @@ func (v *ValidateCredentialsResponse) GetMessage() *string {
 		return nil
 	}
 	return v.Message
+}
+
+func (v *ValidateCredentialsResponse) GetRoles() []WorkloadIdentityRoleValidation {
+	if v == nil {
+		return nil
+	}
+	return v.Roles
 }
 
 func (v *ValidateCredentialsResponse) GetStatus() *CredentialsStatus {

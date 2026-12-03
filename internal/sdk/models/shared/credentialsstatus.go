@@ -10,8 +10,9 @@ import (
 type CredentialsStatus string
 
 const (
-	CredentialsStatusAvailable CredentialsStatus = "AVAILABLE"
-	CredentialsStatusInvalid   CredentialsStatus = "INVALID"
+	CredentialsStatusAvailable        CredentialsStatus = "AVAILABLE"
+	CredentialsStatusInvalid          CredentialsStatus = "INVALID"
+	CredentialsStatusPartiallyInvalid CredentialsStatus = "PARTIALLY_INVALID"
 )
 
 func (e CredentialsStatus) ToPointer() *CredentialsStatus {
@@ -23,6 +24,7 @@ func CredentialsStatusValues() []CredentialsStatus {
 	return []CredentialsStatus{
 		CredentialsStatusAvailable,
 		CredentialsStatusInvalid,
+		CredentialsStatusPartiallyInvalid,
 	}
 }
 func (e *CredentialsStatus) UnmarshalJSON(data []byte) error {
@@ -34,6 +36,8 @@ func (e *CredentialsStatus) UnmarshalJSON(data []byte) error {
 	case "AVAILABLE":
 		fallthrough
 	case "INVALID":
+		fallthrough
+	case "PARTIALLY_INVALID":
 		*e = CredentialsStatus(v)
 		return nil
 	default:

@@ -6,8 +6,8 @@ import (
 	"github.com/seqeralabs/terraform-provider-seqera/internal/sdk/internal/utils"
 )
 
-// SSHDetails - SSH connection details for a Studio session
-type SSHDetails struct {
+// DataStudioDtoSSHDetails - SSH connection details for a Studio session
+type DataStudioDtoSSHDetails struct {
 	// The full SSH command to execute
 	Command string `json:"command"`
 	// The hostname to connect to
@@ -18,32 +18,32 @@ type SSHDetails struct {
 	User string `json:"user"`
 }
 
-func (s *SSHDetails) GetCommand() string {
-	if s == nil {
+func (d *DataStudioDtoSSHDetails) GetCommand() string {
+	if d == nil {
 		return ""
 	}
-	return s.Command
+	return d.Command
 }
 
-func (s *SSHDetails) GetHost() string {
-	if s == nil {
+func (d *DataStudioDtoSSHDetails) GetHost() string {
+	if d == nil {
 		return ""
 	}
-	return s.Host
+	return d.Host
 }
 
-func (s *SSHDetails) GetPort() int {
-	if s == nil {
+func (d *DataStudioDtoSSHDetails) GetPort() int {
+	if d == nil {
 		return 0
 	}
-	return s.Port
+	return d.Port
 }
 
-func (s *SSHDetails) GetUser() string {
-	if s == nil {
+func (d *DataStudioDtoSSHDetails) GetUser() string {
+	if d == nil {
 		return ""
 	}
-	return s.User
+	return d.User
 }
 
 type DataStudioDtoConfiguration struct {
@@ -160,9 +160,9 @@ type DataStudioDto struct {
 	Name         *string                    `json:"name,omitempty"`
 	RemoteConfig *StudioRemoteConfiguration `json:"remoteConfig,omitempty"`
 	// Unique identifier for the Studio session
-	SessionID  *string     `json:"sessionId,omitempty"`
-	SSHDetails *SSHDetails `json:"sshDetails,omitempty"`
-	Starred    *bool       `json:"starred,omitempty"`
+	SessionID  *string                  `json:"sessionId,omitempty"`
+	SSHDetails *DataStudioDtoSSHDetails `json:"sshDetails,omitempty"`
+	Starred    *bool                    `json:"starred,omitempty"`
 	// URL of the Wave build for this Studio's image, if one was built.
 	WaveBuildURL *string `json:"waveBuildUrl,omitempty"`
 	// Numeric identifier of the workspace containing the Studio
@@ -260,7 +260,7 @@ func (d *DataStudioDto) GetSessionID() *string {
 	return d.SessionID
 }
 
-func (d *DataStudioDto) GetSSHDetails() *SSHDetails {
+func (d *DataStudioDto) GetSSHDetails() *DataStudioDtoSSHDetails {
 	if d == nil {
 		return nil
 	}

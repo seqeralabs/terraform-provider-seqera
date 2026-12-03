@@ -6,7 +6,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type SSHDetails struct {
+type DataStudioDtoSSHDetails struct {
 	Command types.String `tfsdk:"command"`
 	Host    types.String `tfsdk:"host"`
 	Port    types.Int32  `tfsdk:"port"`
