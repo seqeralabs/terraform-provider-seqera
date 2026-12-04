@@ -13,8 +13,6 @@ type UpdateBudgetResponse struct {
 	CreatedAt *time.Time  `json:"createdAt,omitempty"`
 	Type      *BudgetType `json:"type,omitempty"`
 	UpdatedAt *time.Time  `json:"updatedAt,omitempty"`
-	// Null for the organization budget
-	WorkspaceID *int64 `json:"workspaceId,omitempty"`
 }
 
 func (u UpdateBudgetResponse) MarshalJSON() ([]byte, error) {
@@ -54,11 +52,4 @@ func (u *UpdateBudgetResponse) GetUpdatedAt() *time.Time {
 		return nil
 	}
 	return u.UpdatedAt
-}
-
-func (u *UpdateBudgetResponse) GetWorkspaceID() *int64 {
-	if u == nil {
-		return nil
-	}
-	return u.WorkspaceID
 }

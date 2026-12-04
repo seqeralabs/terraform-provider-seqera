@@ -5999,17 +5999,14 @@ paths:
           schema:
             type: integer
             format: int64
+          x-speakeasy-param-force-new: true
         - name: type
           in: path
-          description: Budget type
+          description: 'Budget type: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens.'
           required: true
           schema:
             $ref: '#/components/schemas/BudgetType'
-        - name: reason
-          in: query
-          description: Why the budget is removed, kept in the budget change history (at most 1000 characters)
-          schema:
-            type: string
+          x-speakeasy-param-force-new: true
       responses:
         '204':
           description: OK - No content
@@ -6032,6 +6029,9 @@ paths:
         - ClientCredentials: []
       tags:
         - budgets
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: OrgBudget#delete
     put:
       operationId: UpdateBudget
       summary: Set organization budget
@@ -6044,12 +6044,14 @@ paths:
           schema:
             type: integer
             format: int64
+          x-speakeasy-param-force-new: true
         - name: type
           in: path
-          description: Budget type
+          description: 'Budget type: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens.'
           required: true
           schema:
             $ref: '#/components/schemas/BudgetType'
+          x-speakeasy-param-force-new: true
       requestBody:
         description: Budget amount and reason
         required: true
@@ -6083,6 +6085,54 @@ paths:
         - ClientCredentials: []
       tags:
         - budgets
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource:
+          - OrgBudget#create
+          - OrgBudget#update
+    get:
+      operationId: DescribeOrgBudget
+      summary: Describe organization budget (synthetic)
+      description: 'Not a Platform endpoint: the SDK answers it from List organization budgets. Returns the organization budget of the given type, or 404 when none is set.'
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+          x-speakeasy-param-force-new: true
+        - name: type
+          in: path
+          description: 'Budget type: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens.'
+          required: true
+          schema:
+            $ref: '#/components/schemas/BudgetType'
+          x-speakeasy-param-force-new: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrgBudget'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: No budget of this type, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+        - ClientCredentials: []
+      tags:
+        - budgets
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: OrgBudget#read
   /orgs/{orgId}/collaborators:
     get:
       operationId: ListOrganizationCollaborators
@@ -8251,6 +8301,7 @@ paths:
           schema:
             type: integer
             format: int64
+          x-speakeasy-param-force-new: true
         - name: workspaceId
           in: path
           description: Workspace numeric identifier
@@ -8258,17 +8309,14 @@ paths:
           schema:
             type: integer
             format: int64
+          x-speakeasy-param-force-new: true
         - name: type
           in: path
-          description: Budget type
+          description: 'Budget type: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens.'
           required: true
           schema:
             $ref: '#/components/schemas/BudgetType'
-        - name: reason
-          in: query
-          description: Why the budget is removed, kept in the budget change history (at most 1000 characters)
-          schema:
-            type: string
+          x-speakeasy-param-force-new: true
       responses:
         '204':
           description: OK - No content
@@ -8291,6 +8339,9 @@ paths:
         - ClientCredentials: []
       tags:
         - budgets
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: WorkspaceBudget#delete
     put:
       operationId: UpdateWorkspaceBudget
       summary: Set workspace budget
@@ -8303,6 +8354,7 @@ paths:
           schema:
             type: integer
             format: int64
+          x-speakeasy-param-force-new: true
         - name: workspaceId
           in: path
           description: Workspace numeric identifier
@@ -8310,12 +8362,14 @@ paths:
           schema:
             type: integer
             format: int64
+          x-speakeasy-param-force-new: true
         - name: type
           in: path
-          description: Budget type
+          description: 'Budget type: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens.'
           required: true
           schema:
             $ref: '#/components/schemas/BudgetType'
+          x-speakeasy-param-force-new: true
       requestBody:
         description: Budget amount and reason
         required: true
@@ -8349,6 +8403,62 @@ paths:
         - ClientCredentials: []
       tags:
         - budgets
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource:
+          - WorkspaceBudget#create
+          - WorkspaceBudget#update
+    get:
+      operationId: DescribeWorkspaceBudget
+      summary: Describe workspace budget (synthetic)
+      description: 'Not a Platform endpoint: the SDK answers it from List workspace budgets. Returns the workspace budget of the given type, or 404 when none is set.'
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+          x-speakeasy-param-force-new: true
+        - name: workspaceId
+          in: path
+          description: Workspace numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+          x-speakeasy-param-force-new: true
+        - name: type
+          in: path
+          description: 'Budget type: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens.'
+          required: true
+          schema:
+            $ref: '#/components/schemas/BudgetType'
+          x-speakeasy-param-force-new: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkspaceBudget'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: No budget of this type, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+        - ClientCredentials: []
+      tags:
+        - budgets
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: WorkspaceBudget#read
   /orgs/{orgId}/workspaces/{workspaceId}/budgets/{type}/holders/{holderType}/{holderId}:
     delete:
       operationId: DeleteHolderBudget
@@ -14601,6 +14711,271 @@ paths:
       security:
         - BearerAuth: []
         - ClientCredentials: []
+  /orgs/{orgId}/workspaces/{workspaceId}/budgets/{type}/holders/USER/{userId}:
+    parameters:
+      - name: orgId
+        in: path
+        description: Organization numeric identifier
+        required: true
+        x-speakeasy-param-force-new: true
+        schema:
+          type: integer
+          format: int64
+      - name: workspaceId
+        in: path
+        description: Workspace numeric identifier
+        required: true
+        x-speakeasy-param-force-new: true
+        schema:
+          type: integer
+          format: int64
+      - name: type
+        in: path
+        description: 'Budget type: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens.'
+        required: true
+        x-speakeasy-param-force-new: true
+        schema:
+          $ref: '#/components/schemas/BudgetType'
+      - name: userId
+        in: path
+        description: User numeric identifier of the workspace member.
+        required: true
+        x-speakeasy-param-force-new: true
+        schema:
+          type: integer
+          format: int64
+    put:
+      operationId: UpdateWorkspaceBudgetMember
+      summary: Set member budget
+      description: 'Sets the monthly budget of the given type of a workspace member. Same endpoint as UpdateHolderBudget with holderType USER.'
+      requestBody:
+        description: Budget amount and reason
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBudgetRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateBudgetResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+        - ClientCredentials: []
+      tags:
+        - budgets
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource:
+          - WorkspaceBudgetMember#create
+          - WorkspaceBudgetMember#update
+    delete:
+      operationId: DeleteWorkspaceBudgetMember
+      summary: Remove member budget
+      description: 'Removes the monthly budget of the given type of a workspace member. Same endpoint as DeleteHolderBudget with holderType USER.'
+      responses:
+        '204':
+          description: OK - No content
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+        - ClientCredentials: []
+      tags:
+        - budgets
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: WorkspaceBudgetMember#delete
+    # Synthetic read: rewritten by the budget read hook to
+    # GET /orgs/{orgId}/workspaces/{workspaceId}/budgets.
+    get:
+      operationId: DescribeWorkspaceBudgetMember
+      summary: Describe member budget (synthetic)
+      description: 'Not a Platform endpoint: the SDK answers it from List workspace budgets. Returns the budget of the given type of a workspace member, or 404 when none is set.'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkspaceBudgetMember'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: No budget of this type, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+        - ClientCredentials: []
+      tags:
+        - budgets
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: WorkspaceBudgetMember#read
+  /orgs/{orgId}/workspaces/{workspaceId}/budgets/{type}/holders/AGENT/{agentId}:
+    parameters:
+      - name: orgId
+        in: path
+        description: Organization numeric identifier
+        required: true
+        x-speakeasy-param-force-new: true
+        schema:
+          type: integer
+          format: int64
+      - name: workspaceId
+        in: path
+        description: Workspace numeric identifier
+        required: true
+        x-speakeasy-param-force-new: true
+        schema:
+          type: integer
+          format: int64
+      - name: type
+        in: path
+        description: 'Budget type: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens.'
+        required: true
+        x-speakeasy-param-force-new: true
+        schema:
+          $ref: '#/components/schemas/BudgetType'
+      - name: agentId
+        in: path
+        description: Identifier of the workspace agent.
+        required: true
+        x-speakeasy-param-force-new: true
+        schema:
+          type: string
+    put:
+      operationId: UpdateWorkspaceBudgetAgent
+      summary: Set agent budget
+      description: 'Sets the monthly budget of the given type of a workspace agent. Same endpoint as UpdateHolderBudget with holderType AGENT.'
+      requestBody:
+        description: Budget amount and reason
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBudgetRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateBudgetResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+        - ClientCredentials: []
+      tags:
+        - budgets
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource:
+          - WorkspaceBudgetAgent#create
+          - WorkspaceBudgetAgent#update
+    delete:
+      operationId: DeleteWorkspaceBudgetAgent
+      summary: Remove agent budget
+      description: 'Removes the monthly budget of the given type of a workspace agent. Same endpoint as DeleteHolderBudget with holderType AGENT.'
+      responses:
+        '204':
+          description: OK - No content
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+        - ClientCredentials: []
+      tags:
+        - budgets
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: WorkspaceBudgetAgent#delete
+    # Synthetic read: rewritten by the budget read hook to
+    # GET /orgs/{orgId}/workspaces/{workspaceId}/agents/{agentId}/budgets.
+    get:
+      operationId: DescribeWorkspaceBudgetAgent
+      summary: Describe agent budget (synthetic)
+      description: 'Not a Platform endpoint: the SDK answers it from Describe agent budget. Returns the budget of the given type of a workspace agent, or 404 when none is set.'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkspaceBudgetAgent'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: No budget of this type, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+        - ClientCredentials: []
+      tags:
+        - budgets
+      x-speakeasy-entity-operation:
+        terraform-datasource: null
+        terraform-resource: WorkspaceBudgetAgent#read
   "/compute-envs#aws":
     post:
       x-speakeasy-entity-operation:
@@ -31423,15 +31798,17 @@ components:
       type: object
       properties:
         amount:
-          description: Monthly budget in whole CPU hours or tokens, per calendar month (UTC)
+          description: Monthly budget in whole CPU hours (`CPU_HOURS`) or tokens (`TOKENS`), counted per calendar month (UTC). Zero or more.
           type: integer
           format: int64
           minimum: 0
+          example: 10000
         reason:
-          description: Why the budget is set or changed, kept in the budget change history
+          description: Why the budget is set or changed, kept in the budget change history (at most 1000 characters). Recorded only when `amount` changes, because Platform ignores an update that keeps the same amount, so change `reason` together with `amount`. Not sent when the budget is destroyed, so Platform records a removal without a reason. Never read back from Platform, so it causes no drift and is empty after import.
           type: string
           maxLength: 1000
           nullable: true
+          example: Quarterly compute allocation
       required:
         - amount
     UpdateBudgetResponse:
@@ -31444,16 +31821,13 @@ components:
         createdAt:
           type: string
           format: date-time
+          x-speakeasy-terraform-ignore: true
         type:
           $ref: '#/components/schemas/BudgetType'
         updatedAt:
           type: string
           format: date-time
-        workspaceId:
-          description: Null for the organization budget
-          type: integer
-          format: int64
-          nullable: true
+          x-speakeasy-terraform-ignore: true
     UpdateComputeEnvRequest:
       type: object
       properties:
@@ -33575,8 +33949,10 @@ components:
 
 
 
+
             error("action " + .id + " launches a pipeline; manage it with seqera_pipeline_action")
           else
+
 
 
 
@@ -33875,8 +34251,10 @@ components:
 
 
 
+
             error("action " + .id + " runs an agent; manage it with seqera_agent_action")
           else
+
 
 
 
@@ -34200,6 +34578,92 @@ components:
         totalSize:
           type: integer
           format: int64
+    OrgBudget:
+      type: object
+      description: The organization budget of one type, as returned by the synthetic DescribeOrgBudget read.
+      properties:
+        amount:
+          description: Monthly budget in whole CPU hours or tokens
+          type: integer
+          format: int64
+        type:
+          $ref: '#/components/schemas/BudgetType'
+      x-speakeasy-entity: OrgBudget
+      x-speakeasy-entity-description: |
+        Manage the monthly budget of a Seqera organization for one budget type.
+
+        An organization budget caps the usage of all the workspaces of the organization together: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens. One budget of each type can be set per organization.
+
+        A budget applies per calendar month in UTC and counts the usage of the whole month from its start, also when it is set or changed during the month. Usage resets at the start of each month; the amount carries over until it is changed or removed.
+
+        Setting or removing an organization budget requires the organization owner role. Service accounts cannot set or remove budgets, whatever their role: Platform answers them with HTTP 403, so manage budgets with a personal access token (`bearer_auth`). Platform answers HTTP 404 when budgets are not enabled for the organization.
+
+        Destroying the resource removes the budget. Import with `<org_id>/<type>`, for example `1234/CPU_HOURS`.
+    WorkspaceBudget:
+      type: object
+      description: The workspace budget of one type, as returned by the synthetic DescribeWorkspaceBudget read.
+      properties:
+        amount:
+          description: Monthly budget in whole CPU hours or tokens
+          type: integer
+          format: int64
+        type:
+          $ref: '#/components/schemas/BudgetType'
+      x-speakeasy-entity: WorkspaceBudget
+      x-speakeasy-entity-description: |
+        Manage the monthly budget of a Seqera workspace for one budget type.
+
+        A workspace budget caps the usage of everyone and every agent in the workspace together: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens. One budget of each type can be set per workspace. The organization budget, if any, still applies on top of it.
+
+        A budget applies per calendar month in UTC and counts the usage of the whole month from its start, also when it is set or changed during the month. Usage resets at the start of each month; the amount carries over until it is changed or removed.
+
+        Setting or removing a workspace budget requires the organization owner role. Service accounts cannot set or remove budgets, whatever their role: Platform answers them with HTTP 403, so manage budgets with a personal access token (`bearer_auth`). Platform answers HTTP 404 when budgets are not enabled for the organization.
+
+        ~> **Note:** Deleting a workspace normally removes its budgets in Platform too. When `workspace_id` references a `seqera_workspace` resource, Terraform destroys the budget before the workspace. If the workspace is deleted outside Terraform, the budget can no longer be read and Terraform drops it from the state.
+
+        Destroying the resource removes the budget. Import with `<org_id>/<workspace_id>/<type>`, for example `1234/5678/CPU_HOURS`.
+    WorkspaceBudgetMember:
+      type: object
+      description: The budget of one type of a workspace member, as returned by the synthetic DescribeWorkspaceBudgetMember read.
+      properties:
+        amount:
+          description: Monthly budget in whole CPU hours or tokens
+          type: integer
+          format: int64
+        type:
+          $ref: '#/components/schemas/BudgetType'
+      x-speakeasy-entity: WorkspaceBudgetMember
+      x-speakeasy-entity-description: |
+        Manage the monthly budget of one member of a Seqera workspace for one budget type.
+
+        A member budget caps the usage of a single user in the workspace: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens. The workspace and organization budgets, if any, still apply on top of it.
+
+        A budget applies per calendar month in UTC and counts the usage of the whole month from its start, also when it is set or changed during the month. Usage resets at the start of each month; the amount carries over until it is changed or removed.
+
+        Setting or removing a member budget requires the owner or admin role in the workspace. Service accounts cannot set or remove budgets, whatever their role: Platform answers them with HTTP 403, so manage budgets with a personal access token (`bearer_auth`). Platform answers HTTP 404 when budgets are not enabled for the organization.
+
+        Destroying the resource removes the budget. Import with `<org_id>/<workspace_id>/<user_id>/<type>`, for example `1234/5678/42/TOKENS`.
+    WorkspaceBudgetAgent:
+      type: object
+      description: The budget of one type of a workspace agent, as returned by the synthetic DescribeWorkspaceBudgetAgent read.
+      properties:
+        amount:
+          description: Monthly budget in whole CPU hours or tokens
+          type: integer
+          format: int64
+        type:
+          $ref: '#/components/schemas/BudgetType'
+      x-speakeasy-entity: WorkspaceBudgetAgent
+      x-speakeasy-entity-description: |
+        Manage the monthly budget of one agent of a Seqera workspace for one budget type.
+
+        An agent budget caps the usage of the runs of a single agent: `CPU_HOURS` caps the CPU hours of pipeline runs and Studios, `TOKENS` caps Co-Scientist tokens. The workspace and organization budgets, if any, still apply on top of it.
+
+        A budget applies per calendar month in UTC and counts the usage of the whole month from its start, also when it is set or changed during the month. Usage resets at the start of each month; the amount carries over until it is changed or removed.
+
+        Setting or removing an agent budget requires the owner or admin role in the workspace. Service accounts cannot set or remove budgets, whatever their role: Platform answers them with HTTP 403, so manage budgets with a personal access token (`bearer_auth`). Platform answers HTTP 404 when budgets are not enabled for the organization.
+
+        Destroying the resource removes the budget. Import with `<org_id>/<workspace_id>/<agent_id>/<type>`, for example `1234/5678/3fG7hJkLmN/TOKENS`.
     # AWS-specific compute environment schema
     AWSBatchCE_ComputeConfig:
       x-speakeasy-entity: AWSBatchCE

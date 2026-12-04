@@ -6,6 +6,10 @@ main.go
 internal/provider/provider_auth_validation.go
 internal/provider/provider_auth_validation_test.go
 
+# Slash-separated import IDs for the budget resources (installed by AuthValidatingProvider.Resources)
+internal/provider/budget_import.go
+internal/provider/budget_import_test.go
+
 # Custom SDK hooks for polling and error handling
 internal/sdk/internal/hooks/registration.go
 internal/sdk/internal/hooks/compute_env_status_hook.go
@@ -22,6 +26,9 @@ internal/sdk/internal/hooks/lineage_settings_status_hook.go
 internal/sdk/internal/hooks/lineage_settings_status_hook_test.go
 internal/sdk/internal/hooks/lineage_settings_not_configured_hook.go
 internal/sdk/internal/hooks/lineage_settings_not_configured_hook_test.go
+internal/sdk/internal/hooks/budget_read_hook.go
+internal/sdk/internal/hooks/budget_read_hook_test.go
+internal/sdk/internal/hooks/budget_read_hook_sdk_test.go
 
 
 # Custom validators
@@ -199,6 +206,20 @@ examples/resources/seqera_pipeline_schema/resource*.tf
 
 # Custom workflows examples (contrasts with seqera_pipeline)
 examples/resources/seqera_workflows/resource*.tf
+
+# Budget examples, with the slash-separated import IDs
+examples/resources/seqera_org_budget/resource.tf
+examples/resources/seqera_org_budget/import.sh
+examples/resources/seqera_org_budget/import-by-string-id.tf
+examples/resources/seqera_workspace_budget/resource.tf
+examples/resources/seqera_workspace_budget/import.sh
+examples/resources/seqera_workspace_budget/import-by-string-id.tf
+examples/resources/seqera_workspace_budget_member/resource.tf
+examples/resources/seqera_workspace_budget_member/import.sh
+examples/resources/seqera_workspace_budget_member/import-by-string-id.tf
+examples/resources/seqera_workspace_budget_agent/resource.tf
+examples/resources/seqera_workspace_budget_agent/import.sh
+examples/resources/seqera_workspace_budget_agent/import-by-string-id.tf
 
 # Custom doc templates for subcategory grouping
 templates/
