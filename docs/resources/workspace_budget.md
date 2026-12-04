@@ -6,7 +6,7 @@ description: |-
   A workspace budget caps the usage of everyone and every agent in the workspace together: CPU_HOURS caps the CPU hours of pipeline runs and Studios, TOKENS caps Co-Scientist tokens. One budget of each type can be set per workspace. The organization budget, if any, still applies on top of it.
   A budget applies per calendar month in UTC and counts the usage of the whole month from its start, also when it is set or changed during the month. Usage resets at the start of each month; the amount carries over until it is changed or removed.
   Setting or removing a workspace budget requires the organization owner role. Service accounts cannot set or remove budgets, whatever their role: Platform answers them with HTTP 403, so manage budgets with a personal access token (bearer_auth). Platform answers HTTP 404 when budgets are not enabled for the organization.
-  ~> Note: In Platform a workspace budget outlives its workspace: deleting the workspace does not remove the budget. When workspace_id references a seqera_workspace resource, Terraform destroys the budget before the workspace. If the workspace is deleted outside Terraform, the budget can no longer be read and is dropped from the state, but it stays in Platform.
+  ~> Note: Deleting a workspace normally removes its budgets in Platform too. When workspace_id references a seqera_workspace resource, Terraform destroys the budget before the workspace. If the workspace is deleted outside Terraform, the budget can no longer be read and Terraform drops it from the state.
   Destroying the resource removes the budget. Import with <org_id>/<workspace_id>/<type>, for example 1234/5678/CPU_HOURS.
 ---
 
@@ -20,7 +20,7 @@ A budget applies per calendar month in UTC and counts the usage of the whole mon
 
 Setting or removing a workspace budget requires the organization owner role. Service accounts cannot set or remove budgets, whatever their role: Platform answers them with HTTP 403, so manage budgets with a personal access token (`bearer_auth`). Platform answers HTTP 404 when budgets are not enabled for the organization.
 
-~> **Note:** In Platform a workspace budget outlives its workspace: deleting the workspace does not remove the budget. When `workspace_id` references a `seqera_workspace` resource, Terraform destroys the budget before the workspace. If the workspace is deleted outside Terraform, the budget can no longer be read and is dropped from the state, but it stays in Platform.
+~> **Note:** Deleting a workspace normally removes its budgets in Platform too. When `workspace_id` references a `seqera_workspace` resource, Terraform destroys the budget before the workspace. If the workspace is deleted outside Terraform, the budget can no longer be read and Terraform drops it from the state.
 
 Destroying the resource removes the budget. Import with `<org_id>/<workspace_id>/<type>`, for example `1234/5678/CPU_HOURS`.
 
@@ -50,7 +50,7 @@ resource "seqera_workspace_budget" "tokens" {
 
 ### Optional
 
-- `reason` (String) Why the budget is set or changed, kept in the budget change history (at most 1000 characters). Sent when the budget is created or updated, not when it is destroyed, so Platform records a removal without a reason. Never read back from Platform, so it causes no drift and is empty after import.
+- `reason` (String) Why the budget is set or changed, kept in the budget change history (at most 1000 characters). Recorded only when `amount` changes, because Platform ignores an update that keeps the same amount, so change `reason` together with `amount`. Not sent when the budget is destroyed, so Platform records a removal without a reason. Never read back from Platform, so it causes no drift and is empty after import.
 
 ## Import
 

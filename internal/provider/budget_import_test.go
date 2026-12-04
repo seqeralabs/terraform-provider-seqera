@@ -105,7 +105,7 @@ func TestBudgetSlashImport(t *testing.T) {
 
 	for _, tc := range []struct{ name, resource, id, want string }{
 		{"too few parts", "seqera_workspace_budget", "1234/CPU_HOURS", "<org_id>/<workspace_id>/<type>"},
-		{"too many parts", "seqera_org_budget", "1/2/CPU_HOURS", "<org_id>/<type>"},
+		{"too many parts", "seqera_org_budget", "1/CPU_HOURS/x", "<org_id>/<type>"},
 		{"not a number", "seqera_workspace_budget_member", "1/2/alice/TOKENS", "user_id must be a number"},
 		{"bad type", "seqera_org_budget", "1/GPU_HOURS", "type must be one of CPU_HOURS, TOKENS"},
 		{"empty agent", "seqera_workspace_budget_agent", "1/2//TOKENS", "agent_id is empty"},

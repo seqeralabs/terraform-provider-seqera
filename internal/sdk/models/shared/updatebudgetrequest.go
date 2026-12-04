@@ -5,7 +5,7 @@ package shared
 type UpdateBudgetRequest struct {
 	// Monthly budget in whole CPU hours (`CPU_HOURS`) or tokens (`TOKENS`), counted per calendar month (UTC). Zero or more.
 	Amount int64 `json:"amount"`
-	// Why the budget is set or changed, kept in the budget change history (at most 1000 characters). Sent when the budget is created or updated, not when it is destroyed, so Platform records a removal without a reason. Never read back from Platform, so it causes no drift and is empty after import.
+	// Why the budget is set or changed, kept in the budget change history (at most 1000 characters). Recorded only when `amount` changes, because Platform ignores an update that keeps the same amount, so change `reason` together with `amount`. Not sent when the budget is destroyed, so Platform records a removal without a reason. Never read back from Platform, so it causes no drift and is empty after import.
 	Reason *string `json:"reason,omitempty"`
 }
 

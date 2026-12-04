@@ -69,7 +69,7 @@ func (r *OrgBudgetResource) Schema(ctx context.Context, req resource.SchemaReque
 			},
 			"reason": schema.StringAttribute{
 				Optional:    true,
-				Description: `Why the budget is set or changed, kept in the budget change history (at most 1000 characters). Sent when the budget is created or updated, not when it is destroyed, so Platform records a removal without a reason. Never read back from Platform, so it causes no drift and is empty after import.`,
+				Description: `Why the budget is set or changed, kept in the budget change history (at most 1000 characters). Recorded only when ` + "`" + `amount` + "`" + ` changes, because Platform ignores an update that keeps the same amount, so change ` + "`" + `reason` + "`" + ` together with ` + "`" + `amount` + "`" + `. Not sent when the budget is destroyed, so Platform records a removal without a reason. Never read back from Platform, so it causes no drift and is empty after import.`,
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthAtMost(1000),
 				},

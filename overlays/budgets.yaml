@@ -77,7 +77,7 @@ actions:
 
   - target: $.components.schemas.UpdateBudgetRequest.properties.reason
     update:
-      description: Why the budget is set or changed, kept in the budget change history (at most 1000 characters). Sent when the budget is created or updated, not when it is destroyed, so Platform records a removal without a reason. Never read back from Platform, so it causes no drift and is empty after import.
+      description: Why the budget is set or changed, kept in the budget change history (at most 1000 characters). Recorded only when `amount` changes, because Platform ignores an update that keeps the same amount, so change `reason` together with `amount`. Not sent when the budget is destroyed, so Platform records a removal without a reason. Never read back from Platform, so it causes no drift and is empty after import.
       example: Quarterly compute allocation
 
   # Response of every budget PUT. Only amount and type reach Terraform: the
@@ -139,7 +139,7 @@ actions:
 
           Setting or removing a workspace budget requires the organization owner role. Service accounts cannot set or remove budgets, whatever their role: Platform answers them with HTTP 403, so manage budgets with a personal access token (`bearer_auth`). Platform answers HTTP 404 when budgets are not enabled for the organization.
 
-          ~> **Note:** In Platform a workspace budget outlives its workspace: deleting the workspace does not remove the budget. When `workspace_id` references a `seqera_workspace` resource, Terraform destroys the budget before the workspace. If the workspace is deleted outside Terraform, the budget can no longer be read and is dropped from the state, but it stays in Platform.
+          ~> **Note:** Deleting a workspace normally removes its budgets in Platform too. When `workspace_id` references a `seqera_workspace` resource, Terraform destroys the budget before the workspace. If the workspace is deleted outside Terraform, the budget can no longer be read and Terraform drops it from the state.
 
           Destroying the resource removes the budget. Import with `<org_id>/<workspace_id>/<type>`, for example `1234/5678/CPU_HOURS`.
 
