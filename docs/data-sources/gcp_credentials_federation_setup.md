@@ -64,10 +64,10 @@ resource "google_iam_workload_identity_pool_provider" "seqera" {
 
 # Feed the provider back into the credential that federates through it.
 resource "seqera_google_credential" "workload_identity" {
-  name                        = "gcp-workload-identity"
-  workspace_id                = seqera_workspace.my_workspace.id
-  workload_identity_provider  = google_iam_workload_identity_pool_provider.seqera.name
-  service_account_email       = google_service_account.seqera.email
+  name                       = "gcp-workload-identity"
+  workspace_id               = seqera_workspace.my_workspace.id
+  workload_identity_provider = google_iam_workload_identity_pool_provider.seqera.name
+  service_account_email      = google_service_account.seqera.email
 }
 
 # Every value as returned by the API, including any label not mapped above.
