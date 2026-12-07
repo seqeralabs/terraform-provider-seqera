@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 9eba9f63-fbb7-47c2-b957-92fb58cab346
 management:
-  docChecksum: c8a917be58ef109e0566bb4cafa62bcd
+  docChecksum: da4c17e30cf71961226ff1570e70c6c0
   docVersion: 1.280.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
@@ -476,6 +476,8 @@ trackedFiles:
   internal/provider/managedcomputece_resource_sdk.go:
     id: 834a6a05996d
     pristine_git_object: 2200507ea00d48e6fa7ee4f3f2e51571f17226c3
+  internal/provider/orgbudget_resource.go: {}
+  internal/provider/orgbudget_resource_sdk.go: {}
   internal/provider/orgs_resource.go:
     id: 28df60f6d9c9
     pristine_git_object: e73b7ac164d81f97838d8b785505471601e1ccb1
@@ -790,6 +792,12 @@ trackedFiles:
   internal/provider/workspace_resource_sdk.go:
     id: 6b7b5772bf74
     pristine_git_object: ef08f3fe5d664b406cd4c6ef11d883cb611dfdb7
+  internal/provider/workspacebudget_resource.go: {}
+  internal/provider/workspacebudget_resource_sdk.go: {}
+  internal/provider/workspacebudgetagent_resource.go: {}
+  internal/provider/workspacebudgetagent_resource_sdk.go: {}
+  internal/provider/workspacebudgetmember_resource.go: {}
+  internal/provider/workspacebudgetmember_resource_sdk.go: {}
   internal/provider/workspacelineagesettings_resource.go: {}
   internal/provider/workspacelineagesettings_resource_sdk.go: {}
   internal/provider/workspacestudiossettings_resource.go: {}
@@ -1194,6 +1202,8 @@ trackedFiles:
     id: 1193e004e5cc
     pristine_git_object: 4fdd2d2f5990e5203f980ee1f38c2b28f3792359
   internal/sdk/models/operations/deleteworkspacebudget.go: {}
+  internal/sdk/models/operations/deleteworkspacebudgetagent.go: {}
+  internal/sdk/models/operations/deleteworkspacebudgetmember.go: {}
   internal/sdk/models/operations/deleteworkspaceparticipant.go:
     id: 8a369744c243
     pristine_git_object: 7aea3817aa23df2000ef397f5d73835c943ba8a2
@@ -1290,6 +1300,7 @@ trackedFiles:
   internal/sdk/models/operations/describeorganizationteam.go:
     id: b90bdc7fb591
     pristine_git_object: 1509a5f8183f5aea78d6c7bbbf4fb8adbf03e91c
+  internal/sdk/models/operations/describeorgbudget.go: {}
   internal/sdk/models/operations/describepipeline.go:
     id: 19855696ec0b
     pristine_git_object: cbaae92b2d2a259b1d8e8a0df3088f4c2c9526e5
@@ -1346,6 +1357,9 @@ trackedFiles:
   internal/sdk/models/operations/describeworkspace.go:
     id: 721aa79558e3
     pristine_git_object: 80bd3e16ceb0cfa21143f9e6d1279a6b86341870
+  internal/sdk/models/operations/describeworkspacebudget.go: {}
+  internal/sdk/models/operations/describeworkspacebudgetagent.go: {}
+  internal/sdk/models/operations/describeworkspacebudgetmember.go: {}
   internal/sdk/models/operations/disableagent.go: {}
   internal/sdk/models/operations/disablecomputeenv.go:
     id: bb6f84efa11f
@@ -1760,6 +1774,8 @@ trackedFiles:
     id: 5fbb1b5b9102
     pristine_git_object: 6fbd05ab34313526731e6fc1d8b4acb05ae928e0
   internal/sdk/models/operations/updateworkspacebudget.go: {}
+  internal/sdk/models/operations/updateworkspacebudgetagent.go: {}
+  internal/sdk/models/operations/updateworkspacebudgetmember.go: {}
   internal/sdk/models/operations/updateworkspaceparticipantrole.go:
     id: 9e61f96f193e
     pristine_git_object: 36475f31f137ea5598bfde65374d15c5e4e9675d
@@ -2745,6 +2761,7 @@ trackedFiles:
   internal/sdk/models/shared/organizationquotas.go:
     id: 653380a41b95
     pristine_git_object: 4d5ba2552e9c82854928307286b0ff6ee507b39f
+  internal/sdk/models/shared/orgbudget.go: {}
   internal/sdk/models/shared/orgidpgroupsource.go: {}
   internal/sdk/models/shared/orgrole.go:
     id: ed5779593dea
@@ -3107,6 +3124,9 @@ trackedFiles:
   internal/sdk/models/shared/workspace.go:
     id: e51ad67224b2
     pristine_git_object: 112cad1c5a5eab2368f338715ebe28dc1f993f89
+  internal/sdk/models/shared/workspacebudget.go: {}
+  internal/sdk/models/shared/workspacebudgetagent.go: {}
+  internal/sdk/models/shared/workspacebudgetmember.go: {}
   internal/sdk/models/shared/workspacedbdto.go:
     id: 163affec0c67
     pristine_git_object: ab4968045f5c87a8c5ec8df1a438af66536cd8b7
@@ -7286,7 +7306,7 @@ examples:
           orgId: 294000
           type: "CPU_HOURS"
       requestBody:
-        application/json: {"amount": 945286}
+        application/json: {"amount": 945286, "reason": "Quarterly compute allocation"}
       responses:
         "200":
           application/json: {}
@@ -7370,7 +7390,7 @@ examples:
           workspaceId: 155511
           type: "TOKENS"
       requestBody:
-        application/json: {"amount": 911241}
+        application/json: {"amount": 911241, "reason": "Quarterly compute allocation"}
       responses:
         "200":
           application/json: {}
@@ -7398,7 +7418,7 @@ examples:
           holderType: "USER"
           holderId: "<id>"
       requestBody:
-        application/json: {"amount": 13745}
+        application/json: {"amount": 13745, "reason": "Quarterly compute allocation"}
       responses:
         "200":
           application/json: {}
@@ -7422,5 +7442,106 @@ examples:
         "200":
           application/json: {"request": {"computeEnvId": "compute-env-id", "configuration": {"cpu": 2, "gpu": 0, "lifespanHours": 2, "memory": 4096}, "dataStudioToolUrl": "public.cr.seqera.io/platform/data-studio-jupyter:4.2.5-0.8", "description": "Jupyter studio for data analysis and visualization", "name": "my-jupyter-studio"}, "studio": {"sshDetails": {"command": "ssh username@sessionId@host -p port", "host": "alive-ownership.info", "port": 941027, "user": "Austin.Goodwin26"}, "configuration": {"cpu": 2, "gpu": 0, "lifespanHours": 2, "memory": 4096}}}
         "400":
+          application/json: {"message": "<value>"}
+  DescribeOrgBudget:
+    speakeasy-default-describe-org-budget:
+      parameters:
+        path:
+          orgId: 161020
+          type: "CPU_HOURS"
+      responses:
+        "200":
+          application/json: {}
+        "404":
+          application/json: {"message": "<value>"}
+  DescribeWorkspaceBudget:
+    speakeasy-default-describe-workspace-budget:
+      parameters:
+        path:
+          orgId: 714715
+          workspaceId: 347315
+          type: "TOKENS"
+      responses:
+        "200":
+          application/json: {}
+        "404":
+          application/json: {"message": "<value>"}
+  UpdateWorkspaceBudgetMember:
+    speakeasy-default-update-workspace-budget-member:
+      parameters:
+        path:
+          orgId: 647399
+          workspaceId: 268617
+          type: "TOKENS"
+          userId: 345161
+      requestBody:
+        application/json: {"amount": 10000, "reason": "Quarterly compute allocation"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {"message": "<value>"}
+  DeleteWorkspaceBudgetMember:
+    speakeasy-default-delete-workspace-budget-member:
+      parameters:
+        path:
+          orgId: 346032
+          workspaceId: 197463
+          type: "TOKENS"
+          userId: 929686
+      responses:
+        "400":
+          application/json: {"message": "<value>"}
+  DescribeWorkspaceBudgetMember:
+    speakeasy-default-describe-workspace-budget-member:
+      parameters:
+        path:
+          orgId: 584534
+          workspaceId: 976020
+          type: "TOKENS"
+          userId: 614412
+      responses:
+        "200":
+          application/json: {}
+        "404":
+          application/json: {"message": "<value>"}
+  UpdateWorkspaceBudgetAgent:
+    speakeasy-default-update-workspace-budget-agent:
+      parameters:
+        path:
+          orgId: 999483
+          workspaceId: 411021
+          type: "CPU_HOURS"
+          agentId: "<id>"
+      requestBody:
+        application/json: {"amount": 10000, "reason": "Quarterly compute allocation"}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {"message": "<value>"}
+  DeleteWorkspaceBudgetAgent:
+    speakeasy-default-delete-workspace-budget-agent:
+      parameters:
+        path:
+          orgId: 734055
+          workspaceId: 692199
+          type: "CPU_HOURS"
+          agentId: "<id>"
+      responses:
+        "400":
+          application/json: {"message": "<value>"}
+  DescribeWorkspaceBudgetAgent:
+    speakeasy-default-describe-workspace-budget-agent:
+      parameters:
+        path:
+          orgId: 544030
+          workspaceId: 330897
+          type: "TOKENS"
+          agentId: "<id>"
+      responses:
+        "200":
+          application/json: {}
+        "404":
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2

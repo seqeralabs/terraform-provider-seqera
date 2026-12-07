@@ -12,6 +12,7 @@ sources:
             - location: overlays/agents.yaml
             - location: overlays/api-description.yaml
             - location: overlays/aws-compute-env.yaml
+            - location: overlays/budgets.yaml
             - location: overlays/compute-env-aws-batch.yaml
             - location: overlays/compute-env-aws-cloud.yaml
             - location: overlays/compute-env-azure-batch.yaml
