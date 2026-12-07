@@ -5,12 +5,14 @@ info:
     url: https://seqera.io
   description: Seqera Platform services API
   title: Seqera API
-  version: 1.274.4
+  version: 1.280.0
 tags:
   - name: actions
     description: Pipeline actions
   - name: avatars
     description: Avatars
+  - name: budgets
+    description: Monthly CPU-hour and token budgets of organizations, workspaces, members and agents
   - name: compute-envs
     description: Compute environments
   - name: credentials
@@ -949,7 +951,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: 'Bound service account cannot be validated: the service account is deleted or disabled, is not a participant of the workspace, or has a workspace role without agent:execute'
+          description: 'Bound service account cannot be validated: the agent is not bound to a service account, or the service account is deleted or disabled, is not a participant of the workspace, or has a workspace role without agent:execute'
           content:
             application/json:
               schema:
@@ -1281,7 +1283,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: 'Bound service account cannot be validated: the service account is deleted or disabled, is not a participant of the workspace, or has a workspace role without agent:execute'
+          description: 'Bound service account cannot be validated: the agent is not bound to a service account, or the service account is deleted or disabled, is not a participant of the workspace, or has a workspace role without agent:execute'
           content:
             application/json:
               schema:
@@ -1745,7 +1747,7 @@ paths:
     post:
       operationId: DisableComputeEnv
       summary: Disable compute environment
-      description: Disables the compute environment identified by the given `computeEnvId`. A disabled compute environment cannot be used to launch workflows. If the compute environment is primary, it will be automatically unset as primary.
+      description: Disables the compute environment identified by the given `computeEnvId`. A disabled compute environment cannot be used to launch workflows. If the compute environment is primary, it will be automatically unset as primary. Disabling an already disabled compute environment changes nothing and succeeds.
       parameters:
         - name: computeEnvId
           in: path
@@ -1795,7 +1797,7 @@ paths:
     post:
       operationId: EnableComputeEnv
       summary: Enable compute environment
-      description: Enables the compute environment identified by the given `computeEnvId`. An enabled compute environment can be used to launch workflows.
+      description: Enables the compute environment identified by the given `computeEnvId`. An enabled compute environment can be used to launch workflows. Enabling an already available compute environment changes nothing and succeeds.
       parameters:
         - name: computeEnvId
           in: path
@@ -2039,7 +2041,7 @@ paths:
     get:
       operationId: DescribeCredentialsSetup
       summary: Describe credential provider setup values
-      description: "Returns the labelled values an administrator copies into their cloud provider console to set up a credential of the given provider — for AWS OIDC workload identity: this installation's public address and the subject claims Platform mints. Scope-level rather than per-credential, because these values are needed before a credential can be created. Append `?workspaceId` for a workspace context."
+      description: "Returns the labelled values an administrator copies into their cloud provider console to set up a credential of the given provider — for AWS OIDC workload identity: this installation's public address and the subject claims Platform mints, and the trust policy to attach to the IAM role. Scope-level rather than per-credential, because these values are needed before a credential can be created. Append `?workspaceId` for a workspace context."
       parameters:
         - name: workspaceId
           in: query
@@ -5596,6 +5598,256 @@ paths:
         - BearerAuth: []
       tags:
         - orgs
+  /orgs/{orgId}/budgets:
+    get:
+      operationId: ListBudgets
+      summary: List organization budgets
+      description: Lists the organization budget of each type and the budgets of every workspace of the organization, with the usage of the given calendar month (UTC). A workspace without a budget of a type is listed with its usage. A past month lists the budgets in force when it ended.
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: month
+          in: query
+          description: Calendar month (UTC) as `YYYY-MM`. Defaults to the current month
+          schema:
+            type: string
+            example: 2026-11
+            pattern: ^\d{4}-\d{2}$
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListBudgetsResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
+  /orgs/{orgId}/budgets/changes:
+    get:
+      operationId: ListBudgetChanges
+      summary: List organization budget changes
+      description: Lists the changes to the organization budget and to its workspace budgets, newest first. Changes to member and agent budgets are listed by the workspace change history.
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: type
+          in: query
+          description: Only changes to budgets of this type
+          schema:
+            $ref: '#/components/schemas/BudgetType'
+        - name: workspaceId
+          in: query
+          description: Only changes to the budget of this workspace
+          schema:
+            type: integer
+            format: int64
+        - name: offset
+          in: query
+          description: Pagination offset. Defaults to 0
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+        - name: max
+          in: query
+          description: Pagination page size, between 1 and 100. Defaults to 50
+          schema:
+            type: integer
+            format: int32
+            maximum: 100
+            minimum: 1
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListBudgetChangesResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
+  /orgs/{orgId}/budgets/statement:
+    get:
+      operationId: DownloadBudgetStatement
+      summary: Download organization budget statement
+      description: Downloads the budget statement of the organization for the given calendar month (UTC) as a CSV file, with both budget types.
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: month
+          in: query
+          description: Calendar month (UTC) as `YYYY-MM`. Defaults to the current month
+          schema:
+            type: string
+            example: 2026-11
+            pattern: ^\d{4}-\d{2}$
+      responses:
+        '200':
+          description: OK
+          content:
+            text/csv:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
+  /orgs/{orgId}/budgets/{type}:
+    delete:
+      operationId: DeleteBudget
+      summary: Remove organization budget
+      description: 'Removes the monthly budget of the given type of the organization. Service accounts, and agents calling with their token, cannot set or remove budgets: they are answered with 403 whatever their role.'
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: type
+          in: path
+          description: Budget type
+          required: true
+          schema:
+            $ref: '#/components/schemas/BudgetType'
+        - name: reason
+          in: query
+          description: Why the budget is removed, kept in the budget change history (at most 1000 characters)
+          schema:
+            type: string
+      responses:
+        '204':
+          description: OK - No content
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
+    put:
+      operationId: UpdateBudget
+      summary: Set organization budget
+      description: 'Sets the monthly budget of the given type of the organization, which caps the usage of all its workspaces together. Service accounts, and agents calling with their token, cannot set or remove budgets: they are answered with 403 whatever their role.'
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: type
+          in: path
+          description: Budget type
+          required: true
+          schema:
+            $ref: '#/components/schemas/BudgetType'
+      requestBody:
+        description: Budget amount and reason
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBudgetRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateBudgetResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
   /orgs/{orgId}/collaborators:
     get:
       operationId: ListOrganizationCollaborators
@@ -7370,6 +7622,508 @@ paths:
         - BearerAuth: []
       tags:
         - workspaces
+  /orgs/{orgId}/workspaces/{workspaceId}/agents/{agentId}/budgets:
+    get:
+      operationId: DescribeAgentBudget
+      summary: Describe agent budget
+      description: Retrieves the budget of each type of a workspace agent, with its usage in the current calendar month (UTC). A type without a budget carries the usage only.
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: workspaceId
+          in: path
+          description: Workspace numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: agentId
+          in: path
+          description: Agent identifier
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DescribeAgentBudgetResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
+  /orgs/{orgId}/workspaces/{workspaceId}/budgets:
+    get:
+      operationId: ListWorkspaceBudgets
+      summary: List workspace budgets
+      description: 'Lists the budgets of a workspace for the given calendar month (UTC): the workspace budget of each type, how much its members and agents used, and every member and agent with a budget or usage, with its budgets. The organization budget and usage are not included: only organization owners see them, through the organization budgets.'
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: workspaceId
+          in: path
+          description: Workspace numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: month
+          in: query
+          description: Calendar month (UTC) as `YYYY-MM`. Defaults to the current month
+          schema:
+            type: string
+            example: 2026-11
+            pattern: ^\d{4}-\d{2}$
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListWorkspaceBudgetsResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
+  /orgs/{orgId}/workspaces/{workspaceId}/budgets/changes:
+    get:
+      operationId: ListWorkspaceBudgetChanges
+      summary: List workspace budget changes
+      description: Lists the changes to the workspace budget and to the budgets of its members and agents, newest first.
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: workspaceId
+          in: path
+          description: Workspace numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: type
+          in: query
+          description: Only changes to budgets of this type
+          schema:
+            $ref: '#/components/schemas/BudgetType'
+        - name: offset
+          in: query
+          description: Pagination offset. Defaults to 0
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+        - name: max
+          in: query
+          description: Pagination page size, between 1 and 100. Defaults to 50
+          schema:
+            type: integer
+            format: int32
+            maximum: 100
+            minimum: 1
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListBudgetChangesResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
+  /orgs/{orgId}/workspaces/{workspaceId}/budgets/check:
+    get:
+      operationId: CheckWorkspaceBudgets
+      summary: Check workspace budgets
+      description: Checks whether the budgets of the calling user, or of the calling agent, let them launch in the workspace, and which used-up budgets would refuse the launch. A used-up organization budget is listed without its amount or usage, which only organization owners see. Answers not exceeded when the organization has no budgets.
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: workspaceId
+          in: path
+          description: Workspace numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckWorkspaceBudgetsResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Workspace not found in the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
+  /orgs/{orgId}/workspaces/{workspaceId}/budgets/statement:
+    get:
+      operationId: DownloadWorkspaceBudgetStatement
+      summary: Download workspace budget statement
+      description: Downloads the budget statement of a workspace for the given calendar month (UTC) as a CSV file, with both budget types and only the lines of the workspace.
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: workspaceId
+          in: path
+          description: Workspace numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: month
+          in: query
+          description: Calendar month (UTC) as `YYYY-MM`. Defaults to the current month
+          schema:
+            type: string
+            example: 2026-11
+            pattern: ^\d{4}-\d{2}$
+      responses:
+        '200':
+          description: OK
+          content:
+            text/csv:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
+  /orgs/{orgId}/workspaces/{workspaceId}/budgets/{type}:
+    delete:
+      operationId: DeleteWorkspaceBudget
+      summary: Remove workspace budget
+      description: 'Removes the monthly budget of the given type of a workspace of the organization. Service accounts, and agents calling with their token, cannot set or remove budgets: they are answered with 403 whatever their role.'
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: workspaceId
+          in: path
+          description: Workspace numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: type
+          in: path
+          description: Budget type
+          required: true
+          schema:
+            $ref: '#/components/schemas/BudgetType'
+        - name: reason
+          in: query
+          description: Why the budget is removed, kept in the budget change history (at most 1000 characters)
+          schema:
+            type: string
+      responses:
+        '204':
+          description: OK - No content
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
+    put:
+      operationId: UpdateWorkspaceBudget
+      summary: Set workspace budget
+      description: 'Sets the monthly budget of the given type of a workspace of the organization. Service accounts, and agents calling with their token, cannot set or remove budgets: they are answered with 403 whatever their role.'
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: workspaceId
+          in: path
+          description: Workspace numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: type
+          in: path
+          description: Budget type
+          required: true
+          schema:
+            $ref: '#/components/schemas/BudgetType'
+      requestBody:
+        description: Budget amount and reason
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBudgetRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateBudgetResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
+  /orgs/{orgId}/workspaces/{workspaceId}/budgets/{type}/holders/{holderType}/{holderId}:
+    delete:
+      operationId: DeleteHolderBudget
+      summary: Remove member or agent budget
+      description: 'Removes the monthly budget of the given type of a workspace member or agent. Service accounts, and agents calling with their token, cannot set or remove budgets: they are answered with 403 whatever their role.'
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: workspaceId
+          in: path
+          description: Workspace numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: type
+          in: path
+          description: Budget type
+          required: true
+          schema:
+            $ref: '#/components/schemas/BudgetType'
+        - name: holderType
+          in: path
+          description: 'Kind of budget holder: `USER` for a workspace member, `AGENT` for a workspace agent'
+          required: true
+          schema:
+            $ref: '#/components/schemas/BudgetHolderType'
+        - name: holderId
+          in: path
+          description: User numeric identifier of a member, or agent identifier of an agent
+          required: true
+          schema:
+            type: string
+        - name: reason
+          in: query
+          description: Why the budget is removed, kept in the budget change history (at most 1000 characters)
+          schema:
+            type: string
+      responses:
+        '204':
+          description: OK - No content
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
+    put:
+      operationId: UpdateHolderBudget
+      summary: Set member or agent budget
+      description: 'Sets the monthly budget of the given type of a workspace member or agent. Service accounts, and agents calling with their token, cannot set or remove budgets: they are answered with 403 whatever their role.'
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: workspaceId
+          in: path
+          description: Workspace numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: type
+          in: path
+          description: Budget type
+          required: true
+          schema:
+            $ref: '#/components/schemas/BudgetType'
+        - name: holderType
+          in: path
+          description: 'Kind of budget holder: `USER` for a workspace member, `AGENT` for a workspace agent'
+          required: true
+          schema:
+            $ref: '#/components/schemas/BudgetHolderType'
+        - name: holderId
+          in: path
+          description: User numeric identifier of a member, or agent identifier of an agent
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: Budget amount and reason
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBudgetRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateBudgetResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed
+        '404':
+          description: Not found, or budgets are not enabled for the organization
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
   /orgs/{orgId}/workspaces/{workspaceId}/participants:
     delete:
       operationId: LeaveWorkspaceParticipant
@@ -8250,7 +9004,7 @@ paths:
             format: int32
         - name: sortBy
           in: query
-          description: Sort field (`NAME` by default)
+          description: Sort field (`NAME` by default). The former names `CREATED` and `MODIFIED` are still accepted for `CREATED_DATE` and `UPDATED_DATE`.
           schema:
             $ref: '#/components/schemas/PipelineListParams.SortBy'
         - name: sortDir
@@ -8260,7 +9014,7 @@ paths:
             $ref: '#/components/schemas/PipelineListParams.SortDir'
         - name: search
           in: query
-          description: Optional case-insensitive search of pipeline names and descriptions. Use double quotes for an exact match and `*` as a wildcard.
+          description: Optional case-insensitive search of pipeline names and descriptions. Use double quotes for an exact match, and `*` at the start or end to match any text there.
           schema:
             type: string
         - name: visibility
@@ -9856,6 +10610,56 @@ paths:
         - BearerAuth: []
       tags:
         - studios
+  /studios/task-debug:
+    get:
+      operationId: DescribeTaskDebugDataStudio
+      summary: Describe task debug Studio
+      description: Retrieves the Studio to debug the given pipeline task in. Returns the existing debug Studio of the task in `studio`, or otherwise a pre-filled request in `request` to create it with `POST /studios`.
+      parameters:
+        - name: workflowId
+          in: query
+          description: Workflow string identifier
+          required: true
+          schema:
+            type: string
+        - name: taskId
+          in: query
+          description: Task numeric identifier
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: workspaceId
+          in: query
+          description: Workspace numeric identifier
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskDebugStudioResponse'
+        '400':
+          description: BadRequest, when the task cannot be debugged in a Studio.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Operation not allowed.
+        '404':
+          description: NotFound, when the task is not found or when the feature is disabled for the organization.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+      tags:
+        - studios
   /studios/templates:
     get:
       operationId: ListDataStudioTemplates
@@ -10636,6 +11440,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: 'Conflict, when a graceful stop is in progress and the force-stop threshold has not passed yet: stop again later to force stop the Studio.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
       security:
         - BearerAuth: []
       tags:
@@ -10962,6 +11772,38 @@ paths:
         - BearerAuth: []
       tags:
         - trace
+  /user/{userId}/budgets:
+    get:
+      operationId: ListUserBudgets
+      summary: List user budgets
+      description: Lists the member budgets of the calling user, one per budget type and workspace they take part in, in the organizations that have budgets, with their usage in the current calendar month (UTC). A workspace where the user has no budget of a type is listed without an amount. Each entry also carries the budget of the workspace itself with the usage of the whole workspace, which every member sees.
+      parameters:
+        - name: userId
+          in: path
+          description: 'User numeric identifier: only the calling user'
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: workspaceId
+          in: query
+          description: Only the budgets in this workspace
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListUserBudgetsResponse'
+        '403':
+          description: Operation not allowed
+      security:
+        - BearerAuth: []
+      tags:
+        - budgets
   /user/{userId}/workspaces:
     get:
       operationId: ListWorkspacesUser
@@ -14982,6 +15824,43 @@ components:
         - ENABLED
         - SUSPENDED
         - DISABLED
+    BudgetAndUsage:
+      type: object
+      properties:
+        amount:
+          description: Monthly budget in whole CPU hours or tokens; null without a budget
+          type: integer
+          format: int64
+          nullable: true
+        countingFrom:
+          description: 'Start of the month: a budget counts the usage of the whole month, also when it was set during it; null without a budget'
+          type: string
+          format: date-time
+          nullable: true
+        exceeded:
+          description: Whether usage reached the amount
+          type: boolean
+        remaining:
+          description: Amount minus usage, negative once exceeded; null without a budget
+          type: number
+          nullable: true
+        type:
+          description: Budget type
+          allOf:
+            - $ref: '#/components/schemas/BudgetType'
+        updatedAt:
+          description: When the budget was last set; null without a budget
+          type: string
+          format: date-time
+          nullable: true
+        used:
+          description: Usage in the whole month, with a budget or without one
+          type: number
+    BudgetHolderType:
+      type: string
+      enum:
+        - USER
+        - AGENT
     BudgetImage:
       type: object
       properties:
@@ -15003,6 +15882,18 @@ components:
       required:
         - auditImageType
       title: Budget audit image
+    BudgetScope:
+      type: string
+      enum:
+        - ORGANIZATION
+        - WORKSPACE
+        - MEMBER
+        - AGENT
+    BudgetType:
+      type: string
+      enum:
+        - CPU_HOURS
+        - TOKENS
     CatalogArtifact:
       type: object
       properties:
@@ -15078,6 +15969,26 @@ components:
         - CHANGED
         - UNKNOWN
         - UNAVAILABLE
+    CheckWorkspaceBudgetsResponse:
+      type: object
+      properties:
+        budgets:
+          description: The used-up budgets; empty when not exceeded
+          type: array
+          items:
+            $ref: '#/components/schemas/ExceededBudget'
+        exceeded:
+          description: Whether a used-up budget would refuse a launch by the caller in the workspace
+          type: boolean
+        message:
+          description: The message a refused launch answers with; null when not exceeded
+          type: string
+          nullable: true
+        resetsAt:
+          description: When the used-up budgets reset; null when not exceeded
+          type: string
+          format: date-time
+          nullable: true
     ClientCredentialsStatus:
       type: string
       enum:
@@ -16042,7 +16953,7 @@ components:
           nullable: true
           readOnly: true
         message:
-          description: Provider-supplied error detail captured when status transitions to INVALID. Cleared (null) whenever status returns to AVAILABLE. Truncated to 4096 characters with a trailing " (truncated)" suffix when the underlying provider message exceeds that limit.
+          description: Provider-supplied error detail captured when status transitions to INVALID or PARTIALLY_INVALID. Cleared (null) whenever status returns to AVAILABLE. Truncated to 4096 characters with a trailing " (truncated)" suffix when the underlying provider message exceeds that limit.
           type: string
           maxLength: 4096
           nullable: true
@@ -16073,7 +16984,7 @@ components:
             - s3
           maxLength: 16
         status:
-          description: Validation health for these credentials. AVAILABLE = last probe succeeded (or no probe has been attempted yet). INVALID = the last probe was authoritatively rejected by the provider (see message). Transient probe failures (network / 5xx) leave this field untouched.
+          description: Validation health for these credentials. AVAILABLE = last probe succeeded (or no probe has been attempted yet). INVALID = the last probe was authoritatively rejected by the provider (see message). PARTIALLY_INVALID = some roles of Workload Identity credentials were rejected, not all (see message and each role). Transient probe failures (network / 5xx) leave this field untouched.
           allOf:
             - $ref: '#/components/schemas/Credentials.Status'
           readOnly: true
@@ -16085,6 +16996,7 @@ components:
       enum:
         - AVAILABLE
         - INVALID
+        - PARTIALLY_INVALID
     CredentialsImage:
       type: object
       properties:
@@ -16127,6 +17039,10 @@ components:
     CredentialsSetupValuesResponse:
       type: object
       properties:
+        setupSnippet:
+          description: "Read-only setup snippet to paste at the cloud provider: for AWS, the IAM role trust policy to attach to each role. It names the `aws` partition and an `<account-id>` placeholder, which the administrator replaces with each role's account. Null for other providers, or when the installation has no public address."
+          type: string
+          nullable: true
         setupValues:
           description: Labelled values to copy into the cloud provider console. Empty when the provider has nothing to surface.
           type: array
@@ -17098,6 +18014,12 @@ components:
         - NO_STATS_AVAIL
         - FORCE_STOPPED
         - BUDGET_EXCEEDED
+        - USER_REQUESTED
+        - CREDS_DELETED
+        - JOB_ENDED
+        - NO_RESOURCES
+        - HEARTBEAT_LOST
+        - CLIENT_REPORTED
     DataStudioStopResponse:
       type: object
       properties:
@@ -17474,6 +18396,18 @@ components:
       properties:
         trigger:
           $ref: '#/components/schemas/ActionTriggerResponseDto'
+    DescribeAgentBudgetResponse:
+      type: object
+      properties:
+        budgets:
+          description: One per budget type
+          type: array
+          items:
+            $ref: '#/components/schemas/BudgetAndUsage'
+        periodEnd:
+          description: 'When the budgets reset: the start of the next calendar month (UTC)'
+          type: string
+          format: date-time
     DescribeAgentResponse:
       type: object
       properties:
@@ -17839,6 +18773,22 @@ components:
           type: boolean
         source:
           type: string
+    ExceededBudget:
+      type: object
+      properties:
+        amount:
+          description: Monthly amount of the budget; null for the organization budget, whose figures only organization owners see
+          type: integer
+          format: int64
+          nullable: true
+        scope:
+          $ref: '#/components/schemas/BudgetScope'
+        type:
+          $ref: '#/components/schemas/BudgetType'
+        used:
+          description: Usage counted against the budget this month; null for the organization budget, whose figures only organization owners see
+          type: number
+          nullable: true
     Feature:
       type: string
       enum:
@@ -18946,8 +19896,8 @@ components:
       type: object
       properties:
         agentConfigId:
+          description: Configured agent id. The run acts as the service account the agent binds
           type: string
-          nullable: true
         instructions:
           type: string
         triggerContext:
@@ -18955,6 +19905,8 @@ components:
           additionalProperties:
             type: object
           nullable: true
+      required:
+        - agentConfigId
     LaunchAgentResponse:
       type: object
       properties:
@@ -19431,6 +20383,117 @@ components:
         nextPageToken:
           type: string
           nullable: true
+    ListBudgetChangesResponse:
+      type: object
+      properties:
+        changes:
+          description: Changes, newest first
+          type: array
+          items:
+            $ref: '#/components/schemas/ListBudgetChangesResponse.BudgetChange'
+        totalSize:
+          description: Total number of changes matching the request
+          type: integer
+          format: int64
+    ListBudgetChangesResponse.BudgetChange:
+      type: object
+      properties:
+        action:
+          description: CREATED, UPDATED or REMOVED
+          type: string
+        actorUserId:
+          description: User who made the change
+          type: integer
+          format: int64
+        actorUserName:
+          description: User name of whoever made the change; null when the user no longer exists
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        holderId:
+          description: User numeric identifier of a member, or agent identifier of an agent; null for an organization or workspace budget
+          type: string
+          nullable: true
+        holderName:
+          description: User name of a member, or name of an agent; null when it no longer exists
+          type: string
+          nullable: true
+        holderType:
+          description: Member or agent holding the budget; null for an organization or workspace budget
+          allOf:
+            - $ref: '#/components/schemas/BudgetHolderType'
+          nullable: true
+        id:
+          type: integer
+          format: int64
+        newAmount:
+          description: Amount after the change; null when the budget was removed
+          type: integer
+          format: int64
+          nullable: true
+        previousAmount:
+          description: Amount before the change; null when the budget was created
+          type: integer
+          format: int64
+          nullable: true
+        reason:
+          description: Why the budget was changed, as given by whoever changed it
+          type: string
+          nullable: true
+        type:
+          $ref: '#/components/schemas/BudgetType'
+        workspaceFullName:
+          type: string
+          nullable: true
+        workspaceId:
+          description: Workspace of the budget; null for the organization budget
+          type: integer
+          format: int64
+          nullable: true
+        workspaceName:
+          type: string
+          nullable: true
+    ListBudgetsResponse:
+      type: object
+      properties:
+        organization:
+          description: Organization budget, one per budget type
+          type: array
+          items:
+            $ref: '#/components/schemas/BudgetAndUsage'
+        periodEnd:
+          description: End of the calendar month (UTC) listed, when budgets reset
+          type: string
+          format: date-time
+        periodStart:
+          description: Start of the calendar month (UTC) listed
+          type: string
+          format: date-time
+        workspaces:
+          description: Every active workspace, and deleted ones still holding a budget or with usage in the month, sorted by name
+          type: array
+          items:
+            $ref: '#/components/schemas/ListBudgetsResponse.WorkspaceBudgets'
+    ListBudgetsResponse.WorkspaceBudgets:
+      type: object
+      properties:
+        budgets:
+          description: One per budget type
+          type: array
+          items:
+            $ref: '#/components/schemas/BudgetAndUsage'
+        workspaceFullName:
+          type: string
+          nullable: true
+        workspaceId:
+          type: integer
+          format: int64
+        workspaceName:
+          description: Null when the workspace no longer exists
+          type: string
+          nullable: true
     ListComputeEnvsResponse:
       type: object
       properties:
@@ -19753,6 +20816,60 @@ components:
         totalSize:
           type: integer
           format: int64
+    ListUserBudgetsResponse:
+      type: object
+      properties:
+        budgets:
+          description: Sorted by organization name, workspace name, then budget type
+          type: array
+          items:
+            $ref: '#/components/schemas/ListUserBudgetsResponse.UserBudget'
+        periodEnd:
+          description: When the budgets reset; null when no workspace is listed
+          type: string
+          format: date-time
+          nullable: true
+    ListUserBudgetsResponse.UserBudget:
+      type: object
+      properties:
+        amount:
+          description: Monthly budget of the user in the workspace; null without one
+          type: integer
+          format: int64
+          nullable: true
+        countingFrom:
+          type: string
+          format: date-time
+          nullable: true
+        exceeded:
+          type: boolean
+        orgId:
+          type: integer
+          format: int64
+        orgName:
+          type: string
+        remaining:
+          description: Amount minus usage, negative once exceeded; null without a budget
+          type: number
+          nullable: true
+        type:
+          $ref: '#/components/schemas/BudgetType'
+        used:
+          description: Usage counted against the budget; null without a budget
+          type: number
+          nullable: true
+        workspace:
+          description: Budget of the workspace itself, with the usage of the whole workspace this month; amount null without one. Every member of the workspace sees it
+          allOf:
+            - $ref: '#/components/schemas/BudgetAndUsage'
+        workspaceFullName:
+          type: string
+          nullable: true
+        workspaceId:
+          type: integer
+          format: int64
+        workspaceName:
+          type: string
     ListUserRolesResponse:
       type: object
       properties:
@@ -19807,6 +20924,71 @@ components:
           format: int64
         workspaceName:
           type: string
+    ListWorkspaceBudgetsResponse:
+      type: object
+      properties:
+        holders:
+          description: Members and agents with a budget or with usage in the month, sorted by name
+          type: array
+          items:
+            $ref: '#/components/schemas/ListWorkspaceBudgetsResponse.HolderBudgets'
+        holdersUsage:
+          description: How much of the usage of the workspace its members and its agents used, one per budget type
+          type: array
+          items:
+            $ref: '#/components/schemas/ListWorkspaceBudgetsResponse.HoldersUsage'
+        periodEnd:
+          description: End of the calendar month (UTC) listed, when budgets reset
+          type: string
+          format: date-time
+        periodStart:
+          description: Start of the calendar month (UTC) listed
+          type: string
+          format: date-time
+        workspace:
+          description: Workspace budget, one per budget type
+          type: array
+          items:
+            $ref: '#/components/schemas/BudgetAndUsage'
+    ListWorkspaceBudgetsResponse.HolderBudgets:
+      type: object
+      properties:
+        avatarUrl:
+          description: 'Members only: avatar URL, null without one'
+          type: string
+          nullable: true
+        budgets:
+          description: One per budget type
+          type: array
+          items:
+            $ref: '#/components/schemas/BudgetAndUsage'
+        email:
+          description: Members only
+          type: string
+          nullable: true
+        holderId:
+          description: User numeric identifier of a member, or agent identifier of an agent
+          type: string
+        holderType:
+          $ref: '#/components/schemas/BudgetHolderType'
+        name:
+          description: User name of a member, or name of an agent; null when it no longer exists
+          type: string
+          nullable: true
+        workspaceRoles:
+          description: Workspace roles of the holder, directly and through teams; those of its service account for an agent. Empty when it no longer has access
+          type: array
+          items:
+            type: string
+    ListWorkspaceBudgetsResponse.HoldersUsage:
+      type: object
+      properties:
+        agents:
+          type: number
+        members:
+          type: number
+        type:
+          $ref: '#/components/schemas/BudgetType'
     ListWorkspaceServiceAccountsResponse:
       type: object
       properties:
@@ -20745,8 +21927,8 @@ components:
     PipelineListParams.SortBy:
       type: string
       enum:
-        - CREATED
-        - MODIFIED
+        - CREATED_DATE
+        - UPDATED_DATE
         - NAME
     PipelineListParams.SortDir:
       type: string
@@ -22106,6 +23288,19 @@ components:
       required:
         - status
         - taskId
+    TaskDebugStudioResponse:
+      type: object
+      properties:
+        request:
+          description: Request to create the debug Studio with `POST /studios`, when it does not exist yet.
+          allOf:
+            - $ref: '#/components/schemas/DataStudioCreateRequest'
+          nullable: true
+        studio:
+          description: The debug Studio of the task, when it already exists.
+          allOf:
+            - $ref: '#/components/schemas/DataStudioDto'
+          nullable: true
     TaskProcessSummary:
       type: object
       properties:
@@ -22619,6 +23814,41 @@ components:
       properties:
         agent:
           $ref: '#/components/schemas/AgentDbDto'
+    UpdateBudgetRequest:
+      type: object
+      properties:
+        amount:
+          description: Monthly budget in whole CPU hours or tokens, per calendar month (UTC)
+          type: integer
+          format: int64
+          minimum: 0
+        reason:
+          description: Why the budget is set or changed, kept in the budget change history
+          type: string
+          maxLength: 1000
+          nullable: true
+      required:
+        - amount
+    UpdateBudgetResponse:
+      type: object
+      properties:
+        amount:
+          description: Monthly budget in whole CPU hours or tokens
+          type: integer
+          format: int64
+        createdAt:
+          type: string
+          format: date-time
+        type:
+          $ref: '#/components/schemas/BudgetType'
+        updatedAt:
+          type: string
+          format: date-time
+        workspaceId:
+          description: Null for the organization budget
+          type: integer
+          format: int64
+          nullable: true
     UpdateComputeEnvRequest:
       type: object
       properties:
@@ -23099,8 +24329,14 @@ components:
           description: Provider-supplied error detail. Null when the credentials are valid.
           type: string
           nullable: true
+        roles:
+          description: Outcome of each role of Workload Identity credentials, in the order the roles are tried. Null for other credential types.
+          type: array
+          items:
+            $ref: '#/components/schemas/WorkloadIdentityRoleValidation'
+          nullable: true
         status:
-          description: Validation health resulting from the probe. AVAILABLE = the probe succeeded; INVALID = the provider authoritatively rejected the credentials; on a transient failure this carries the unchanged persisted status.
+          description: Validation health resulting from the probe. AVAILABLE = the probe succeeded; INVALID = the provider authoritatively rejected the credentials; PARTIALLY_INVALID = some roles of Workload Identity credentials are invalid, not all; on a transient failure this carries the unchanged persisted status.
           allOf:
             - $ref: '#/components/schemas/Credentials.Status'
         transientError:
@@ -24313,6 +25549,26 @@ components:
           type: array
           items:
             type: string
+    WorkloadIdentityRole.Status:
+      type: string
+      enum:
+        - AVAILABLE
+        - INVALID
+    WorkloadIdentityRoleValidation:
+      type: object
+      properties:
+        message:
+          description: Why the last check failed. Null unless the status is INVALID.
+          type: string
+          nullable: true
+        name:
+          description: Name of the role, unique within the credentials.
+          type: string
+        status:
+          description: Outcome of the last check of the role against its provider. Null until the role is first checked.
+          allOf:
+            - $ref: '#/components/schemas/WorkloadIdentityRole.Status'
+          nullable: true
     Workspace:
       type: object
       properties:

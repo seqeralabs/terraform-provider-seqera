@@ -96,7 +96,7 @@ func (r *StudiosResourceModel) RefreshFromSharedDataStudioDto(ctx context.Contex
 		if resp.RemoteConfig == nil {
 			r.RemoteConfig = nil
 		} else {
-			r.RemoteConfig = &tfTypes.RemoteConfig{}
+			r.RemoteConfig = &tfTypes.DataStudioCreateRequestRemoteConfig{}
 			r.RemoteConfig.CommitID = types.StringPointerValue(resp.RemoteConfig.CommitID)
 			r.RemoteConfig.Repository = types.StringValue(resp.RemoteConfig.Repository)
 			r.RemoteConfig.Revision = types.StringPointerValue(resp.RemoteConfig.Revision)
@@ -105,7 +105,7 @@ func (r *StudiosResourceModel) RefreshFromSharedDataStudioDto(ctx context.Contex
 		if resp.SSHDetails == nil {
 			r.SSHDetails = nil
 		} else {
-			r.SSHDetails = &tfTypes.SSHDetails{}
+			r.SSHDetails = &tfTypes.DataStudioDtoSSHDetails{}
 			r.SSHDetails.Command = types.StringValue(resp.SSHDetails.Command)
 			r.SSHDetails.Host = types.StringValue(resp.SSHDetails.Host)
 			r.SSHDetails.Port = types.Int32Value(int32(resp.SSHDetails.Port))
@@ -344,7 +344,7 @@ func (r *StudiosResourceModel) ToSharedDataStudioCreateRequest(ctx context.Conte
 	var name string
 	name = r.Name.ValueString()
 
-	var remoteConfig *shared.RemoteConfig
+	var remoteConfig *shared.DataStudioCreateRequestRemoteConfig
 	if r.RemoteConfig != nil {
 		commitID := new(string)
 		if !r.RemoteConfig.CommitID.IsUnknown() && !r.RemoteConfig.CommitID.IsNull() {
@@ -361,7 +361,7 @@ func (r *StudiosResourceModel) ToSharedDataStudioCreateRequest(ctx context.Conte
 		} else {
 			revision = nil
 		}
-		remoteConfig = &shared.RemoteConfig{
+		remoteConfig = &shared.DataStudioCreateRequestRemoteConfig{
 			CommitID:   commitID,
 			Repository: repository,
 			Revision:   revision,

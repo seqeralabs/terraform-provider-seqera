@@ -1377,7 +1377,7 @@ func (s *ComputeEnvs) UpdateComputeEnv(ctx context.Context, request operations.U
 }
 
 // DisableComputeEnv - Disable compute environment
-// Disables the compute environment identified by the given `computeEnvId`. A disabled compute environment cannot be used to launch workflows. If the compute environment is primary, it will be automatically unset as primary.
+// Disables the compute environment identified by the given `computeEnvId`. A disabled compute environment cannot be used to launch workflows. If the compute environment is primary, it will be automatically unset as primary. Disabling an already disabled compute environment changes nothing and succeeds.
 func (s *ComputeEnvs) DisableComputeEnv(ctx context.Context, request operations.DisableComputeEnvRequest, opts ...operations.Option) (*operations.DisableComputeEnvResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1598,7 +1598,7 @@ func (s *ComputeEnvs) DisableComputeEnv(ctx context.Context, request operations.
 }
 
 // EnableComputeEnv - Enable compute environment
-// Enables the compute environment identified by the given `computeEnvId`. An enabled compute environment can be used to launch workflows.
+// Enables the compute environment identified by the given `computeEnvId`. An enabled compute environment can be used to launch workflows. Enabling an already available compute environment changes nothing and succeeds.
 func (s *ComputeEnvs) EnableComputeEnv(ctx context.Context, request operations.EnableComputeEnvRequest, opts ...operations.Option) (*operations.EnableComputeEnvResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

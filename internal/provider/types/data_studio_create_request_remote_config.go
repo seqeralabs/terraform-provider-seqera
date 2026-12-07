@@ -6,7 +6,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type RemoteConfig struct {
+type DataStudioCreateRequestRemoteConfig struct {
 	CommitID   types.String `tfsdk:"commit_id"`
 	Repository types.String `tfsdk:"repository"`
 	Revision   types.String `tfsdk:"revision"`

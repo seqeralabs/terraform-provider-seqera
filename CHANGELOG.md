@@ -1,3 +1,9 @@
+# Unreleased
+
+NOTES:
+
+- **Seqera Platform API spec updated to 1.280.0.** No resource or data source changes. The new budgets and Studio task-debug endpoints are available in the SDK but not yet exposed as resources.
+
 # v0.45.0
 
 BREAKING CHANGES:

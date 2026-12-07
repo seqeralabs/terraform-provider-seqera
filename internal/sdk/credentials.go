@@ -500,7 +500,7 @@ func (s *Credentials) CreateCredentials(ctx context.Context, request operations.
 }
 
 // DescribeCredentialsSetup - Describe credential provider setup values
-// Returns the labelled values an administrator copies into their cloud provider console to set up a credential of the given provider — for AWS OIDC workload identity: this installation's public address and the subject claims Platform mints. Scope-level rather than per-credential, because these values are needed before a credential can be created. Append `?workspaceId` for a workspace context.
+// Returns the labelled values an administrator copies into their cloud provider console to set up a credential of the given provider — for AWS OIDC workload identity: this installation's public address and the subject claims Platform mints, and the trust policy to attach to the IAM role. Scope-level rather than per-credential, because these values are needed before a credential can be created. Append `?workspaceId` for a workspace context.
 func (s *Credentials) DescribeCredentialsSetup(ctx context.Context, request operations.DescribeCredentialsSetupRequest, opts ...operations.Option) (*operations.DescribeCredentialsSetupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

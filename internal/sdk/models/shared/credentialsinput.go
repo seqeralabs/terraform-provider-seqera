@@ -257,12 +257,13 @@ func (c *CredentialsInput) GetProviderType() CredentialsProviderType {
 	return c.ProviderType
 }
 
-// CredentialsStatus1 - Validation health for these credentials. AVAILABLE = last probe succeeded (or no probe has been attempted yet). INVALID = the last probe was authoritatively rejected by the provider (see message). Transient probe failures (network / 5xx) leave this field untouched.
+// CredentialsStatus1 - Validation health for these credentials. AVAILABLE = last probe succeeded (or no probe has been attempted yet). INVALID = the last probe was authoritatively rejected by the provider (see message). PARTIALLY_INVALID = some roles of Workload Identity credentials were rejected, not all (see message and each role). Transient probe failures (network / 5xx) leave this field untouched.
 type CredentialsStatus1 string
 
 const (
-	CredentialsStatus1Available CredentialsStatus1 = "AVAILABLE"
-	CredentialsStatus1Invalid   CredentialsStatus1 = "INVALID"
+	CredentialsStatus1Available        CredentialsStatus1 = "AVAILABLE"
+	CredentialsStatus1Invalid          CredentialsStatus1 = "INVALID"
+	CredentialsStatus1PartiallyInvalid CredentialsStatus1 = "PARTIALLY_INVALID"
 )
 
 func (e CredentialsStatus1) ToPointer() *CredentialsStatus1 {
@@ -274,6 +275,7 @@ func CredentialsStatus1Values() []CredentialsStatus1 {
 	return []CredentialsStatus1{
 		CredentialsStatus1Available,
 		CredentialsStatus1Invalid,
+		CredentialsStatus1PartiallyInvalid,
 	}
 }
 func (e *CredentialsStatus1) UnmarshalJSON(data []byte) error {
@@ -285,6 +287,8 @@ func (e *CredentialsStatus1) UnmarshalJSON(data []byte) error {
 	case "AVAILABLE":
 		fallthrough
 	case "INVALID":
+		fallthrough
+	case "PARTIALLY_INVALID":
 		*e = CredentialsStatus1(v)
 		return nil
 	default:
@@ -314,7 +318,7 @@ type CredentialsOutput struct {
 	LastUsed *time.Time `json:"lastUsed,omitempty"`
 	// Timestamp of the most recent completed validation probe (success or authoritative fail). Null until first probe. NOT advanced on transient probe outcomes.
 	LastValidated *time.Time `json:"lastValidated,omitempty"`
-	// Provider-supplied error detail captured when status transitions to INVALID. Cleared (null) whenever status returns to AVAILABLE. Truncated to 4096 characters with a trailing " (truncated)" suffix when the underlying provider message exceeds that limit.
+	// Provider-supplied error detail captured when status transitions to INVALID or PARTIALLY_INVALID. Cleared (null) whenever status returns to AVAILABLE. Truncated to 4096 characters with a trailing " (truncated)" suffix when the underlying provider message exceeds that limit.
 	Message *string `json:"message,omitempty"`
 	// Display name for the credential (max 100 characters)
 	Name string `json:"name"`
@@ -325,7 +329,7 @@ type CredentialsOutput struct {
 	// - `azure-cloud`  → `keys.azure_cloud`  (Azure Cloud / SingleVM, Entra service principal)
 	//
 	ProviderType CredentialsProviderType `json:"provider"`
-	// Validation health for these credentials. AVAILABLE = last probe succeeded (or no probe has been attempted yet). INVALID = the last probe was authoritatively rejected by the provider (see message). Transient probe failures (network / 5xx) leave this field untouched.
+	// Validation health for these credentials. AVAILABLE = last probe succeeded (or no probe has been attempted yet). INVALID = the last probe was authoritatively rejected by the provider (see message). PARTIALLY_INVALID = some roles of Workload Identity credentials were rejected, not all (see message and each role). Transient probe failures (network / 5xx) leave this field untouched.
 	Status *CredentialsStatus1 `json:"status,omitempty"`
 }
 

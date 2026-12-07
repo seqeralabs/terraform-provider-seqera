@@ -1,8 +1,8 @@
 lockVersion: 2.0.0
 id: 9eba9f63-fbb7-47c2-b957-92fb58cab346
 management:
-  docChecksum: 85fa0eec0a3b709c56074ad3c20084e3
-  docVersion: 1.274.4
+  docChecksum: c8a917be58ef109e0566bb4cafa62bcd
+  docVersion: 1.280.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
   releaseVersion: 0.45.0
@@ -685,6 +685,8 @@ trackedFiles:
   internal/provider/types/data_studio_configuration.go:
     id: 25a48f67c4fb
     pristine_git_object: 5d2f7ae2dd4a0505cb1dbb535e1e664771fcc9ed
+  internal/provider/types/data_studio_create_request_remote_config.go: {}
+  internal/provider/types/data_studio_dto_ssh_details.go: {}
   internal/provider/types/describe_workflow_response_pipeline_info.go: {}
   internal/provider/types/forge_config.go:
     id: 59cc8ac25831
@@ -743,7 +745,6 @@ trackedFiles:
   internal/provider/types/pipeline_min_info_response_pipeline_version_min_info_response.go: {}
   internal/provider/types/pipeline_status_action_config.go: {}
   internal/provider/types/pipeline_status_action_request.go: {}
-  internal/provider/types/remote_config.go: {}
   internal/provider/types/s3_compatible_credentials.go:
     id: 94157ae642fe
     pristine_git_object: f79e0fa2b63cf39d5acad38ff304d48fbbfb3474
@@ -764,7 +765,6 @@ trackedFiles:
   internal/provider/types/ssh_credentials.go:
     id: 1f4f9de1e711
     pristine_git_object: e304e804365ad9c8c0de1fdf5e6247299eba8a2b
-  internal/provider/types/ssh_details.go: {}
   internal/provider/types/tower_agent_credentials.go:
     id: 0e460efd9daf
     pristine_git_object: c4b5b95ceca949cc41a87c0134151d29168cfe19
@@ -805,6 +805,7 @@ trackedFiles:
   internal/sdk/avatars.go:
     id: 295feb914135
     pristine_git_object: eeb2138186ead7a043a4156ca999876ae1ef98ad
+  internal/sdk/budgets.go: {}
   internal/sdk/compatibility.go: {}
   internal/sdk/computeenvs.go:
     id: 966f951685a1
@@ -916,6 +917,7 @@ trackedFiles:
     pristine_git_object: 7fb7ee717a5f510ca30338e8858159e10ffecb3d
   internal/sdk/models/operations/catalogcomponentversions.go: {}
   internal/sdk/models/operations/catalogversions.go: {}
+  internal/sdk/models/operations/checkworkspacebudgets.go: {}
   internal/sdk/models/operations/createaction.go:
     id: 2870d06facbf
     pristine_git_object: 1540dad80f38e0ea55c7f11e454cfbc0903fefcd
@@ -1078,6 +1080,7 @@ trackedFiles:
   internal/sdk/models/operations/deletebitbucketcredentials.go:
     id: a1b3a94f9112
     pristine_git_object: 02ae6e51d7069dcbee644305133a3446b4c295af
+  internal/sdk/models/operations/deletebudget.go: {}
   internal/sdk/models/operations/deletecodecommitcredentials.go:
     id: 7f9073809f39
     pristine_git_object: 81d4445e4509a117ccb87912b4e0ea73e7bb6dab
@@ -1124,6 +1127,7 @@ trackedFiles:
   internal/sdk/models/operations/deletegooglecredentials.go:
     id: c0892504d7df
     pristine_git_object: e9c759e108d957dee27b3038f8c8ec21db866540
+  internal/sdk/models/operations/deleteholderbudget.go: {}
   internal/sdk/models/operations/deletekubernetescredentials.go:
     id: e0e506cba235
     pristine_git_object: 6d6e5880acf0177278eb241c179609832a52c4c7
@@ -1189,6 +1193,7 @@ trackedFiles:
   internal/sdk/models/operations/deleteworkspace.go:
     id: 1193e004e5cc
     pristine_git_object: 4fdd2d2f5990e5203f980ee1f38c2b28f3792359
+  internal/sdk/models/operations/deleteworkspacebudget.go: {}
   internal/sdk/models/operations/deleteworkspaceparticipant.go:
     id: 8a369744c243
     pristine_git_object: 7aea3817aa23df2000ef397f5d73835c943ba8a2
@@ -1199,6 +1204,7 @@ trackedFiles:
   internal/sdk/models/operations/describeactiontrigger.go: {}
   internal/sdk/models/operations/describeagent.go: {}
   internal/sdk/models/operations/describeagentaction.go: {}
+  internal/sdk/models/operations/describeagentbudget.go: {}
   internal/sdk/models/operations/describeauditlogv2.go: {}
   internal/sdk/models/operations/describeawsbatchce.go:
     id: 6e9f36a95fe0
@@ -1312,6 +1318,7 @@ trackedFiles:
     id: a85ddc2ebbb2
     pristine_git_object: 269951ab0f95723155436b936287eb6e117bd89b
   internal/sdk/models/operations/describesshkey.go: {}
+  internal/sdk/models/operations/describetaskdebugdatastudio.go: {}
   internal/sdk/models/operations/describetoweragentcredentials.go:
     id: 3230404bb7bc
     pristine_git_object: 3152138c00fbc854b6d110e69820240e8614f8d6
@@ -1349,6 +1356,7 @@ trackedFiles:
   internal/sdk/models/operations/downloadavatar.go:
     id: 56b3ccbb2d66
     pristine_git_object: 0791064339e7bfc07aaf7481798e17e7d4b3e0e8
+  internal/sdk/models/operations/downloadbudgetstatement.go: {}
   internal/sdk/models/operations/downloaddatalink.go:
     id: 5220465275c9
     pristine_git_object: 4cebbd6224ea39ad53f4525d09ff89be7d0205ed
@@ -1361,6 +1369,7 @@ trackedFiles:
   internal/sdk/models/operations/downloadworkflowtasklog.go:
     id: a5dcbcd7bebe
     pristine_git_object: da32d7de352f58aa451f41c2cc310bdac0d442bb
+  internal/sdk/models/operations/downloadworkspacebudgetstatement.go: {}
   internal/sdk/models/operations/enableagent.go: {}
   internal/sdk/models/operations/enablecomputeenv.go:
     id: c4edc6e1a538
@@ -1463,6 +1472,8 @@ trackedFiles:
   internal/sdk/models/operations/listagentruns.go: {}
   internal/sdk/models/operations/listagents.go: {}
   internal/sdk/models/operations/listauditlogsv2.go: {}
+  internal/sdk/models/operations/listbudgetchanges.go: {}
+  internal/sdk/models/operations/listbudgets.go: {}
   internal/sdk/models/operations/listcomputeenvs.go:
     id: bb3de0d7ec07
     pristine_git_object: 8c8183faf35349d880e3cdfd68897592e3e7c86d
@@ -1546,6 +1557,7 @@ trackedFiles:
   internal/sdk/models/operations/listserviceaccountsecrets.go: {}
   internal/sdk/models/operations/listserviceaccountsshkeys.go: {}
   internal/sdk/models/operations/listsshkeys.go: {}
+  internal/sdk/models/operations/listuserbudgets.go: {}
   internal/sdk/models/operations/listuserrolesinorganization.go: {}
   internal/sdk/models/operations/listworkflows.go:
     id: 5ccab7404dd3
@@ -1553,6 +1565,8 @@ trackedFiles:
   internal/sdk/models/operations/listworkflowtasks.go:
     id: 990e67093549
     pristine_git_object: 003f6ca7790c753343d0ead7201b723778b7b553
+  internal/sdk/models/operations/listworkspacebudgetchanges.go: {}
+  internal/sdk/models/operations/listworkspacebudgets.go: {}
   internal/sdk/models/operations/listworkspacedatasetversions.go:
     id: 2a52c2573798
     pristine_git_object: ac9ca64ba03323c5255f0649e63eaefae294b08a
@@ -1638,6 +1652,7 @@ trackedFiles:
   internal/sdk/models/operations/updatebitbucketcredentials.go:
     id: 7340f33636df
     pristine_git_object: a0f66d9178a0944c66eb975ba7d4e02f1876ce01
+  internal/sdk/models/operations/updatebudget.go: {}
   internal/sdk/models/operations/updatecodecommitcredentials.go:
     id: d0c02d121772
     pristine_git_object: f091c38b2179fa8986e0460aedb286a8ecc7c4ad
@@ -1684,6 +1699,7 @@ trackedFiles:
   internal/sdk/models/operations/updategooglecredentials.go:
     id: 2920a953e733
     pristine_git_object: 566a20b63b0c4b5395c0e16c466d87eb6a827827
+  internal/sdk/models/operations/updateholderbudget.go: {}
   internal/sdk/models/operations/updatekubernetescredentials.go:
     id: 1733482dffe9
     pristine_git_object: 28d1df7b47efaf54b4037d01581011a0b7bb80f5
@@ -1743,6 +1759,7 @@ trackedFiles:
   internal/sdk/models/operations/updateworkspace.go:
     id: 5fbb1b5b9102
     pristine_git_object: 6fbd05ab34313526731e6fc1d8b4acb05ae928e0
+  internal/sdk/models/operations/updateworkspacebudget.go: {}
   internal/sdk/models/operations/updateworkspaceparticipantrole.go:
     id: 9e61f96f193e
     pristine_git_object: 36475f31f137ea5598bfde65374d15c5e4e9675d
@@ -1926,6 +1943,10 @@ trackedFiles:
   internal/sdk/models/shared/bucketactionconfig.go: {}
   internal/sdk/models/shared/bucketactionevent.go: {}
   internal/sdk/models/shared/bucketactionrequest.go: {}
+  internal/sdk/models/shared/budgetandusage.go: {}
+  internal/sdk/models/shared/budgetholdertype.go: {}
+  internal/sdk/models/shared/budgetscope.go: {}
+  internal/sdk/models/shared/budgettype.go: {}
   internal/sdk/models/shared/catalogartifact.go: {}
   internal/sdk/models/shared/catalogedgeref.go: {}
   internal/sdk/models/shared/catalogversion.go: {}
@@ -1934,6 +1955,7 @@ trackedFiles:
     id: 32a641528840
     pristine_git_object: ae25e05275b2d663fd39d3ae8c4c5eea0a4ab9c3
   internal/sdk/models/shared/changestatus.go: {}
+  internal/sdk/models/shared/checkworkspacebudgetsresponse.go: {}
   internal/sdk/models/shared/clientcredentialsstatus.go: {}
   internal/sdk/models/shared/clientsecretdto.go: {}
   internal/sdk/models/shared/clientsecretstatus.go: {}
@@ -2336,6 +2358,7 @@ trackedFiles:
     pristine_git_object: 71a5bbd72e862967e067266938c69364b8235e98
   internal/sdk/models/shared/describeactiontriggerresponse.go: {}
   internal/sdk/models/shared/describeagentactionresponse.go: {}
+  internal/sdk/models/shared/describeagentbudgetresponse.go: {}
   internal/sdk/models/shared/describeagentresponse.go: {}
   internal/sdk/models/shared/describeawsbatchceresponse.go:
     id: b47c6385fa7e
@@ -2462,6 +2485,7 @@ trackedFiles:
   internal/sdk/models/shared/eventtype.go:
     id: e98033ee76da
     pristine_git_object: fe9ce6f2d92dc2374fd266280d28c7068cddcf24
+  internal/sdk/models/shared/exceededbudget.go: {}
   internal/sdk/models/shared/feature.go: {}
   internal/sdk/models/shared/forgeconfig.go:
     id: f0d74f37365a
@@ -2571,6 +2595,10 @@ trackedFiles:
   internal/sdk/models/shared/listagentrunsresponse.go: {}
   internal/sdk/models/shared/listagentsresponse.go: {}
   internal/sdk/models/shared/listauditlogv2response.go: {}
+  internal/sdk/models/shared/listbudgetchangesresponse.go: {}
+  internal/sdk/models/shared/listbudgetchangesresponsebudgetchange.go: {}
+  internal/sdk/models/shared/listbudgetsresponse.go: {}
+  internal/sdk/models/shared/listbudgetsresponseworkspacebudgets.go: {}
   internal/sdk/models/shared/listcomputeenvsresponse.go:
     id: 2deb1eefd497
     pristine_git_object: a5756bdeb6858b5bcc2ad4109d1a79b8bbc98c53
@@ -2643,6 +2671,8 @@ trackedFiles:
   internal/sdk/models/shared/listteamresponse.go:
     id: fdc28e45fdcb
     pristine_git_object: c34c06d2c652d052d622ca07207989eea32af187
+  internal/sdk/models/shared/listuserbudgetsresponse.go: {}
+  internal/sdk/models/shared/listuserbudgetsresponseuserbudget.go: {}
   internal/sdk/models/shared/listuserrolesresponse.go: {}
   internal/sdk/models/shared/listworkflowsresponse.go:
     id: bc8305d22b0a
@@ -2650,6 +2680,9 @@ trackedFiles:
   internal/sdk/models/shared/listworkflowsresponselistworkflowselement.go:
     id: 2be84e6e6f9a
     pristine_git_object: 442bd18c87c20f5d31110c1eda2100b50ac4f515
+  internal/sdk/models/shared/listworkspacebudgetsresponse.go: {}
+  internal/sdk/models/shared/listworkspacebudgetsresponseholderbudgets.go: {}
+  internal/sdk/models/shared/listworkspacebudgetsresponseholdersusage.go: {}
   internal/sdk/models/shared/listworkspacesandorgresponse.go:
     id: cf1ac68fda5d
     pristine_git_object: d24316eb70bf7811a116aa024a686dfafb5f2fed
@@ -2847,6 +2880,7 @@ trackedFiles:
   internal/sdk/models/shared/task.go:
     id: ebbf5622a904
     pristine_git_object: cc080e2454e015b6817959c0cbe8475372cbf7dd
+  internal/sdk/models/shared/taskdebugstudioresponse.go: {}
   internal/sdk/models/shared/taskprocesssummary.go: {}
   internal/sdk/models/shared/taskstatus.go:
     id: 2313fd64b531
@@ -2916,6 +2950,8 @@ trackedFiles:
   internal/sdk/models/shared/updatebitbucketcredentialsrequest.go:
     id: f4cedea3a54a
     pristine_git_object: 323d719afc11f3d37760cc4e1c6f3248e65c402e
+  internal/sdk/models/shared/updatebudgetrequest.go: {}
+  internal/sdk/models/shared/updatebudgetresponse.go: {}
   internal/sdk/models/shared/updatecodecommitcredentialsrequest.go:
     id: ac5507964e0f
     pristine_git_object: 245fb4f4cf67f1ac7a7e6c66682dd975b09af670
@@ -3067,6 +3103,7 @@ trackedFiles:
     id: 357b47045cd2
     pristine_git_object: 3c4a5fc9c65c36bfa47f6f0627643a8dc89d5ee5
   internal/sdk/models/shared/workflowtypeversion.go: {}
+  internal/sdk/models/shared/workloadidentityrolevalidation.go: {}
   internal/sdk/models/shared/workspace.go:
     id: e51ad67224b2
     pristine_git_object: 112cad1c5a5eab2368f338715ebe28dc1f993f89
@@ -6693,7 +6730,7 @@ examples:
   LaunchAgent:
     speakeasy-default-launch-agent:
       requestBody:
-        application/json: {}
+        application/json: {"agentConfigId": "<id>"}
       responses:
         "200":
           application/json: {}
@@ -7197,6 +7234,193 @@ examples:
       responses:
         "200":
           application/json: {}
+        "400":
+          application/json: {"message": "<value>"}
+  ListBudgets:
+    speakeasy-default-list-budgets:
+      parameters:
+        path:
+          orgId: 186708
+        query:
+          month: "2026-11"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {"message": "<value>"}
+  ListBudgetChanges:
+    speakeasy-default-list-budget-changes:
+      parameters:
+        path:
+          orgId: 988499
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {"message": "<value>"}
+  DownloadBudgetStatement:
+    speakeasy-default-download-budget-statement:
+      parameters:
+        path:
+          orgId: 250769
+        query:
+          month: "2026-11"
+      responses:
+        "200":
+          text/csv: "0xfc56eceff1"
+        "400":
+          application/json: {"message": "<value>"}
+  DeleteBudget:
+    speakeasy-default-delete-budget:
+      parameters:
+        path:
+          orgId: 329138
+          type: "TOKENS"
+      responses:
+        "400":
+          application/json: {"message": "<value>"}
+  UpdateBudget:
+    speakeasy-default-update-budget:
+      parameters:
+        path:
+          orgId: 294000
+          type: "CPU_HOURS"
+      requestBody:
+        application/json: {"amount": 945286}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {"message": "<value>"}
+  DescribeAgentBudget:
+    speakeasy-default-describe-agent-budget:
+      parameters:
+        path:
+          orgId: 227093
+          workspaceId: 102787
+          agentId: "<id>"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {"message": "<value>"}
+  ListWorkspaceBudgets:
+    speakeasy-default-list-workspace-budgets:
+      parameters:
+        path:
+          orgId: 161254
+          workspaceId: 585021
+        query:
+          month: "2026-11"
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {"message": "<value>"}
+  ListWorkspaceBudgetChanges:
+    speakeasy-default-list-workspace-budget-changes:
+      parameters:
+        path:
+          orgId: 431356
+          workspaceId: 375138
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {"message": "<value>"}
+  CheckWorkspaceBudgets:
+    speakeasy-default-check-workspace-budgets:
+      parameters:
+        path:
+          orgId: 298489
+          workspaceId: 157132
+      responses:
+        "200":
+          application/json: {}
+        "404":
+          application/json: {"message": "<value>"}
+  DownloadWorkspaceBudgetStatement:
+    speakeasy-default-download-workspace-budget-statement:
+      parameters:
+        path:
+          orgId: 911870
+          workspaceId: 484050
+        query:
+          month: "2026-11"
+      responses:
+        "200":
+          text/csv: "0xbfbDDc9F8a"
+        "400":
+          application/json: {"message": "<value>"}
+  DeleteWorkspaceBudget:
+    speakeasy-default-delete-workspace-budget:
+      parameters:
+        path:
+          orgId: 846455
+          workspaceId: 160351
+          type: "TOKENS"
+      responses:
+        "400":
+          application/json: {"message": "<value>"}
+  UpdateWorkspaceBudget:
+    speakeasy-default-update-workspace-budget:
+      parameters:
+        path:
+          orgId: 109383
+          workspaceId: 155511
+          type: "TOKENS"
+      requestBody:
+        application/json: {"amount": 911241}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {"message": "<value>"}
+  DeleteHolderBudget:
+    speakeasy-default-delete-holder-budget:
+      parameters:
+        path:
+          orgId: 572503
+          workspaceId: 889529
+          type: "CPU_HOURS"
+          holderType: "AGENT"
+          holderId: "<id>"
+      responses:
+        "400":
+          application/json: {"message": "<value>"}
+  UpdateHolderBudget:
+    speakeasy-default-update-holder-budget:
+      parameters:
+        path:
+          orgId: 919726
+          workspaceId: 478745
+          type: "CPU_HOURS"
+          holderType: "USER"
+          holderId: "<id>"
+      requestBody:
+        application/json: {"amount": 13745}
+      responses:
+        "200":
+          application/json: {}
+        "400":
+          application/json: {"message": "<value>"}
+  ListUserBudgets:
+    speakeasy-default-list-user-budgets:
+      parameters:
+        path:
+          userId: 595692
+      responses:
+        "200":
+          application/json: {}
+  DescribeTaskDebugDataStudio:
+    speakeasy-default-describe-task-debug-data-studio:
+      parameters:
+        query:
+          workflowId: "<id>"
+          taskId: 360637
+      responses:
+        "200":
+          application/json: {"request": {"computeEnvId": "compute-env-id", "configuration": {"cpu": 2, "gpu": 0, "lifespanHours": 2, "memory": 4096}, "dataStudioToolUrl": "public.cr.seqera.io/platform/data-studio-jupyter:4.2.5-0.8", "description": "Jupyter studio for data analysis and visualization", "name": "my-jupyter-studio"}, "studio": {"sshDetails": {"command": "ssh username@sessionId@host -p port", "host": "alive-ownership.info", "port": 941027, "user": "Austin.Goodwin26"}, "configuration": {"cpu": 2, "gpu": 0, "lifespanHours": 2, "memory": 4096}}}
         "400":
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
