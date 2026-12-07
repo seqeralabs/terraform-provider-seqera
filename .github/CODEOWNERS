@@ -2,6 +2,6 @@
 # See https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners#example-of-a-codeowners-file
 
 # Let the devops team review anything by default
-* @seqeralabs/devops @stefanoboriero
+* @seqeralabs/devops @stefanoboriero @seqeralabs/team-unified-compute
 
 
