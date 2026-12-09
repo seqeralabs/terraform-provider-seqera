@@ -2760,6 +2760,7 @@ func (r *ComputeEnvResource) Schema(ctx context.Context, req resource.SchemaRequ
 									custom_objectvalidators.SchedConfigConsistencyValidator(),
 									custom_objectvalidators.FusionSnapshotsUnsupportedValidator(),
 									custom_objectvalidators.BillingExportTableGoogleOnlyValidator(),
+									custom_objectvalidators.AdditionalRegionsAwsOnlyValidator(),
 								},
 							},
 							"eks_platform": schema.SingleNestedAttribute{
@@ -4340,6 +4341,7 @@ func (r *ComputeEnvResource) Schema(ctx context.Context, req resource.SchemaRequ
 										path.MatchRelative().AtParent().AtName("uge_platform"),
 									}...),
 									custom_objectvalidators.SchedConfigConsistencyValidator(),
+									custom_objectvalidators.AdditionalRegionsAwsOnlyValidator(),
 								},
 							},
 							"google_lifesciences": schema.SingleNestedAttribute{

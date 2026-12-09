@@ -657,6 +657,7 @@ func (r *AzureCloudCEResource) Schema(ctx context.Context, req resource.SchemaRe
 					custom_objectvalidators.SchedConfigConsistencyValidator(),
 					custom_objectvalidators.FusionSnapshotsUnsupportedValidator(),
 					custom_objectvalidators.BillingExportTableGoogleOnlyValidator(),
+					custom_objectvalidators.AdditionalRegionsAwsOnlyValidator(),
 				},
 			},
 			"credentials_id": schema.StringAttribute{

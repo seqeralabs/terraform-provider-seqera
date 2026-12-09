@@ -9,6 +9,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -49,6 +50,7 @@ type ResourceModel struct {
 	UserName      types.String `tfsdk:"user_name"`
 	FirstName     types.String `tfsdk:"first_name"`
 	LastName      types.String `tfsdk:"last_name"`
+	UserID        types.Int64  `tfsdk:"user_id"`
 }
 
 func (r *Resource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -78,6 +80,10 @@ Available predefined roles:
 - launch: Can launch pipelines
 - connect: Can connect to Studios
 - view: Read-only access (default)
+
+For a person, user_id exposes the participant's user ID. Reference it from
+seqera_workspace_budget_member to give the participant a budget in the same
+apply, created after the participant and destroyed before it.
 
 Import formats:
 - org_id/workspace_id/email (e.g., "12345/67890/user@example.com")
@@ -194,6 +200,15 @@ Import formats:
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
+			"user_id": schema.Int64Attribute{
+				Computed: true,
+				MarkdownDescription: "User numeric identifier of the participant, for referencing it from " +
+					"`seqera_workspace_budget_member.user_id`. Null for a team participant, and for an invited " +
+					"person who has not signed up yet.",
+				PlanModifiers: []planmodifier.Int64{
+					int64planmodifier.UseStateForUnknown(),
+				},
+			},
 		},
 	}
 }
@@ -302,6 +317,7 @@ func (r *Resource) Create(ctx context.Context, req resource.CreateRequest, resp 
 		data.UserName = types.StringNull()
 		data.FirstName = types.StringNull()
 		data.LastName = types.StringNull()
+		data.UserID = types.Int64Null()
 	} else {
 		// User participants have individual user data
 		data.MemberID = types.Int64PointerValue(participant.MemberID)
@@ -351,6 +367,10 @@ func (r *Resource) Create(ctx context.Context, req resource.CreateRequest, resp 
 				data.Role = types.StringValue(desiredRole)
 			}
 		}
+		resp.Diagnostics.Append(r.resolveUserID(ctx, &data)...)
+		if resp.Diagnostics.HasError() {
+			return
+		}
 	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
@@ -392,8 +412,13 @@ func (r *Resource) Read(ctx context.Context, req resource.ReadRequest, resp *res
 		data.UserName = types.StringNull()
 		data.FirstName = types.StringNull()
 		data.LastName = types.StringNull()
+		data.UserID = types.Int64Null()
 	} else {
 		r.refreshFromParticipant(&data, participant)
+		resp.Diagnostics.Append(r.resolveUserID(ctx, &data)...)
+		if resp.Diagnostics.HasError() {
+			return
+		}
 	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
@@ -438,6 +463,7 @@ func (r *Resource) Update(ctx context.Context, req resource.UpdateRequest, resp 
 		data.UserName = types.StringNull()
 		data.FirstName = types.StringNull()
 		data.LastName = types.StringNull()
+		data.UserID = types.Int64Null()
 	} else {
 		// Use empty email since we have participant_id from state - triggers ID-based lookup optimization
 		participant, err := r.findParticipant(ctx, data.OrgID.ValueInt64(), data.WorkspaceID.ValueInt64(), "", data.ParticipantID.ValueInt64(), 0, 0)
@@ -449,6 +475,13 @@ func (r *Resource) Update(ctx context.Context, req resource.UpdateRequest, resp 
 			r.refreshFromParticipant(&data, participant)
 			// Restore the role we just set, since the API may not have propagated the change yet
 			data.Role = types.StringValue(desiredRole)
+		}
+		if data.UserID.IsUnknown() {
+			data.UserID = state.UserID
+		}
+		resp.Diagnostics.Append(r.resolveUserID(ctx, &data)...)
+		if resp.Diagnostics.HasError() {
+			return
 		}
 	}
 
@@ -620,4 +653,59 @@ func (r *Resource) refreshFromParticipant(data *ResourceModel, participant *shar
 	data.FirstName = types.StringPointerValue(participant.FirstName)
 	data.LastName = types.StringPointerValue(participant.LastName)
 	data.Role = types.StringPointerValue(participant.WspRole)
+}
+
+// resolveUserID fills user_id for a person participant. The participant list
+// carries no user ID, so it is looked up once among the organization members by
+// member ID and kept in state afterwards: a member's user never changes. It is
+// left null when the member has no user yet (an invited person) or is not found.
+func (r *Resource) resolveUserID(ctx context.Context, data *ResourceModel) diag.Diagnostics {
+	var diags diag.Diagnostics
+	if !data.UserID.IsNull() && !data.UserID.IsUnknown() {
+		return diags
+	}
+	data.UserID = types.Int64Null()
+
+	memberID := data.MemberID.ValueInt64()
+	if data.MemberID.IsNull() || data.MemberID.IsUnknown() || memberID == 0 {
+		return diags
+	}
+	// Narrow the listing by the participant's email when known, then match on member ID.
+	search := data.Email.ValueString()
+
+	member, err := common.PaginatedSearch(ctx,
+		func(ctx context.Context, max, offset int) ([]shared.MemberDbDto, int64, error) {
+			listRes, err := r.client.Orgs.ListOrganizationMembers(ctx, operations.ListOrganizationMembersRequest{
+				OrgID:  data.OrgID.ValueInt64(),
+				Search: &search,
+				Max:    &max,
+				Offset: &offset,
+			})
+			if err != nil {
+				return nil, 0, err
+			}
+			if listRes.StatusCode != 200 {
+				return nil, 0, common.UnexpectedStatusErr("listing organization members", listRes.RawResponse)
+			}
+			if listRes.ListMembersResponse == nil {
+				return nil, 0, fmt.Errorf("empty response listing organization members")
+			}
+			totalSize := int64(0)
+			if listRes.ListMembersResponse.TotalSize != nil {
+				totalSize = *listRes.ListMembersResponse.TotalSize
+			}
+			return listRes.ListMembersResponse.Members, totalSize, nil
+		},
+		func(m *shared.MemberDbDto) bool {
+			return m.MemberID != nil && *m.MemberID == memberID
+		},
+	)
+	if err != nil {
+		diags.AddError("Failed to look up the participant's user ID", err.Error())
+		return diags
+	}
+	if member != nil {
+		data.UserID = types.Int64PointerValue(member.UserID)
+	}
+	return diags
 }
