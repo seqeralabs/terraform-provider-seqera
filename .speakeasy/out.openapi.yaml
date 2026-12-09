@@ -22258,6 +22258,7 @@ components:
         - schedConfigConsistencyValidator
         - FusionSnapshotsUnsupportedValidator
         - BillingExportTableGoogleOnlyValidator
+        - AdditionalRegionsAwsOnlyValidator
     AzCloudPlatformMetaInfo:
       type: object
       properties:
@@ -26949,6 +26950,7 @@ components:
       title: Google Cloud configuration
       x-speakeasy-plan-validators:
         - schedConfigConsistencyValidator
+        - AdditionalRegionsAwsOnlyValidator
     GoogleCloudPlatformMetaInfo:
       type: object
       properties:

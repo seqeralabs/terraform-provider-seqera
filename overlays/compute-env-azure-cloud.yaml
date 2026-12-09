@@ -445,12 +445,17 @@ actions:
   #
   # schedConfigConsistencyValidator rejects intelligent_compute_config when
   # intelligent_compute_enabled is false, matching AWS Cloud.
+  #
+  # additional_regions (multi-region scheduling) is AWS only, so
+  # AdditionalRegionsAwsOnlyValidator rejects it at plan time for the same
+  # shared-SchedConfig reason.
   - target: $.components.schemas.AzCloudConfig
     update:
       x-speakeasy-plan-validators:
         - schedConfigConsistencyValidator
         - FusionSnapshotsUnsupportedValidator
         - BillingExportTableGoogleOnlyValidator
+        - AdditionalRegionsAwsOnlyValidator
 
   # Plan-time soft-warn when pre/post-run scripts exceed Platform Cloud's
   # 1024-byte limit. Enterprise installs can raise the limit via platform
