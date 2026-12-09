@@ -14,6 +14,9 @@ description: |-
   in place of a predefined role.
   Available predefined roles:
   owner: Full control over the workspaceadmin: Administrative access, can manage participantsmaintain: Can modify pipelines and compute environmentslaunch: Can launch pipelinesconnect: Can connect to Studiosview: Read-only access (default)
+  For a person, user_id exposes the participant's user ID. Reference it from
+  seqera_workspace_budget_member to give the participant a budget in the same
+  apply, created after the participant and destroyed before it.
   Import formats:
   org_id/workspace_id/email (e.g., "12345/67890/user@example.com")org_id/workspace_id/team:team_id (e.g., "12345/67890/team:7405043533023")org_id/workspace_id/member:member_id (e.g., "12345/67890/member:98765")
 ---
@@ -41,6 +44,10 @@ Available predefined roles:
 - launch: Can launch pipelines
 - connect: Can connect to Studios
 - view: Read-only access (default)
+
+For a person, user_id exposes the participant's user ID. Reference it from
+seqera_workspace_budget_member to give the participant a budget in the same
+apply, created after the participant and destroyed before it.
 
 Import formats:
 - org_id/workspace_id/email (e.g., "12345/67890/user@example.com")
@@ -100,6 +107,7 @@ resource "seqera_workspace_participant" "team_access" {
 - `first_name` (String) First name of the participant.
 - `last_name` (String) Last name of the participant.
 - `participant_id` (Number) Participant numeric identifier.
+- `user_id` (Number) User numeric identifier of the participant, for referencing it from `seqera_workspace_budget_member.user_id`. Null for a team participant, and for an invited person who has not signed up yet.
 - `user_name` (String) Username of the participant.
 
 ## Import
