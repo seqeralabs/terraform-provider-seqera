@@ -56,6 +56,41 @@ func (r *AwsCloudCEResourceModel) RefreshFromSharedAwsCloudCEComputeConfig(ctx c
 			r.Config.IntelligentComputeConfig = nil
 		} else {
 			r.Config.IntelligentComputeConfig = &tfTypes.SchedConfig{}
+			if resp.Config.IntelligentComputeConfig.AdditionalRegions != nil {
+				r.Config.IntelligentComputeConfig.AdditionalRegions = []tfTypes.SchedConfigAdditionalRegion{}
+
+				for _, additionalRegionsItem := range resp.Config.IntelligentComputeConfig.AdditionalRegions {
+					var additionalRegions tfTypes.SchedConfigAdditionalRegion
+
+					if additionalRegionsItem.Network == nil {
+						additionalRegions.Network = nil
+					} else {
+						additionalRegions.Network = &tfTypes.Network{}
+						if additionalRegionsItem.Network.SecurityGroups != nil {
+							additionalRegions.Network.SecurityGroups = make([]types.String, 0, len(additionalRegionsItem.Network.SecurityGroups))
+							for _, v := range additionalRegionsItem.Network.SecurityGroups {
+								additionalRegions.Network.SecurityGroups = append(additionalRegions.Network.SecurityGroups, types.StringValue(v))
+							}
+						} else {
+							additionalRegions.Network.SecurityGroups = nil
+						}
+						if additionalRegionsItem.Network.SubnetIds != nil {
+							additionalRegions.Network.SubnetIds = make([]types.String, 0, len(additionalRegionsItem.Network.SubnetIds))
+							for _, v := range additionalRegionsItem.Network.SubnetIds {
+								additionalRegions.Network.SubnetIds = append(additionalRegions.Network.SubnetIds, types.StringValue(v))
+							}
+						} else {
+							additionalRegions.Network.SubnetIds = nil
+						}
+						additionalRegions.Network.VpcID = types.StringPointerValue(additionalRegionsItem.Network.VpcID)
+					}
+					additionalRegions.Region = types.StringValue(additionalRegionsItem.Region)
+
+					r.Config.IntelligentComputeConfig.AdditionalRegions = append(r.Config.IntelligentComputeConfig.AdditionalRegions, additionalRegions)
+				}
+			} else {
+				r.Config.IntelligentComputeConfig.AdditionalRegions = nil
+			}
 			r.Config.IntelligentComputeConfig.BillingExportTable = types.StringPointerValue(resp.Config.IntelligentComputeConfig.BillingExportTable)
 			r.Config.IntelligentComputeConfig.DiskAllocation = types.StringPointerValue(resp.Config.IntelligentComputeConfig.DiskAllocation)
 			r.Config.IntelligentComputeConfig.FusionSnapshots = types.BoolPointerValue(resp.Config.IntelligentComputeConfig.FusionSnapshots)
@@ -446,6 +481,47 @@ func (r *AwsCloudCEResourceModel) ToSharedAwsCloudCEComputeConfigInput(ctx conte
 
 	var intelligentComputeConfig *shared.SchedConfig
 	if r.Config.IntelligentComputeConfig != nil {
+		var additionalRegions []shared.SchedConfigAdditionalRegion
+		if r.Config.IntelligentComputeConfig.AdditionalRegions != nil {
+			additionalRegions = make([]shared.SchedConfigAdditionalRegion, 0, len(r.Config.IntelligentComputeConfig.AdditionalRegions))
+			for additionalRegionsIndex := range r.Config.IntelligentComputeConfig.AdditionalRegions {
+				var network *shared.Network
+				if r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network != nil {
+					var securityGroups []string
+					if r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SecurityGroups != nil {
+						securityGroups = make([]string, 0, len(r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SecurityGroups))
+						for securityGroupsIndex := range r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SecurityGroups {
+							securityGroups = append(securityGroups, r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SecurityGroups[securityGroupsIndex].ValueString())
+						}
+					}
+					var subnetIds []string
+					if r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SubnetIds != nil {
+						subnetIds = make([]string, 0, len(r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SubnetIds))
+						for subnetIdsIndex := range r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SubnetIds {
+							subnetIds = append(subnetIds, r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SubnetIds[subnetIdsIndex].ValueString())
+						}
+					}
+					vpcID := new(string)
+					if !r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.VpcID.IsUnknown() && !r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.VpcID.IsNull() {
+						*vpcID = r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.VpcID.ValueString()
+					} else {
+						vpcID = nil
+					}
+					network = &shared.Network{
+						SecurityGroups: securityGroups,
+						SubnetIds:      subnetIds,
+						VpcID:          vpcID,
+					}
+				}
+				var region1 string
+				region1 = r.Config.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Region.ValueString()
+
+				additionalRegions = append(additionalRegions, shared.SchedConfigAdditionalRegion{
+					Network: network,
+					Region:  region1,
+				})
+			}
+		}
 		billingExportTable := new(string)
 		if !r.Config.IntelligentComputeConfig.BillingExportTable.IsUnknown() && !r.Config.IntelligentComputeConfig.BillingExportTable.IsNull() {
 			*billingExportTable = r.Config.IntelligentComputeConfig.BillingExportTable.ValueString()
@@ -519,6 +595,7 @@ func (r *AwsCloudCEResourceModel) ToSharedAwsCloudCEComputeConfigInput(ctx conte
 			provisioningModel = nil
 		}
 		intelligentComputeConfig = &shared.SchedConfig{
+			AdditionalRegions:  additionalRegions,
 			BillingExportTable: billingExportTable,
 			DiskAllocation:     diskAllocation,
 			FusionSnapshots:    fusionSnapshots,
@@ -542,9 +619,9 @@ func (r *AwsCloudCEResourceModel) ToSharedAwsCloudCEComputeConfigInput(ctx conte
 	} else {
 		secretsKmsKeyID = nil
 	}
-	var securityGroups []string
+	var securityGroups1 []string
 	if !r.Config.SecurityGroups.IsUnknown() && !r.Config.SecurityGroups.IsNull() {
-		diags.Append(r.Config.SecurityGroups.ElementsAs(ctx, &securityGroups, true)...)
+		diags.Append(r.Config.SecurityGroups.ElementsAs(ctx, &securityGroups1, true)...)
 	}
 	subnetID := new(string)
 	if !r.Config.SubnetID.IsUnknown() && !r.Config.SubnetID.IsNull() {
@@ -552,15 +629,15 @@ func (r *AwsCloudCEResourceModel) ToSharedAwsCloudCEComputeConfigInput(ctx conte
 	} else {
 		subnetID = nil
 	}
-	var subnetIds []string
+	var subnetIds1 []string
 	if !r.Config.SubnetIds.IsUnknown() && !r.Config.SubnetIds.IsNull() {
-		diags.Append(r.Config.SubnetIds.ElementsAs(ctx, &subnetIds, true)...)
+		diags.Append(r.Config.SubnetIds.ElementsAs(ctx, &subnetIds1, true)...)
 	}
-	vpcID := new(string)
+	vpcId1 := new(string)
 	if !r.Config.VpcID.IsUnknown() && !r.Config.VpcID.IsNull() {
-		*vpcID = r.Config.VpcID.ValueString()
+		*vpcId1 = r.Config.VpcID.ValueString()
 	} else {
-		vpcID = nil
+		vpcId1 = nil
 	}
 	workDir := new(string)
 	if !r.Config.WorkDir.IsUnknown() && !r.Config.WorkDir.IsNull() {
@@ -592,10 +669,10 @@ func (r *AwsCloudCEResourceModel) ToSharedAwsCloudCEComputeConfigInput(ctx conte
 		IntelligentComputeConfig:      intelligentComputeConfig,
 		IntelligentComputeEnabled:     intelligentComputeEnabled,
 		SecretsKmsKeyID:               secretsKmsKeyID,
-		SecurityGroups:                securityGroups,
+		SecurityGroups:                securityGroups1,
 		SubnetID:                      subnetID,
-		SubnetIds:                     subnetIds,
-		VpcID:                         vpcID,
+		SubnetIds:                     subnetIds1,
+		VpcID:                         vpcId1,
 		WorkDir:                       workDir,
 	}
 	out := shared.AwsCloudCEComputeConfigInput{

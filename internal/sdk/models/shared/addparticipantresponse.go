@@ -3,7 +3,16 @@
 package shared
 
 type AddParticipantResponse struct {
-	Participant *ParticipantResponseDto `json:"participant,omitempty"`
+	// Budgets of the request that could not be set; empty when all were set, or none was requested
+	BudgetErrors []MemberBudgetError     `json:"budgetErrors,omitempty"`
+	Participant  *ParticipantResponseDto `json:"participant,omitempty"`
+}
+
+func (a *AddParticipantResponse) GetBudgetErrors() []MemberBudgetError {
+	if a == nil {
+		return nil
+	}
+	return a.BudgetErrors
 }
 
 func (a *AddParticipantResponse) GetParticipant() *ParticipantResponseDto {

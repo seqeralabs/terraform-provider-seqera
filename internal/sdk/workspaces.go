@@ -1832,7 +1832,7 @@ func (s *Workspaces) ListWorkspaceParticipants(ctx context.Context, request oper
 }
 
 // CreateWorkspaceParticipant - Create workspace participant
-// Adds a new participant to the workspace identified by the given `workspaceId`. The participant is assigned the requested `role`, defaulting to `launch` when omitted (`view` for service accounts).
+// Adds a new participant to the workspace identified by the given `workspaceId`. The participant is assigned the requested `role`, defaulting to `launch` when omitted (`view` for service accounts). A person can also be given monthly `budgets`, which requires permission to set member budgets in the workspace; the participant is added first, and a budget that cannot be set is listed in `budgetErrors`.
 func (s *Workspaces) CreateWorkspaceParticipant(ctx context.Context, request operations.CreateWorkspaceParticipantRequest, opts ...operations.Option) (*operations.CreateWorkspaceParticipantResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2031,6 +2031,8 @@ func (s *Workspaces) CreateWorkspaceParticipant(ctx context.Context, request ope
 	case httpRes.StatusCode == 403:
 		utils.DrainBody(httpRes)
 	case httpRes.StatusCode == 400:
+		fallthrough
+	case httpRes.StatusCode == 404:
 		fallthrough
 	case httpRes.StatusCode == 409:
 		switch {
