@@ -3,11 +3,20 @@
 package shared
 
 type AddParticipantRequest struct {
-	MemberID *int64 `json:"memberId,omitempty"`
+	// Monthly budgets to give the new participant, at most one per type. Only allowed when adding a person (`memberId` or `userNameOrEmail`), not a team, and when the caller may set member budgets in the workspace. A budget that cannot be set is reported in the response `budgetErrors`; the participant is added anyway.
+	Budgets  []MemberBudgetAmount `json:"budgets,omitempty"`
+	MemberID *int64               `json:"memberId,omitempty"`
 	// Role to assign to the new participant: either a predefined workspace role ('owner', 'admin', 'maintain', 'launch', 'connect', 'view', case-insensitive) or the name of a custom role defined in the organization. Defaults to 'launch' when omitted ('view' for service accounts).
 	Role            *string `json:"role,omitempty"`
 	TeamID          *int64  `json:"teamId,omitempty"`
 	UserNameOrEmail *string `json:"userNameOrEmail,omitempty"`
+}
+
+func (a *AddParticipantRequest) GetBudgets() []MemberBudgetAmount {
+	if a == nil {
+		return nil
+	}
+	return a.Budgets
 }
 
 func (a *AddParticipantRequest) GetMemberID() *int64 {

@@ -114,6 +114,8 @@ func (e *DescribeWorkflowResponseProvisioningModel) UnmarshalJSON(data []byte) e
 }
 
 type DescribeWorkflowResponseSchedConfig struct {
+	// Regions besides the compute environment region where the Seqera Scheduler may run the tasks of a run, each with the network its instances use there. AWS only. A region without a network uses its default VPC. null means the run uses only the compute environment region.
+	AdditionalRegions []SchedConfigAdditionalRegion `json:"additionalRegions,omitempty"`
 	// Fully-qualified BigQuery table holding the Cloud Billing export, as 'project.dataset.table'. Enables billed-cost retrieval for runs on this compute environment. Google Cloud only. The export is not retroactive, so cost is unavailable for runs that predate it. null means cost retrieval is unavailable.
 	BillingExportTable *string `json:"billingExportTable,omitempty"`
 	// Disk-allocation strategy for Intelligent Compute nodes. Set to `nvme` to
@@ -180,6 +182,13 @@ func (d *DescribeWorkflowResponseSchedConfig) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (d *DescribeWorkflowResponseSchedConfig) GetAdditionalRegions() []SchedConfigAdditionalRegion {
+	if d == nil {
+		return nil
+	}
+	return d.AdditionalRegions
 }
 
 func (d *DescribeWorkflowResponseSchedConfig) GetBillingExportTable() *string {
