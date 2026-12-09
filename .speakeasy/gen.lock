@@ -3,8 +3,8 @@ id: 9eba9f63-fbb7-47c2-b957-92fb58cab346
 management:
   docChecksum: da4c17e30cf71961226ff1570e70c6c0
   docVersion: 1.280.0
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
+  speakeasyVersion: 1.813.4
+  generationVersion: 2.969.7
   releaseVersion: 0.45.0
   configChecksum: 88df1a9b176be92a01ed194c2ca109dc
 persistentEdits:
