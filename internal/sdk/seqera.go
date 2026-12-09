@@ -183,10 +183,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Seqera {
 	sdk := &Seqera{
-		SDKVersion: "0.45.0",
+		SDKVersion: "0.46.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 0.45.0 2.969.7 1.280.0 github.com/seqeralabs/terraform-provider-seqera/internal/sdk",
-			SDKVersion:        "0.45.0",
+			UserAgent:         "speakeasy-sdk/terraform 0.46.0 2.969.7 1.280.0 github.com/seqeralabs/terraform-provider-seqera/internal/sdk",
+			SDKVersion:        "0.46.0",
 			GenVersion:        "2.969.7",
 			OpenAPIDocVersion: "1.280.0",
 			ServerList:        ServerList,
