@@ -1,3 +1,13 @@
+# Unreleased
+
+FEATURES:
+
+- **Multi-region Intelligent Compute on AWS.** New `additional_regions` in `intelligent_compute_config` on `seqera_aws_cloud_ce` and the `aws_cloud` block of `seqera_compute_env`: regions besides the compute environment's own where the Seqera Scheduler may run a run's tasks, each with an optional `network` (`vpc_id`, `subnet_ids`, `security_groups`). A region without a network uses its default VPC. Regions must be in the AWS partition and on the same continent as the compute environment's region. Changing it forces replacement, like the rest of `intelligent_compute_config`. `additional_regions = []` is the same as omitting it and plans no change. Values Platform would store differently, and so replace the compute environment on every apply, fail `terraform validate`: a region not in lower case or with surrounding whitespace, a `network` that names nothing, an empty `subnet_ids` or `security_groups`, and blank, padded or repeated ids. Multi-region scheduling is AWS only: setting `additional_regions` on `seqera_azure_cloud_ce`, `seqera_gcp_cloud_ce` or the `azure_cloud`, `google_cloud` and `local_platform` blocks of `seqera_compute_env` now fails `terraform validate` and `terraform plan`.
+
+NOTES:
+
+- **Seqera Platform API spec updated to 1.283.0.** Workspace participants can now be given member budgets when they are added, and organization members a role. Both are available in the SDK only: use `seqera_workspace_budget_member` for member budgets. Its documentation now shows how to add a person to the organization and the workspace and give them a budget in the same apply.
+
 # v0.46.0
 
 FEATURES:
