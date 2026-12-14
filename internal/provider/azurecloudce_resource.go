@@ -303,6 +303,9 @@ func (r *AzureCloudCEResource) Schema(ctx context.Context, req resource.SchemaRe
 												},
 											},
 											Description: `The network the instances use in this region. null means the default VPC of the region. Requires replacement if changed.`,
+											Validators: []validator.Object{
+												custom_objectvalidators.AdditionalRegionNetworkValidator(),
+											},
 										},
 										"region": schema.StringAttribute{
 											Computed: true,
@@ -311,14 +314,22 @@ func (r *AzureCloudCEResource) Schema(ctx context.Context, req resource.SchemaRe
 												stringplanmodifier.RequiresReplaceIfConfigured(),
 												speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 											},
-											Description: `The region, e.g. 'eu-west-2'. Must be in the AWS partition and on the continent of the compute environment region. Not Null; Requires replacement if changed.`,
+											MarkdownDescription: `The AWS region, in lower case, e.g. ` + "`" + `eu-west-2` + "`" + `. Must be in the AWS` + "\n" +
+												`partition and on the continent of the compute environment region.` + "\n" +
+												`Not Null; Requires replacement if changed.`,
 											Validators: []validator.String{
 												speakeasy_stringvalidators.NotNull(),
+												custom_stringvalidators.AdditionalRegionNameValidator(),
 											},
 										},
 									},
 								},
-								Description: `Regions besides the compute environment region where the Seqera Scheduler may run the tasks of a run, each with the network its instances use there. AWS only. A region without a network uses its default VPC. null means the run uses only the compute environment region. Requires replacement if changed.`,
+								MarkdownDescription: `Regions besides the compute environment region where the Seqera` + "\n" +
+									`Scheduler may run the tasks of a run, each with the network its` + "\n" +
+									`instances use there. AWS only. A region without a network uses its` + "\n" +
+									`default VPC. Omit it, or set it to ` + "`" + `[]` + "`" + `, to run only in the compute` + "\n" +
+									`environment region.` + "\n" +
+									`Requires replacement if changed.`,
 							},
 							"billing_export_table": schema.StringAttribute{
 								Computed: true,

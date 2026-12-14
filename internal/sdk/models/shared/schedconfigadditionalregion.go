@@ -51,7 +51,9 @@ func (n *Network) GetVpcID() *string {
 type SchedConfigAdditionalRegion struct {
 	// The network the instances use in this region. null means the default VPC of the region.
 	Network *Network `json:"network,omitempty"`
-	// The region, e.g. 'eu-west-2'. Must be in the AWS partition and on the continent of the compute environment region.
+	// The AWS region, in lower case, e.g. `eu-west-2`. Must be in the AWS
+	// partition and on the continent of the compute environment region.
+	//
 	Region string `json:"region"`
 }
 
