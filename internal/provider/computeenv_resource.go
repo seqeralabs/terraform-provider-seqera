@@ -5254,6 +5254,7 @@ func (r *ComputeEnvResource) Schema(ctx context.Context, req resource.SchemaRequ
 										path.MatchRelative().AtParent().AtName("uge_platform"),
 									}...),
 									custom_objectvalidators.BillingExportTableGoogleOnlyValidator(),
+									custom_objectvalidators.AdditionalRegionsAwsOnlyValidator(),
 								},
 							},
 							"lsf_platform": schema.SingleNestedAttribute{

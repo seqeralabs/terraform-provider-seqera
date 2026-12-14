@@ -28848,7 +28848,9 @@ components:
           description: Work directory path for storing intermediate workflow files. Trailing slashes are removed when the compute environment is saved.
           type: string
       title: Local execution configuration
-      x-speakeasy-plan-validators: BillingExportTableGoogleOnlyValidator
+      x-speakeasy-plan-validators:
+        - BillingExportTableGoogleOnlyValidator
+        - AdditionalRegionsAwsOnlyValidator
       required:
         - workDir
     LocalPlatformMetainfo:

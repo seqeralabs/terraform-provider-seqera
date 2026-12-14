@@ -2,8 +2,8 @@ speakeasyVersion: 1.813.4
 sources:
     Seqera API:
         sourceNamespace: seqera-api
-        sourceRevisionDigest: sha256:7b5c5475354ba83348adbf42fff04e05ca5ae968b20666a5dd5223f9d214197d
-        sourceBlobDigest: sha256:8a1f36f2fd501f2708904c7e10c63d8afa661af8d3ebf3d80a191ba2c7a51e3e
+        sourceRevisionDigest: sha256:d623ac388a73b3b4852d6bbd6d9a8ae7be6dbf11969aa8f45d78fa393ee1cfeb
+        sourceBlobDigest: sha256:e4b1fb742e8c4ffa0a41e6473736087b243798bbb1a1d75fae008b0f76c0ccd3
         tags:
             - latest
             - 1.283.0
@@ -11,8 +11,8 @@ targets:
     seqera:
         source: Seqera API
         sourceNamespace: seqera-api
-        sourceRevisionDigest: sha256:7b5c5475354ba83348adbf42fff04e05ca5ae968b20666a5dd5223f9d214197d
-        sourceBlobDigest: sha256:8a1f36f2fd501f2708904c7e10c63d8afa661af8d3ebf3d80a191ba2c7a51e3e
+        sourceRevisionDigest: sha256:d623ac388a73b3b4852d6bbd6d9a8ae7be6dbf11969aa8f45d78fa393ee1cfeb
+        sourceBlobDigest: sha256:e4b1fb742e8c4ffa0a41e6473736087b243798bbb1a1d75fae008b0f76c0ccd3
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.813.4
