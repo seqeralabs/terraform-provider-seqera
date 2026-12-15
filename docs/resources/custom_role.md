@@ -130,7 +130,7 @@ existing custom role and create a new one. Workspace participants
 assigned to the old role need to be reassigned via
 `seqera_workspace_participant`.
 Requires replacement if changed.
-- `permissions` (List of String) Set of permission strings the role grants. Permission names follow
+- `permissions` (Set of String) Set of permission strings the role grants. Permission names follow
 the `resource:verb` convention (e.g. `pipeline:read`,
 `workflow:execute`, `compute_environment:write`). The full
 catalogue can be retrieved from `GET /roles/permissions`.

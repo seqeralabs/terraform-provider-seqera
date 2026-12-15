@@ -99,7 +99,8 @@ actions:
   - target: $.components.schemas.RoleDto
     update:
       x-speakeasy-entity: CustomRole
-      x-speakeasy-entity-version: 1
+      # v2: `permissions` changed from a list to a set (issue #329).
+      x-speakeasy-entity-version: 2
       x-speakeasy-terraform-resource-name: custom_role
       required:
         - name
@@ -140,9 +141,15 @@ actions:
       maxLength: 120
       description: Human-readable description of what the role grants.
 
+  # `permissions` is a set: Platform returns grants in insertion order (new
+  # grants are appended, untouched ones keep their position), so a list
+  # produced a perpetual reorder diff whenever the configured order differed
+  # (issue #329). `format: set` makes Speakeasy emit schema.SetAttribute; the
+  # request schemas carry the same format so every shape of the entity agrees.
   - target: $.components.schemas.RoleDto.properties.permissions
     update:
       uniqueItems: true
+      format: set
       description: |
         Set of permission strings the role grants. Permission names follow
         the `resource:verb` convention (e.g. `pipeline:read`,
@@ -169,3 +176,18 @@ actions:
     update:
       minLength: 1
       maxLength: 120
+
+  - target: $.components.schemas.CreateRoleRequest.properties.permissions
+    update:
+      uniqueItems: true
+      format: set
+
+  - target: $.components.schemas.UpdateRoleRequest.properties.permissions
+    update:
+      uniqueItems: true
+      format: set
+
+  - target: $.components.schemas.CreateRoleResponse.properties.permissions
+    update:
+      uniqueItems: true
+      format: set

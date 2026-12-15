@@ -117,6 +117,7 @@ internal/stateupgraders/computeenv_v2.go
 internal/stateupgraders/containerregistrycredential_v0.go
 internal/stateupgraders/credential_v0.go
 internal/stateupgraders/customrole_v0.go
+internal/stateupgraders/customrole_v1.go
 internal/stateupgraders/gcpbatchce_v0.go
 internal/stateupgraders/gcpcloudce_v0.go
 internal/stateupgraders/gcpcloudce_v1.go
@@ -134,6 +135,7 @@ internal/provider/computeenv_upgrade_decode_test.go
 internal/provider/stateupgrader_all_test.go
 internal/provider/cloudce_sched_enabled_upgrade_test.go
 internal/provider/backend_strategy_removal_upgrade_test.go
+internal/provider/customrole_permissions_set_test.go
 internal/provider/agent_service_account_schema_test.go
 internal/provider/agent_service_account_plan_test.go
 internal/provider/awscredential_resource_modify_plan.go
