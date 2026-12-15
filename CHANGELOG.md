@@ -1,4 +1,4 @@
-# Unreleased
+# v0.47.0
 
 FEATURES:
 
