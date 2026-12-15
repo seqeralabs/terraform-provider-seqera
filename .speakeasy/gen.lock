@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: 9eba9f63-fbb7-47c2-b957-92fb58cab346
 management:
-  docChecksum: bcf1cc66f24ba6561efeade08f7e68b8
+  docChecksum: 417c8af00d9c31c942e87e6c44ed5d61
   docVersion: 1.283.0
-  speakeasyVersion: 1.813.4
-  generationVersion: 2.969.7
+  speakeasyVersion: 1.814.4
+  generationVersion: 2.973.3
   releaseVersion: 0.47.0
-  configChecksum: 93814eaa857b63aedc3a47a7a7ba32e4
+  configChecksum: f1318727efe02303e43c819ca7eee76c
 persistentEdits:
   generation_id: fa9416b7-6c9d-4aa5-b5cb-f5815d4b62d8
   pristine_commit_hash: 8b727d9d7ead153a998336c81b01bdba5fdfbcbb
@@ -18,7 +18,7 @@ features:
     core: 3.50.8
     deepObjectParams: 0.1.0
     deprecations: 2.82.0
-    formatBinary: 0.2.0
+    formatBinary: 0.2.1
     globalSecurity: 2.82.3
     globalServerURLs: 2.83.2
     groups: 2.81.3

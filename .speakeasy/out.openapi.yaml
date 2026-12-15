@@ -22134,7 +22134,6 @@ components:
           type: string
           example: https://my-vault.vault.azure.net
           nullable: true
-          pattern: ^https://[a-zA-Z](?!.*--)[a-zA-Z0-9-]{1,22}[a-zA-Z0-9]\.vault\.azure\.net/?$
           x-pattern-message: Must be in the form https://<vault-name>.vault.azure.net
           x-speakeasy-plan-validators: KeyVaultURLValidator
         logTableName:
@@ -33988,126 +33987,10 @@ components:
       # request shape. A pipeline action read through this resource (for
       # example on import) is refused instead of producing a broken state.
       x-speakeasy-transform-from-api:
-        jq: >-
+        jq: |-
           if (.responseType // "agent") != "agent" then
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             error("action " + .id + " launches a pipeline; manage it with seqera_pipeline_action")
           else
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             . + {
               agentId: .agent.agentConfigId,
               bucket: (if .config.discriminator == "bucket" then .config | {dataLinkId, markerFile, events} else null end),
@@ -34291,124 +34174,10 @@ components:
       # through this resource (for example on import) is refused instead
       # of producing a broken state.
       x-speakeasy-transform-from-api:
-        jq: >-
+        jq: |-
           if (.responseType // "pipeline") != "pipeline" then
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             error("action " + .id + " runs an agent; manage it with seqera_agent_action")
           else
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             . + {
               bucket: (if .config.discriminator == "bucket" then .config | {dataLinkId, markerFile, events} else null end),
               cron: (if .config.discriminator == "cron" then .config | {expression, preset, timezone} else null end),

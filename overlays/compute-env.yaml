@@ -291,7 +291,6 @@ actions:
     update:
       x-speakeasy-entity: ComputeEnv
       x-speakeasy-entity-description: |
-
         This resource allows the management of Seqera compute environments.
 
         Seqera Platform compute environments define the execution platform where a pipeline will run.
