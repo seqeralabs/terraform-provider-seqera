@@ -7,7 +7,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -53,7 +52,7 @@ func (r *CustomRoleResource) Metadata(ctx context.Context, req resource.Metadata
 func (r *CustomRoleResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "Manage a custom role in a Seqera organization. Custom roles are\nnamed permission sets that admins can assign to workspace\nparticipants alongside the predefined `owner` / `admin` /\n`maintain` / `launch` / `view` / `connect` roles.\n\nRenaming a role is supported in place — assignments on existing\nparticipants are automatically updated to track the new name.\n\nCustom roles require the `CUSTOM_ROLES` feature toggle on the\norganization's tier. Without it the API returns HTTP 403. There is\nalso a per-org quota (`tower.limits.max-custom-roles`, default\n20); reaching it surfaces as HTTP 400 on create.\n",
-		Version:             1,
+		Version:             2,
 		Attributes: map[string]schema.Attribute{
 			"description": schema.StringAttribute{
 				Required:    true,
@@ -90,7 +89,7 @@ func (r *CustomRoleResource) Schema(ctx context.Context, req resource.SchemaRequ
 				},
 				Description: `Numeric identifier of the organization. Requires replacement if changed.`,
 			},
-			"permissions": schema.ListAttribute{
+			"permissions": schema.SetAttribute{
 				Computed:    true,
 				Optional:    true,
 				ElementType: types.StringType,
@@ -98,9 +97,6 @@ func (r *CustomRoleResource) Schema(ctx context.Context, req resource.SchemaRequ
 					`the ` + "`" + `resource:verb` + "`" + ` convention (e.g. ` + "`" + `pipeline:read` + "`" + `,` + "\n" +
 					`` + "`" + `workflow:execute` + "`" + `, ` + "`" + `compute_environment:write` + "`" + `). The full` + "\n" +
 					`catalogue can be retrieved from ` + "`" + `GET /roles/permissions` + "`" + `.`,
-				Validators: []validator.List{
-					listvalidator.UniqueValues(),
-				},
 			},
 		},
 	}
@@ -442,5 +438,6 @@ func (r *CustomRoleResource) ImportState(ctx context.Context, req resource.Impor
 func (r *CustomRoleResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
 	return map[int64]resource.StateUpgrader{
 		0: {StateUpgrader: stateupgraders.CustomroleStateUpgraderV0},
+		1: {StateUpgrader: stateupgraders.CustomroleStateUpgraderV1},
 	}
 }

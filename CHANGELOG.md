@@ -1,3 +1,9 @@
+# Unreleased
+
+BUG FIXES:
+
+- **`seqera_custom_role` no longer plans a change when `permissions` is in a different order.** Platform returns a role's permissions in the order they were granted, with new ones added at the end, so a configuration listing them in any other order, for example alphabetically, planned an in-place update on every plan that never converged. `permissions` is now a set: its order is ignored, and adding or removing a permission still plans a change. Existing state is upgraded automatically on the next plan, without planning a change. Because sets have no order, `permissions` can no longer be indexed (`seqera_custom_role.example.permissions[0]`); use `tolist()` or a `for` expression instead. A permission listed twice is now merged into one instead of failing validation. See [#329](https://github.com/seqeralabs/terraform-provider-seqera/issues/329).
+
 # v0.47.0
 
 FEATURES:

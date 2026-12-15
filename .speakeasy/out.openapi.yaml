@@ -23702,6 +23702,8 @@ components:
           type: array
           items:
             type: string
+          uniqueItems: true
+          format: set
       required:
         - description
     CreateRoleResponse:
@@ -23715,6 +23717,8 @@ components:
           type: array
           items:
             type: string
+          uniqueItems: true
+          format: set
     CreateScimTokenResponse:
       type: object
       properties:
@@ -30276,13 +30280,15 @@ components:
           items:
             type: string
           uniqueItems: true
+          format: set
           description: |
             Set of permission strings the role grants. Permission names follow
             the `resource:verb` convention (e.g. `pipeline:read`,
             `workflow:execute`, `compute_environment:write`). The full
             catalogue can be retrieved from `GET /roles/permissions`.
       x-speakeasy-entity: CustomRole
-      x-speakeasy-entity-version: 1
+      # v2: `permissions` changed from a list to a set (issue #329).
+      x-speakeasy-entity-version: 2
       x-speakeasy-terraform-resource-name: custom_role
       required:
         - name
@@ -32088,6 +32094,8 @@ components:
           type: array
           items:
             type: string
+          uniqueItems: true
+          format: set
       required:
         - description
     UpdateServiceAccountRequest:
