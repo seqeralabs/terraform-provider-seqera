@@ -2,8 +2,65 @@
 
 package shared
 
+import (
+	"encoding/json"
+	"fmt"
+)
+
+// Role - Organization role of the new member: 'owner' or 'member'. Defaults to 'member' when omitted.
+type Role string
+
+const (
+	RoleOwner          Role = "owner"
+	RoleMember         Role = "member"
+	RoleCollaborator   Role = "collaborator"
+	RoleServiceAccount Role = "service_account"
+)
+
+func (e Role) ToPointer() *Role {
+	return &e
+}
+
+// RoleValues returns every known Role value in schema order.
+func RoleValues() []Role {
+	return []Role{
+		RoleOwner,
+		RoleMember,
+		RoleCollaborator,
+		RoleServiceAccount,
+	}
+}
+func (e *Role) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "owner":
+		fallthrough
+	case "member":
+		fallthrough
+	case "collaborator":
+		fallthrough
+	case "service_account":
+		*e = Role(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for Role: %v", v)
+	}
+}
+
 type AddMemberRequest struct {
+	// Organization role of the new member: 'owner' or 'member'. Defaults to 'member' when omitted.
+	Role *Role   `json:"role,omitempty"`
 	User *string `json:"user,omitempty"`
+}
+
+func (a *AddMemberRequest) GetRole() *Role {
+	if a == nil {
+		return nil
+	}
+	return a.Role
 }
 
 func (a *AddMemberRequest) GetUser() *string {

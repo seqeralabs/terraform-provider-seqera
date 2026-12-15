@@ -2466,7 +2466,7 @@ func (s *Orgs) ListOrganizationMembers(ctx context.Context, request operations.L
 }
 
 // CreateOrganizationMember - Add organization member
-// Adds a new member to the organization identified by the given `orgId`.
+// Adds a new member to the organization identified by the given `orgId`, with the requested `role`, defaulting to `member` when omitted.
 func (s *Orgs) CreateOrganizationMember(ctx context.Context, request operations.CreateOrganizationMemberRequest, opts ...operations.Option) (*operations.CreateOrganizationMemberResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

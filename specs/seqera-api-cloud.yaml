@@ -5,7 +5,7 @@ info:
     url: https://seqera.io
   description: Seqera Platform services API
   title: Seqera API
-  version: 1.280.0
+  version: 1.283.0
 tags:
   - name: actions
     description: Pipeline actions
@@ -6061,7 +6061,7 @@ paths:
     put:
       operationId: CreateOrganizationMember
       summary: Add organization member
-      description: Adds a new member to the organization identified by the given `orgId`.
+      description: Adds a new member to the organization identified by the given `orgId`, with the requested `role`, defaulting to `member` when omitted.
       parameters:
         - name: orgId
           in: path
@@ -8230,7 +8230,7 @@ paths:
     put:
       operationId: CreateWorkspaceParticipant
       summary: Create workspace participant
-      description: Adds a new participant to the workspace identified by the given `workspaceId`. The participant is assigned the requested `role`, defaulting to `launch` when omitted (`view` for service accounts).
+      description: Adds a new participant to the workspace identified by the given `workspaceId`. The participant is assigned the requested `role`, defaulting to `launch` when omitted (`view` for service accounts). A person can also be given monthly `budgets`, which requires permission to set member budgets in the workspace; the participant is added first, and a budget that cannot be set is listed in `budgetErrors`.
       parameters:
         - name: orgId
           in: path
@@ -8267,7 +8267,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '403':
-          description: Operation not allowed
+          description: Operation not allowed, or budgets requested without permission to set member budgets
+        '404':
+          description: Workspace not found, or budgets requested for an organization without the BUDGETS feature
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '409':
           description: Duplicate element or collaborator not permitted for organization with active SSO
           content:
@@ -13739,6 +13745,11 @@ components:
     AddMemberRequest:
       type: object
       properties:
+        role:
+          description: "Organization role of the new member: 'owner' or 'member'. Defaults to 'member' when omitted."
+          allOf:
+            - $ref: '#/components/schemas/OrgRole'
+          nullable: true
         user:
           type: string
     AddMemberResponse:
@@ -13749,6 +13760,12 @@ components:
     AddParticipantRequest:
       type: object
       properties:
+        budgets:
+          description: Monthly budgets to give the new participant, at most one per type. Only allowed when adding a person (`memberId` or `userNameOrEmail`), not a team, and when the caller may set member budgets in the workspace. A budget that cannot be set is reported in the response `budgetErrors`; the participant is added anyway.
+          type: array
+          items:
+            $ref: '#/components/schemas/MemberBudgetAmount'
+          nullable: true
         memberId:
           type: integer
           format: int64
@@ -13763,6 +13780,11 @@ components:
     AddParticipantResponse:
       type: object
       properties:
+        budgetErrors:
+          description: Budgets of the request that could not be set; empty when all were set, or none was requested
+          type: array
+          items:
+            $ref: '#/components/schemas/MemberBudgetError'
         participant:
           $ref: '#/components/schemas/ParticipantResponseDto'
     AddTeamMemberResponse:
@@ -21262,6 +21284,31 @@ components:
           type: string
         value:
           type: string
+    MemberBudgetAmount:
+      type: object
+      properties:
+        amount:
+          description: Monthly budget in whole CPU hours or tokens, per calendar month (UTC)
+          type: integer
+          format: int64
+          minimum: 0
+        type:
+          description: Budget type
+          allOf:
+            - $ref: '#/components/schemas/BudgetType'
+      required:
+        - amount
+        - type
+    MemberBudgetError:
+      type: object
+      properties:
+        message:
+          description: Why the budget was not set
+          type: string
+        type:
+          description: Type of the budget that was not set
+          allOf:
+            - $ref: '#/components/schemas/BudgetType'
     MemberDbDto:
       type: object
       properties:
@@ -22520,6 +22567,12 @@ components:
     SchedConfig:
       type: object
       properties:
+        additionalRegions:
+          description: Regions besides the compute environment region where the Seqera Scheduler may run the tasks of a run, each with the network its instances use there. AWS only. A region without a network uses its default VPC. null means the run uses only the compute environment region.
+          type: array
+          items:
+            $ref: '#/components/schemas/SchedConfig.AdditionalRegion'
+          nullable: true
         backendStrategy:
           description: Backend used by Intelligent Compute to run tasks. 'VM' (default) runs tasks on cloud VMs and is the only value accepted when creating a compute environment. 'ECS' and 'EC2' (AWS only) are deprecated and only reported for existing compute environments.
           type: string
@@ -22557,7 +22610,7 @@ components:
           allOf:
             - $ref: '#/components/schemas/SchedConfig.Pool'
         predictionModel:
-          description: "Resource-prediction model used by Intelligent Compute to size tasks. Suggested values: 'none' (default), 'qr/v3'. 'qr/v1' and 'qr/v2' are deprecated and treated as 'qr/v3' by the scheduler. Any other string is accepted."
+          description: "Resource-prediction model used by Intelligent Compute to size tasks. Suggested values: 'qr/v3' (default, stored when omitted on creation), 'none' (no prediction). A compute environment stored without one runs with no prediction. 'qr/v1' and 'qr/v2' are deprecated and treated as 'qr/v3' by the scheduler. Other values are stored, but the scheduler runs a model it does not recognize with no prediction."
           type: string
         provisioningModel:
           type: string
@@ -22565,6 +22618,38 @@ components:
             - spot
             - spotFirst
             - ondemand
+    SchedConfig.AdditionalRegion:
+      type: object
+      properties:
+        network:
+          description: The network the instances use in this region. null means the default VPC of the region.
+          allOf:
+            - $ref: '#/components/schemas/SchedConfig.Network'
+          nullable: true
+        region:
+          description: The region, e.g. 'eu-west-2'. Must be in the AWS partition and on the continent of the compute environment region.
+          type: string
+      required:
+        - region
+    SchedConfig.Network:
+      type: object
+      properties:
+        securityGroups:
+          description: The security groups of the instances, in the VPC the network resolves to. null means the Seqera Scheduler creates an egress-only security group in the VPC.
+          type: array
+          items:
+            type: string
+          nullable: true
+        subnetIds:
+          description: The subnets the instances run in. They must belong to a single VPC and have an outbound route.
+          type: array
+          items:
+            type: string
+          nullable: true
+        vpcId:
+          description: The VPC. When subnetIds is given, it must be the VPC of the subnets.
+          type: string
+          nullable: true
     SchedConfig.Pool:
       type: object
       properties:

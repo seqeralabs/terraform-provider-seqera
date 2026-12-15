@@ -1280,6 +1280,71 @@ func (r *ComputeEnvResource) Schema(ctx context.Context, req resource.SchemaRequ
 											objectplanmodifier.RequiresReplaceIfConfigured(),
 										},
 										Attributes: map[string]schema.Attribute{
+											"additional_regions": schema.ListNestedAttribute{
+												Computed: true,
+												Optional: true,
+												PlanModifiers: []planmodifier.List{
+													listplanmodifier.RequiresReplaceIfConfigured(),
+												},
+												NestedObject: schema.NestedAttributeObject{
+													Validators: []validator.Object{
+														speakeasy_objectvalidators.NotNull(),
+													},
+													PlanModifiers: []planmodifier.Object{
+														objectplanmodifier.RequiresReplaceIfConfigured(),
+													},
+													Attributes: map[string]schema.Attribute{
+														"network": schema.SingleNestedAttribute{
+															Computed: true,
+															Optional: true,
+															PlanModifiers: []planmodifier.Object{
+																objectplanmodifier.RequiresReplaceIfConfigured(),
+															},
+															Attributes: map[string]schema.Attribute{
+																"security_groups": schema.ListAttribute{
+																	Computed: true,
+																	Optional: true,
+																	PlanModifiers: []planmodifier.List{
+																		listplanmodifier.RequiresReplaceIfConfigured(),
+																	},
+																	ElementType: types.StringType,
+																	Description: `The security groups of the instances, in the VPC the network resolves to. null means the Seqera Scheduler creates an egress-only security group in the VPC. Requires replacement if changed.`,
+																},
+																"subnet_ids": schema.ListAttribute{
+																	Computed: true,
+																	Optional: true,
+																	PlanModifiers: []planmodifier.List{
+																		listplanmodifier.RequiresReplaceIfConfigured(),
+																	},
+																	ElementType: types.StringType,
+																	Description: `The subnets the instances run in. They must belong to a single VPC and have an outbound route. Requires replacement if changed.`,
+																},
+																"vpc_id": schema.StringAttribute{
+																	Computed: true,
+																	Optional: true,
+																	PlanModifiers: []planmodifier.String{
+																		stringplanmodifier.RequiresReplaceIfConfigured(),
+																	},
+																	Description: `The VPC. When subnetIds is given, it must be the VPC of the subnets. Requires replacement if changed.`,
+																},
+															},
+															Description: `The network the instances use in this region. null means the default VPC of the region. Requires replacement if changed.`,
+														},
+														"region": schema.StringAttribute{
+															Computed: true,
+															Optional: true,
+															PlanModifiers: []planmodifier.String{
+																stringplanmodifier.RequiresReplaceIfConfigured(),
+															},
+															Description: `The region, e.g. 'eu-west-2'. Must be in the AWS partition and on the continent of the compute environment region. Not Null; Requires replacement if changed.`,
+															Validators: []validator.String{
+																speakeasy_stringvalidators.NotNull(),
+															},
+														},
+													},
+												},
+												Description: `Regions besides the compute environment region where the Seqera Scheduler may run the tasks of a run, each with the network its instances use there. AWS only. A region without a network uses its default VPC. null means the run uses only the compute environment region. Requires replacement if changed.`,
+											},
 											"billing_export_table": schema.StringAttribute{
 												Computed: true,
 												Optional: true,
@@ -2304,6 +2369,71 @@ func (r *ComputeEnvResource) Schema(ctx context.Context, req resource.SchemaRequ
 											objectplanmodifier.RequiresReplaceIfConfigured(),
 										},
 										Attributes: map[string]schema.Attribute{
+											"additional_regions": schema.ListNestedAttribute{
+												Computed: true,
+												Optional: true,
+												PlanModifiers: []planmodifier.List{
+													listplanmodifier.RequiresReplaceIfConfigured(),
+												},
+												NestedObject: schema.NestedAttributeObject{
+													Validators: []validator.Object{
+														speakeasy_objectvalidators.NotNull(),
+													},
+													PlanModifiers: []planmodifier.Object{
+														objectplanmodifier.RequiresReplaceIfConfigured(),
+													},
+													Attributes: map[string]schema.Attribute{
+														"network": schema.SingleNestedAttribute{
+															Computed: true,
+															Optional: true,
+															PlanModifiers: []planmodifier.Object{
+																objectplanmodifier.RequiresReplaceIfConfigured(),
+															},
+															Attributes: map[string]schema.Attribute{
+																"security_groups": schema.ListAttribute{
+																	Computed: true,
+																	Optional: true,
+																	PlanModifiers: []planmodifier.List{
+																		listplanmodifier.RequiresReplaceIfConfigured(),
+																	},
+																	ElementType: types.StringType,
+																	Description: `The security groups of the instances, in the VPC the network resolves to. null means the Seqera Scheduler creates an egress-only security group in the VPC. Requires replacement if changed.`,
+																},
+																"subnet_ids": schema.ListAttribute{
+																	Computed: true,
+																	Optional: true,
+																	PlanModifiers: []planmodifier.List{
+																		listplanmodifier.RequiresReplaceIfConfigured(),
+																	},
+																	ElementType: types.StringType,
+																	Description: `The subnets the instances run in. They must belong to a single VPC and have an outbound route. Requires replacement if changed.`,
+																},
+																"vpc_id": schema.StringAttribute{
+																	Computed: true,
+																	Optional: true,
+																	PlanModifiers: []planmodifier.String{
+																		stringplanmodifier.RequiresReplaceIfConfigured(),
+																	},
+																	Description: `The VPC. When subnetIds is given, it must be the VPC of the subnets. Requires replacement if changed.`,
+																},
+															},
+															Description: `The network the instances use in this region. null means the default VPC of the region. Requires replacement if changed.`,
+														},
+														"region": schema.StringAttribute{
+															Computed: true,
+															Optional: true,
+															PlanModifiers: []planmodifier.String{
+																stringplanmodifier.RequiresReplaceIfConfigured(),
+															},
+															Description: `The region, e.g. 'eu-west-2'. Must be in the AWS partition and on the continent of the compute environment region. Not Null; Requires replacement if changed.`,
+															Validators: []validator.String{
+																speakeasy_stringvalidators.NotNull(),
+															},
+														},
+													},
+												},
+												Description: `Regions besides the compute environment region where the Seqera Scheduler may run the tasks of a run, each with the network its instances use there. AWS only. A region without a network uses its default VPC. null means the run uses only the compute environment region. Requires replacement if changed.`,
+											},
 											"billing_export_table": schema.StringAttribute{
 												Computed: true,
 												Optional: true,
@@ -3836,6 +3966,71 @@ func (r *ComputeEnvResource) Schema(ctx context.Context, req resource.SchemaRequ
 											objectplanmodifier.RequiresReplaceIfConfigured(),
 										},
 										Attributes: map[string]schema.Attribute{
+											"additional_regions": schema.ListNestedAttribute{
+												Computed: true,
+												Optional: true,
+												PlanModifiers: []planmodifier.List{
+													listplanmodifier.RequiresReplaceIfConfigured(),
+												},
+												NestedObject: schema.NestedAttributeObject{
+													Validators: []validator.Object{
+														speakeasy_objectvalidators.NotNull(),
+													},
+													PlanModifiers: []planmodifier.Object{
+														objectplanmodifier.RequiresReplaceIfConfigured(),
+													},
+													Attributes: map[string]schema.Attribute{
+														"network": schema.SingleNestedAttribute{
+															Computed: true,
+															Optional: true,
+															PlanModifiers: []planmodifier.Object{
+																objectplanmodifier.RequiresReplaceIfConfigured(),
+															},
+															Attributes: map[string]schema.Attribute{
+																"security_groups": schema.ListAttribute{
+																	Computed: true,
+																	Optional: true,
+																	PlanModifiers: []planmodifier.List{
+																		listplanmodifier.RequiresReplaceIfConfigured(),
+																	},
+																	ElementType: types.StringType,
+																	Description: `The security groups of the instances, in the VPC the network resolves to. null means the Seqera Scheduler creates an egress-only security group in the VPC. Requires replacement if changed.`,
+																},
+																"subnet_ids": schema.ListAttribute{
+																	Computed: true,
+																	Optional: true,
+																	PlanModifiers: []planmodifier.List{
+																		listplanmodifier.RequiresReplaceIfConfigured(),
+																	},
+																	ElementType: types.StringType,
+																	Description: `The subnets the instances run in. They must belong to a single VPC and have an outbound route. Requires replacement if changed.`,
+																},
+																"vpc_id": schema.StringAttribute{
+																	Computed: true,
+																	Optional: true,
+																	PlanModifiers: []planmodifier.String{
+																		stringplanmodifier.RequiresReplaceIfConfigured(),
+																	},
+																	Description: `The VPC. When subnetIds is given, it must be the VPC of the subnets. Requires replacement if changed.`,
+																},
+															},
+															Description: `The network the instances use in this region. null means the default VPC of the region. Requires replacement if changed.`,
+														},
+														"region": schema.StringAttribute{
+															Computed: true,
+															Optional: true,
+															PlanModifiers: []planmodifier.String{
+																stringplanmodifier.RequiresReplaceIfConfigured(),
+															},
+															Description: `The region, e.g. 'eu-west-2'. Must be in the AWS partition and on the continent of the compute environment region. Not Null; Requires replacement if changed.`,
+															Validators: []validator.String{
+																speakeasy_stringvalidators.NotNull(),
+															},
+														},
+													},
+												},
+												Description: `Regions besides the compute environment region where the Seqera Scheduler may run the tasks of a run, each with the network its instances use there. AWS only. A region without a network uses its default VPC. null means the run uses only the compute environment region. Requires replacement if changed.`,
+											},
 											"billing_export_table": schema.StringAttribute{
 												Computed: true,
 												Optional: true,
@@ -4761,6 +4956,71 @@ func (r *ComputeEnvResource) Schema(ctx context.Context, req resource.SchemaRequ
 											objectplanmodifier.RequiresReplaceIfConfigured(),
 										},
 										Attributes: map[string]schema.Attribute{
+											"additional_regions": schema.ListNestedAttribute{
+												Computed: true,
+												Optional: true,
+												PlanModifiers: []planmodifier.List{
+													listplanmodifier.RequiresReplaceIfConfigured(),
+												},
+												NestedObject: schema.NestedAttributeObject{
+													Validators: []validator.Object{
+														speakeasy_objectvalidators.NotNull(),
+													},
+													PlanModifiers: []planmodifier.Object{
+														objectplanmodifier.RequiresReplaceIfConfigured(),
+													},
+													Attributes: map[string]schema.Attribute{
+														"network": schema.SingleNestedAttribute{
+															Computed: true,
+															Optional: true,
+															PlanModifiers: []planmodifier.Object{
+																objectplanmodifier.RequiresReplaceIfConfigured(),
+															},
+															Attributes: map[string]schema.Attribute{
+																"security_groups": schema.ListAttribute{
+																	Computed: true,
+																	Optional: true,
+																	PlanModifiers: []planmodifier.List{
+																		listplanmodifier.RequiresReplaceIfConfigured(),
+																	},
+																	ElementType: types.StringType,
+																	Description: `The security groups of the instances, in the VPC the network resolves to. null means the Seqera Scheduler creates an egress-only security group in the VPC. Requires replacement if changed.`,
+																},
+																"subnet_ids": schema.ListAttribute{
+																	Computed: true,
+																	Optional: true,
+																	PlanModifiers: []planmodifier.List{
+																		listplanmodifier.RequiresReplaceIfConfigured(),
+																	},
+																	ElementType: types.StringType,
+																	Description: `The subnets the instances run in. They must belong to a single VPC and have an outbound route. Requires replacement if changed.`,
+																},
+																"vpc_id": schema.StringAttribute{
+																	Computed: true,
+																	Optional: true,
+																	PlanModifiers: []planmodifier.String{
+																		stringplanmodifier.RequiresReplaceIfConfigured(),
+																	},
+																	Description: `The VPC. When subnetIds is given, it must be the VPC of the subnets. Requires replacement if changed.`,
+																},
+															},
+															Description: `The network the instances use in this region. null means the default VPC of the region. Requires replacement if changed.`,
+														},
+														"region": schema.StringAttribute{
+															Computed: true,
+															Optional: true,
+															PlanModifiers: []planmodifier.String{
+																stringplanmodifier.RequiresReplaceIfConfigured(),
+															},
+															Description: `The region, e.g. 'eu-west-2'. Must be in the AWS partition and on the continent of the compute environment region. Not Null; Requires replacement if changed.`,
+															Validators: []validator.String{
+																speakeasy_stringvalidators.NotNull(),
+															},
+														},
+													},
+												},
+												Description: `Regions besides the compute environment region where the Seqera Scheduler may run the tasks of a run, each with the network its instances use there. AWS only. A region without a network uses its default VPC. null means the run uses only the compute environment region. Requires replacement if changed.`,
+											},
 											"billing_export_table": schema.StringAttribute{
 												Computed: true,
 												Optional: true,

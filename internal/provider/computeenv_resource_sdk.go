@@ -182,6 +182,41 @@ func (r *ComputeEnvResourceModel) RefreshFromSharedDescribeComputeEnvResponse(ct
 						r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig = nil
 					} else {
 						r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig = &tfTypes.SchedConfig{}
+						if resp.ComputeEnv.Config.AWSCloudConfiguration.IntelligentComputeConfig.AdditionalRegions != nil {
+							r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions = []tfTypes.SchedConfigAdditionalRegion{}
+
+							for _, additionalRegionsItem := range resp.ComputeEnv.Config.AWSCloudConfiguration.IntelligentComputeConfig.AdditionalRegions {
+								var additionalRegions tfTypes.SchedConfigAdditionalRegion
+
+								if additionalRegionsItem.Network == nil {
+									additionalRegions.Network = nil
+								} else {
+									additionalRegions.Network = &tfTypes.Network{}
+									if additionalRegionsItem.Network.SecurityGroups != nil {
+										additionalRegions.Network.SecurityGroups = make([]types.String, 0, len(additionalRegionsItem.Network.SecurityGroups))
+										for _, v := range additionalRegionsItem.Network.SecurityGroups {
+											additionalRegions.Network.SecurityGroups = append(additionalRegions.Network.SecurityGroups, types.StringValue(v))
+										}
+									} else {
+										additionalRegions.Network.SecurityGroups = nil
+									}
+									if additionalRegionsItem.Network.SubnetIds != nil {
+										additionalRegions.Network.SubnetIds = make([]types.String, 0, len(additionalRegionsItem.Network.SubnetIds))
+										for _, v := range additionalRegionsItem.Network.SubnetIds {
+											additionalRegions.Network.SubnetIds = append(additionalRegions.Network.SubnetIds, types.StringValue(v))
+										}
+									} else {
+										additionalRegions.Network.SubnetIds = nil
+									}
+									additionalRegions.Network.VpcID = types.StringPointerValue(additionalRegionsItem.Network.VpcID)
+								}
+								additionalRegions.Region = types.StringValue(additionalRegionsItem.Region)
+
+								r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions = append(r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions, additionalRegions)
+							}
+						} else {
+							r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions = nil
+						}
 						r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.BillingExportTable = types.StringPointerValue(resp.ComputeEnv.Config.AWSCloudConfiguration.IntelligentComputeConfig.BillingExportTable)
 						r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.DiskAllocation = types.StringPointerValue(resp.ComputeEnv.Config.AWSCloudConfiguration.IntelligentComputeConfig.DiskAllocation)
 						r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.FusionSnapshots = types.BoolPointerValue(resp.ComputeEnv.Config.AWSCloudConfiguration.IntelligentComputeConfig.FusionSnapshots)
@@ -423,6 +458,41 @@ func (r *ComputeEnvResourceModel) RefreshFromSharedDescribeComputeEnvResponse(ct
 						r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig = nil
 					} else {
 						r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig = &tfTypes.SchedConfig{}
+						if resp.ComputeEnv.Config.AzureCloudConfiguration.IntelligentComputeConfig.AdditionalRegions != nil {
+							r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions = []tfTypes.SchedConfigAdditionalRegion{}
+
+							for _, additionalRegionsItem1 := range resp.ComputeEnv.Config.AzureCloudConfiguration.IntelligentComputeConfig.AdditionalRegions {
+								var additionalRegions1 tfTypes.SchedConfigAdditionalRegion
+
+								if additionalRegionsItem1.Network == nil {
+									additionalRegions1.Network = nil
+								} else {
+									additionalRegions1.Network = &tfTypes.Network{}
+									if additionalRegionsItem1.Network.SecurityGroups != nil {
+										additionalRegions1.Network.SecurityGroups = make([]types.String, 0, len(additionalRegionsItem1.Network.SecurityGroups))
+										for _, v := range additionalRegionsItem1.Network.SecurityGroups {
+											additionalRegions1.Network.SecurityGroups = append(additionalRegions1.Network.SecurityGroups, types.StringValue(v))
+										}
+									} else {
+										additionalRegions1.Network.SecurityGroups = nil
+									}
+									if additionalRegionsItem1.Network.SubnetIds != nil {
+										additionalRegions1.Network.SubnetIds = make([]types.String, 0, len(additionalRegionsItem1.Network.SubnetIds))
+										for _, v := range additionalRegionsItem1.Network.SubnetIds {
+											additionalRegions1.Network.SubnetIds = append(additionalRegions1.Network.SubnetIds, types.StringValue(v))
+										}
+									} else {
+										additionalRegions1.Network.SubnetIds = nil
+									}
+									additionalRegions1.Network.VpcID = types.StringPointerValue(additionalRegionsItem1.Network.VpcID)
+								}
+								additionalRegions1.Region = types.StringValue(additionalRegionsItem1.Region)
+
+								r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions = append(r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions, additionalRegions1)
+							}
+						} else {
+							r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions = nil
+						}
 						r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.BillingExportTable = types.StringPointerValue(resp.ComputeEnv.Config.AzureCloudConfiguration.IntelligentComputeConfig.BillingExportTable)
 						r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.DiskAllocation = types.StringPointerValue(resp.ComputeEnv.Config.AzureCloudConfiguration.IntelligentComputeConfig.DiskAllocation)
 						r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.FusionSnapshots = types.BoolPointerValue(resp.ComputeEnv.Config.AzureCloudConfiguration.IntelligentComputeConfig.FusionSnapshots)
@@ -565,6 +635,41 @@ func (r *ComputeEnvResourceModel) RefreshFromSharedDescribeComputeEnvResponse(ct
 						r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig = nil
 					} else {
 						r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig = &tfTypes.SchedConfig{}
+						if resp.ComputeEnv.Config.GoogleCloudConfiguration.IntelligentComputeConfig.AdditionalRegions != nil {
+							r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions = []tfTypes.SchedConfigAdditionalRegion{}
+
+							for _, additionalRegionsItem2 := range resp.ComputeEnv.Config.GoogleCloudConfiguration.IntelligentComputeConfig.AdditionalRegions {
+								var additionalRegions2 tfTypes.SchedConfigAdditionalRegion
+
+								if additionalRegionsItem2.Network == nil {
+									additionalRegions2.Network = nil
+								} else {
+									additionalRegions2.Network = &tfTypes.Network{}
+									if additionalRegionsItem2.Network.SecurityGroups != nil {
+										additionalRegions2.Network.SecurityGroups = make([]types.String, 0, len(additionalRegionsItem2.Network.SecurityGroups))
+										for _, v := range additionalRegionsItem2.Network.SecurityGroups {
+											additionalRegions2.Network.SecurityGroups = append(additionalRegions2.Network.SecurityGroups, types.StringValue(v))
+										}
+									} else {
+										additionalRegions2.Network.SecurityGroups = nil
+									}
+									if additionalRegionsItem2.Network.SubnetIds != nil {
+										additionalRegions2.Network.SubnetIds = make([]types.String, 0, len(additionalRegionsItem2.Network.SubnetIds))
+										for _, v := range additionalRegionsItem2.Network.SubnetIds {
+											additionalRegions2.Network.SubnetIds = append(additionalRegions2.Network.SubnetIds, types.StringValue(v))
+										}
+									} else {
+										additionalRegions2.Network.SubnetIds = nil
+									}
+									additionalRegions2.Network.VpcID = types.StringPointerValue(additionalRegionsItem2.Network.VpcID)
+								}
+								additionalRegions2.Region = types.StringValue(additionalRegionsItem2.Region)
+
+								r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions = append(r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions, additionalRegions2)
+							}
+						} else {
+							r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions = nil
+						}
 						r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.BillingExportTable = types.StringPointerValue(resp.ComputeEnv.Config.GoogleCloudConfiguration.IntelligentComputeConfig.BillingExportTable)
 						r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.DiskAllocation = types.StringPointerValue(resp.ComputeEnv.Config.GoogleCloudConfiguration.IntelligentComputeConfig.DiskAllocation)
 						r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.FusionSnapshots = types.BoolPointerValue(resp.ComputeEnv.Config.GoogleCloudConfiguration.IntelligentComputeConfig.FusionSnapshots)
@@ -809,6 +914,41 @@ func (r *ComputeEnvResourceModel) RefreshFromSharedDescribeComputeEnvResponse(ct
 						r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig = nil
 					} else {
 						r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig = &tfTypes.SchedConfig{}
+						if resp.ComputeEnv.Config.LocalExecutionConfiguration.IntelligentComputeConfig.AdditionalRegions != nil {
+							r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions = []tfTypes.SchedConfigAdditionalRegion{}
+
+							for _, additionalRegionsItem3 := range resp.ComputeEnv.Config.LocalExecutionConfiguration.IntelligentComputeConfig.AdditionalRegions {
+								var additionalRegions3 tfTypes.SchedConfigAdditionalRegion
+
+								if additionalRegionsItem3.Network == nil {
+									additionalRegions3.Network = nil
+								} else {
+									additionalRegions3.Network = &tfTypes.Network{}
+									if additionalRegionsItem3.Network.SecurityGroups != nil {
+										additionalRegions3.Network.SecurityGroups = make([]types.String, 0, len(additionalRegionsItem3.Network.SecurityGroups))
+										for _, v := range additionalRegionsItem3.Network.SecurityGroups {
+											additionalRegions3.Network.SecurityGroups = append(additionalRegions3.Network.SecurityGroups, types.StringValue(v))
+										}
+									} else {
+										additionalRegions3.Network.SecurityGroups = nil
+									}
+									if additionalRegionsItem3.Network.SubnetIds != nil {
+										additionalRegions3.Network.SubnetIds = make([]types.String, 0, len(additionalRegionsItem3.Network.SubnetIds))
+										for _, v := range additionalRegionsItem3.Network.SubnetIds {
+											additionalRegions3.Network.SubnetIds = append(additionalRegions3.Network.SubnetIds, types.StringValue(v))
+										}
+									} else {
+										additionalRegions3.Network.SubnetIds = nil
+									}
+									additionalRegions3.Network.VpcID = types.StringPointerValue(additionalRegionsItem3.Network.VpcID)
+								}
+								additionalRegions3.Region = types.StringValue(additionalRegionsItem3.Region)
+
+								r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions = append(r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions, additionalRegions3)
+							}
+						} else {
+							r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions = nil
+						}
 						r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.BillingExportTable = types.StringPointerValue(resp.ComputeEnv.Config.LocalExecutionConfiguration.IntelligentComputeConfig.BillingExportTable)
 						r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.DiskAllocation = types.StringPointerValue(resp.ComputeEnv.Config.LocalExecutionConfiguration.IntelligentComputeConfig.DiskAllocation)
 						r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.FusionSnapshots = types.BoolPointerValue(resp.ComputeEnv.Config.LocalExecutionConfiguration.IntelligentComputeConfig.FusionSnapshots)
@@ -1711,6 +1851,47 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 
 		var intelligentComputeConfig *shared.SchedConfig
 		if r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig != nil {
+			var additionalRegions []shared.SchedConfigAdditionalRegion
+			if r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions != nil {
+				additionalRegions = make([]shared.SchedConfigAdditionalRegion, 0, len(r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions))
+				for additionalRegionsIndex := range r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions {
+					var network *shared.Network
+					if r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network != nil {
+						var securityGroups1 []string
+						if r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SecurityGroups != nil {
+							securityGroups1 = make([]string, 0, len(r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SecurityGroups))
+							for securityGroupsIndex := range r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SecurityGroups {
+								securityGroups1 = append(securityGroups1, r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SecurityGroups[securityGroupsIndex].ValueString())
+							}
+						}
+						var subnetIds []string
+						if r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SubnetIds != nil {
+							subnetIds = make([]string, 0, len(r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SubnetIds))
+							for subnetIdsIndex := range r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SubnetIds {
+								subnetIds = append(subnetIds, r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.SubnetIds[subnetIdsIndex].ValueString())
+							}
+						}
+						vpcId1 := new(string)
+						if !r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.VpcID.IsUnknown() && !r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.VpcID.IsNull() {
+							*vpcId1 = r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Network.VpcID.ValueString()
+						} else {
+							vpcId1 = nil
+						}
+						network = &shared.Network{
+							SecurityGroups: securityGroups1,
+							SubnetIds:      subnetIds,
+							VpcID:          vpcId1,
+						}
+					}
+					var region2 string
+					region2 = r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex].Region.ValueString()
+
+					additionalRegions = append(additionalRegions, shared.SchedConfigAdditionalRegion{
+						Network: network,
+						Region:  region2,
+					})
+				}
+			}
 			billingExportTable := new(string)
 			if !r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.BillingExportTable.IsUnknown() && !r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.BillingExportTable.IsNull() {
 				*billingExportTable = r.ComputeEnv.Config.AwsCloud.IntelligentComputeConfig.BillingExportTable.ValueString()
@@ -1784,6 +1965,7 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 				provisioningModel = nil
 			}
 			intelligentComputeConfig = &shared.SchedConfig{
+				AdditionalRegions:  additionalRegions,
 				BillingExportTable: billingExportTable,
 				DiskAllocation:     diskAllocation,
 				FusionSnapshots:    fusionSnapshots1,
@@ -1807,9 +1989,9 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		} else {
 			secretsKmsKeyId1 = nil
 		}
-		var securityGroups1 []string
+		var securityGroups2 []string
 		if !r.ComputeEnv.Config.AwsCloud.SecurityGroups.IsUnknown() && !r.ComputeEnv.Config.AwsCloud.SecurityGroups.IsNull() {
-			diags.Append(r.ComputeEnv.Config.AwsCloud.SecurityGroups.ElementsAs(ctx, &securityGroups1, true)...)
+			diags.Append(r.ComputeEnv.Config.AwsCloud.SecurityGroups.ElementsAs(ctx, &securityGroups2, true)...)
 		}
 		subnetID := new(string)
 		if !r.ComputeEnv.Config.AwsCloud.SubnetID.IsUnknown() && !r.ComputeEnv.Config.AwsCloud.SubnetID.IsNull() {
@@ -1817,15 +1999,15 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		} else {
 			subnetID = nil
 		}
-		var subnetIds []string
+		var subnetIds1 []string
 		if !r.ComputeEnv.Config.AwsCloud.SubnetIds.IsUnknown() && !r.ComputeEnv.Config.AwsCloud.SubnetIds.IsNull() {
-			diags.Append(r.ComputeEnv.Config.AwsCloud.SubnetIds.ElementsAs(ctx, &subnetIds, true)...)
+			diags.Append(r.ComputeEnv.Config.AwsCloud.SubnetIds.ElementsAs(ctx, &subnetIds1, true)...)
 		}
-		vpcId1 := new(string)
+		vpcId2 := new(string)
 		if !r.ComputeEnv.Config.AwsCloud.VpcID.IsUnknown() && !r.ComputeEnv.Config.AwsCloud.VpcID.IsNull() {
-			*vpcId1 = r.ComputeEnv.Config.AwsCloud.VpcID.ValueString()
+			*vpcId2 = r.ComputeEnv.Config.AwsCloud.VpcID.ValueString()
 		} else {
-			vpcId1 = nil
+			vpcId2 = nil
 		}
 		workDir1 := new(string)
 		if !r.ComputeEnv.Config.AwsCloud.WorkDir.IsUnknown() && !r.ComputeEnv.Config.AwsCloud.WorkDir.IsNull() {
@@ -1857,10 +2039,10 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 			IntelligentComputeConfig:      intelligentComputeConfig,
 			IntelligentComputeEnabled:     intelligentComputeEnabled,
 			SecretsKmsKeyID:               secretsKmsKeyId1,
-			SecurityGroups:                securityGroups1,
+			SecurityGroups:                securityGroups2,
 			SubnetID:                      subnetID,
-			SubnetIds:                     subnetIds,
-			VpcID:                         vpcId1,
+			SubnetIds:                     subnetIds1,
+			VpcID:                         vpcId2,
 			WorkDir:                       workDir1,
 		}
 	}
@@ -1965,8 +2147,8 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		} else {
 			preRunScript2 = nil
 		}
-		var region2 string
-		region2 = r.ComputeEnv.Config.SeqeracomputePlatform.Region.ValueString()
+		var region3 string
+		region3 = r.ComputeEnv.Config.SeqeracomputePlatform.Region.ValueString()
 
 		workDir2 := new(string)
 		if !r.ComputeEnv.Config.SeqeracomputePlatform.WorkDir.IsUnknown() && !r.ComputeEnv.Config.SeqeracomputePlatform.WorkDir.IsNull() {
@@ -1986,7 +2168,7 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 			OverrideNextflowFusionVersion: overrideNextflowFusionVersion2,
 			PostRunScript:                 postRunScript2,
 			PreRunScript:                  preRunScript2,
-			Region:                        region2,
+			Region:                        region3,
 			WorkDir:                       workDir2,
 		}
 	}
@@ -2137,11 +2319,11 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		} else {
 			machineType = nil
 		}
-		network := new(string)
+		network1 := new(string)
 		if !r.ComputeEnv.Config.GoogleBatch.Network.IsUnknown() && !r.ComputeEnv.Config.GoogleBatch.Network.IsNull() {
-			*network = r.ComputeEnv.Config.GoogleBatch.Network.ValueString()
+			*network1 = r.ComputeEnv.Config.GoogleBatch.Network.ValueString()
 		} else {
-			network = nil
+			network1 = nil
 		}
 		var networkTags []string
 		if !r.ComputeEnv.Config.GoogleBatch.NetworkTags.IsUnknown() && !r.ComputeEnv.Config.GoogleBatch.NetworkTags.IsNull() {
@@ -2257,7 +2439,7 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 			Labels:                        labels,
 			Location:                      location,
 			MachineType:                   machineType,
-			Network:                       network,
+			Network:                       network1,
 			NetworkTags:                   networkTags,
 			NextflowConfig:                nextflowConfig3,
 			NfsMount:                      nfsMount,
@@ -2367,11 +2549,11 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		} else {
 			instanceType1 = nil
 		}
-		network1 := new(string)
+		network2 := new(string)
 		if !r.ComputeEnv.Config.GoogleCloud.Network.IsUnknown() && !r.ComputeEnv.Config.GoogleCloud.Network.IsNull() {
-			*network1 = r.ComputeEnv.Config.GoogleCloud.Network.ValueString()
+			*network2 = r.ComputeEnv.Config.GoogleCloud.Network.ValueString()
 		} else {
-			network1 = nil
+			network2 = nil
 		}
 		var networkTags1 []string
 		if r.ComputeEnv.Config.GoogleCloud.NetworkTags != nil {
@@ -2410,14 +2592,55 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		} else {
 			projectId1 = nil
 		}
-		region3 := new(string)
+		region4 := new(string)
 		if !r.ComputeEnv.Config.GoogleCloud.Region.IsUnknown() && !r.ComputeEnv.Config.GoogleCloud.Region.IsNull() {
-			*region3 = r.ComputeEnv.Config.GoogleCloud.Region.ValueString()
+			*region4 = r.ComputeEnv.Config.GoogleCloud.Region.ValueString()
 		} else {
-			region3 = nil
+			region4 = nil
 		}
 		var intelligentComputeConfig1 *shared.SchedConfig
 		if r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig != nil {
+			var additionalRegions1 []shared.SchedConfigAdditionalRegion
+			if r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions != nil {
+				additionalRegions1 = make([]shared.SchedConfigAdditionalRegion, 0, len(r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions))
+				for additionalRegionsIndex1 := range r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions {
+					var network3 *shared.Network
+					if r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Network != nil {
+						var securityGroups3 []string
+						if r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Network.SecurityGroups != nil {
+							securityGroups3 = make([]string, 0, len(r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Network.SecurityGroups))
+							for securityGroupsIndex1 := range r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Network.SecurityGroups {
+								securityGroups3 = append(securityGroups3, r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Network.SecurityGroups[securityGroupsIndex1].ValueString())
+							}
+						}
+						var subnetIds2 []string
+						if r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Network.SubnetIds != nil {
+							subnetIds2 = make([]string, 0, len(r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Network.SubnetIds))
+							for subnetIdsIndex1 := range r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Network.SubnetIds {
+								subnetIds2 = append(subnetIds2, r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Network.SubnetIds[subnetIdsIndex1].ValueString())
+							}
+						}
+						vpcId3 := new(string)
+						if !r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Network.VpcID.IsUnknown() && !r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Network.VpcID.IsNull() {
+							*vpcId3 = r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Network.VpcID.ValueString()
+						} else {
+							vpcId3 = nil
+						}
+						network3 = &shared.Network{
+							SecurityGroups: securityGroups3,
+							SubnetIds:      subnetIds2,
+							VpcID:          vpcId3,
+						}
+					}
+					var region5 string
+					region5 = r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex1].Region.ValueString()
+
+					additionalRegions1 = append(additionalRegions1, shared.SchedConfigAdditionalRegion{
+						Network: network3,
+						Region:  region5,
+					})
+				}
+			}
 			billingExportTable1 := new(string)
 			if !r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.BillingExportTable.IsUnknown() && !r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.BillingExportTable.IsNull() {
 				*billingExportTable1 = r.ComputeEnv.Config.GoogleCloud.IntelligentComputeConfig.BillingExportTable.ValueString()
@@ -2491,6 +2714,7 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 				provisioningModel1 = nil
 			}
 			intelligentComputeConfig1 = &shared.SchedConfig{
+				AdditionalRegions:  additionalRegions1,
 				BillingExportTable: billingExportTable1,
 				DiskAllocation:     diskAllocation1,
 				FusionSnapshots:    fusionSnapshots3,
@@ -2549,14 +2773,14 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 			GpuEnabled:                    gpuEnabled2,
 			ImageID:                       imageId2,
 			InstanceType:                  instanceType1,
-			Network:                       network1,
+			Network:                       network2,
 			NetworkTags:                   networkTags1,
 			NextflowConfig:                nextflowConfig4,
 			OverrideNextflowFusionVersion: overrideNextflowFusionVersion4,
 			PostRunScript:                 postRunScript4,
 			PreRunScript:                  preRunScript4,
 			ProjectID:                     projectId1,
-			Region:                        region3,
+			Region:                        region4,
 			IntelligentComputeConfig:      intelligentComputeConfig1,
 			IntelligentComputeEnabled:     intelligentComputeEnabled1,
 			ServiceAccountEmail:           serviceAccountEmail,
@@ -2866,8 +3090,8 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		} else {
 			preRunScript5 = nil
 		}
-		var region4 string
-		region4 = r.ComputeEnv.Config.AzureBatch.Region.ValueString()
+		var region6 string
+		region6 = r.ComputeEnv.Config.AzureBatch.Region.ValueString()
 
 		subnetId1 := new(string)
 		if !r.ComputeEnv.Config.AzureBatch.SubnetID.IsUnknown() && !r.ComputeEnv.Config.AzureBatch.SubnetID.IsNull() {
@@ -2935,7 +3159,7 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 			OverrideNextflowFusionVersion: overrideNextflowFusionVersion5,
 			PostRunScript:                 postRunScript5,
 			PreRunScript:                  preRunScript5,
-			Region:                        region4,
+			Region:                        region6,
 			SubnetID:                      subnetId1,
 			TerminateJobsOnCompletion:     terminateJobsOnCompletion,
 			TokenDuration:                 tokenDuration,
@@ -3090,11 +3314,11 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		} else {
 			preRunScript6 = nil
 		}
-		region5 := new(string)
+		region7 := new(string)
 		if !r.ComputeEnv.Config.AzureCloud.Region.IsUnknown() && !r.ComputeEnv.Config.AzureCloud.Region.IsNull() {
-			*region5 = r.ComputeEnv.Config.AzureCloud.Region.ValueString()
+			*region7 = r.ComputeEnv.Config.AzureCloud.Region.ValueString()
 		} else {
-			region5 = nil
+			region7 = nil
 		}
 		resourceGroup := new(string)
 		if !r.ComputeEnv.Config.AzureCloud.ResourceGroup.IsUnknown() && !r.ComputeEnv.Config.AzureCloud.ResourceGroup.IsNull() {
@@ -3104,6 +3328,47 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		}
 		var intelligentComputeConfig2 *shared.SchedConfig
 		if r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig != nil {
+			var additionalRegions2 []shared.SchedConfigAdditionalRegion
+			if r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions != nil {
+				additionalRegions2 = make([]shared.SchedConfigAdditionalRegion, 0, len(r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions))
+				for additionalRegionsIndex2 := range r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions {
+					var network4 *shared.Network
+					if r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Network != nil {
+						var securityGroups4 []string
+						if r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Network.SecurityGroups != nil {
+							securityGroups4 = make([]string, 0, len(r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Network.SecurityGroups))
+							for securityGroupsIndex2 := range r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Network.SecurityGroups {
+								securityGroups4 = append(securityGroups4, r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Network.SecurityGroups[securityGroupsIndex2].ValueString())
+							}
+						}
+						var subnetIds3 []string
+						if r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Network.SubnetIds != nil {
+							subnetIds3 = make([]string, 0, len(r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Network.SubnetIds))
+							for subnetIdsIndex2 := range r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Network.SubnetIds {
+								subnetIds3 = append(subnetIds3, r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Network.SubnetIds[subnetIdsIndex2].ValueString())
+							}
+						}
+						vpcId4 := new(string)
+						if !r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Network.VpcID.IsUnknown() && !r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Network.VpcID.IsNull() {
+							*vpcId4 = r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Network.VpcID.ValueString()
+						} else {
+							vpcId4 = nil
+						}
+						network4 = &shared.Network{
+							SecurityGroups: securityGroups4,
+							SubnetIds:      subnetIds3,
+							VpcID:          vpcId4,
+						}
+					}
+					var region8 string
+					region8 = r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex2].Region.ValueString()
+
+					additionalRegions2 = append(additionalRegions2, shared.SchedConfigAdditionalRegion{
+						Network: network4,
+						Region:  region8,
+					})
+				}
+			}
 			billingExportTable2 := new(string)
 			if !r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.BillingExportTable.IsUnknown() && !r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.BillingExportTable.IsNull() {
 				*billingExportTable2 = r.ComputeEnv.Config.AzureCloud.IntelligentComputeConfig.BillingExportTable.ValueString()
@@ -3177,6 +3442,7 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 				provisioningModel2 = nil
 			}
 			intelligentComputeConfig2 = &shared.SchedConfig{
+				AdditionalRegions:  additionalRegions2,
 				BillingExportTable: billingExportTable2,
 				DiskAllocation:     diskAllocation2,
 				FusionSnapshots:    fusionSnapshots4,
@@ -3229,7 +3495,7 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 			OverrideNextflowFusionVersion: overrideNextflowFusionVersion6,
 			PostRunScript:                 postRunScript6,
 			PreRunScript:                  preRunScript6,
-			Region:                        region5,
+			Region:                        region7,
 			ResourceGroup:                 resourceGroup,
 			IntelligentComputeConfig:      intelligentComputeConfig2,
 			IntelligentComputeEnabled:     intelligentComputeEnabled2,
@@ -3797,8 +4063,8 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		} else {
 			preRunScript10 = nil
 		}
-		var region6 string
-		region6 = r.ComputeEnv.Config.EksPlatform.Region.ValueString()
+		var region9 string
+		region9 = r.ComputeEnv.Config.EksPlatform.Region.ValueString()
 
 		server1 := new(string)
 		if !r.ComputeEnv.Config.EksPlatform.Server.IsUnknown() && !r.ComputeEnv.Config.EksPlatform.Server.IsNull() {
@@ -3858,7 +4124,7 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 			PodCleanup:                    podCleanup1,
 			PostRunScript:                 postRunScript10,
 			PreRunScript:                  preRunScript10,
-			Region:                        region6,
+			Region:                        region9,
 			Server:                        server1,
 			ServicePodSpec:                servicePodSpec1,
 			SslCert:                       sslCert1,
@@ -3992,8 +4258,8 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		} else {
 			preRunScript11 = nil
 		}
-		var region7 string
-		region7 = r.ComputeEnv.Config.GkePlatform.Region.ValueString()
+		var region10 string
+		region10 = r.ComputeEnv.Config.GkePlatform.Region.ValueString()
 
 		server2 := new(string)
 		if !r.ComputeEnv.Config.GkePlatform.Server.IsUnknown() && !r.ComputeEnv.Config.GkePlatform.Server.IsNull() {
@@ -4053,7 +4319,7 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 			PodCleanup:                    podCleanup2,
 			PostRunScript:                 postRunScript11,
 			PreRunScript:                  preRunScript11,
-			Region:                        region7,
+			Region:                        region10,
 			Server:                        server2,
 			ServicePodSpec:                servicePodSpec2,
 			SslCert:                       sslCert2,
@@ -4549,6 +4815,47 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		}
 		var intelligentComputeConfig3 *shared.SchedConfig
 		if r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig != nil {
+			var additionalRegions3 []shared.SchedConfigAdditionalRegion
+			if r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions != nil {
+				additionalRegions3 = make([]shared.SchedConfigAdditionalRegion, 0, len(r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions))
+				for additionalRegionsIndex3 := range r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions {
+					var network5 *shared.Network
+					if r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Network != nil {
+						var securityGroups5 []string
+						if r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Network.SecurityGroups != nil {
+							securityGroups5 = make([]string, 0, len(r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Network.SecurityGroups))
+							for securityGroupsIndex3 := range r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Network.SecurityGroups {
+								securityGroups5 = append(securityGroups5, r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Network.SecurityGroups[securityGroupsIndex3].ValueString())
+							}
+						}
+						var subnetIds4 []string
+						if r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Network.SubnetIds != nil {
+							subnetIds4 = make([]string, 0, len(r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Network.SubnetIds))
+							for subnetIdsIndex3 := range r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Network.SubnetIds {
+								subnetIds4 = append(subnetIds4, r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Network.SubnetIds[subnetIdsIndex3].ValueString())
+							}
+						}
+						vpcId5 := new(string)
+						if !r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Network.VpcID.IsUnknown() && !r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Network.VpcID.IsNull() {
+							*vpcId5 = r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Network.VpcID.ValueString()
+						} else {
+							vpcId5 = nil
+						}
+						network5 = &shared.Network{
+							SecurityGroups: securityGroups5,
+							SubnetIds:      subnetIds4,
+							VpcID:          vpcId5,
+						}
+					}
+					var region11 string
+					region11 = r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.AdditionalRegions[additionalRegionsIndex3].Region.ValueString()
+
+					additionalRegions3 = append(additionalRegions3, shared.SchedConfigAdditionalRegion{
+						Network: network5,
+						Region:  region11,
+					})
+				}
+			}
 			billingExportTable3 := new(string)
 			if !r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.BillingExportTable.IsUnknown() && !r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.BillingExportTable.IsNull() {
 				*billingExportTable3 = r.ComputeEnv.Config.LocalPlatform.IntelligentComputeConfig.BillingExportTable.ValueString()
@@ -4622,6 +4929,7 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 				provisioningModel3 = nil
 			}
 			intelligentComputeConfig3 = &shared.SchedConfig{
+				AdditionalRegions:  additionalRegions3,
 				BillingExportTable: billingExportTable3,
 				DiskAllocation:     diskAllocation3,
 				FusionSnapshots:    fusionSnapshots5,
@@ -4790,11 +5098,11 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		} else {
 			projectId2 = nil
 		}
-		region8 := new(string)
+		region12 := new(string)
 		if !r.ComputeEnv.Config.GoogleLifesciences.Region.IsUnknown() && !r.ComputeEnv.Config.GoogleLifesciences.Region.IsNull() {
-			*region8 = r.ComputeEnv.Config.GoogleLifesciences.Region.ValueString()
+			*region12 = r.ComputeEnv.Config.GoogleLifesciences.Region.ValueString()
 		} else {
-			region8 = nil
+			region12 = nil
 		}
 		sshDaemon1 := new(bool)
 		if !r.ComputeEnv.Config.GoogleLifesciences.SSHDaemon.IsUnknown() && !r.ComputeEnv.Config.GoogleLifesciences.SSHDaemon.IsNull() {
@@ -4840,7 +5148,7 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 			Preemptible:       preemptible,
 			PreRunScript:      preRunScript16,
 			ProjectID:         projectId2,
-			Region:            region8,
+			Region:            region12,
 			SSHDaemon:         sshDaemon1,
 			SSHImage:          sshImage1,
 			UsePrivateAddress: usePrivateAddress3,

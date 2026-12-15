@@ -1,8 +1,8 @@
 lockVersion: 2.0.0
 id: 9eba9f63-fbb7-47c2-b957-92fb58cab346
 management:
-  docChecksum: da4c17e30cf71961226ff1570e70c6c0
-  docVersion: 1.280.0
+  docChecksum: bc3da4bbd823408feb74f871e190641b
+  docVersion: 1.283.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
   releaseVersion: 0.46.0
@@ -741,6 +741,7 @@ trackedFiles:
     id: 339ce0dd7aca
     pristine_git_object: eb84f2d23ae2970348690f068e599fb67cc3f359
   internal/provider/types/mount_data.go: {}
+  internal/provider/types/network.go: {}
   internal/provider/types/pipeline_action_launch_request.go: {}
   internal/provider/types/pipeline_action_request.go: {}
   internal/provider/types/pipeline_action_target.go: {}
@@ -751,6 +752,7 @@ trackedFiles:
     id: 94157ae642fe
     pristine_git_object: f79e0fa2b63cf39d5acad38ff304d48fbbfb3474
   internal/provider/types/sched_config.go: {}
+  internal/provider/types/sched_config_additional_region.go: {}
   internal/provider/types/sched_config_pool.go: {}
   internal/provider/types/security_keys.go:
     id: 1a1c24c21233
@@ -2736,6 +2738,8 @@ trackedFiles:
   internal/sdk/models/shared/managedidentitydbdtoabstractgridconfig.go:
     id: 7b0feeadbd91
     pristine_git_object: 852fb4270ad4b7919df4c204da17d3c627bb0700
+  internal/sdk/models/shared/memberbudgetamount.go: {}
+  internal/sdk/models/shared/memberbudgeterror.go: {}
   internal/sdk/models/shared/memberdbdto.go:
     id: 35794a08491e
     pristine_git_object: bc829d8840721d025fe69676064eec6f900539ae
@@ -2852,6 +2856,7 @@ trackedFiles:
     id: e2f3cbb7ae20
     pristine_git_object: d4ae89cfca8f1a8d235ef8339bc449e64e31d3f3
   internal/sdk/models/shared/schedconfig.go: {}
+  internal/sdk/models/shared/schedconfigadditionalregion.go: {}
   internal/sdk/models/shared/schemeclientcredentials.go: {}
   internal/sdk/models/shared/searchresult.go: {}
   internal/sdk/models/shared/security.go:
