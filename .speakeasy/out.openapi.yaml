@@ -22258,6 +22258,7 @@ components:
         - schedConfigConsistencyValidator
         - FusionSnapshotsUnsupportedValidator
         - BillingExportTableGoogleOnlyValidator
+        - AdditionalRegionsAwsOnlyValidator
     AzCloudPlatformMetaInfo:
       type: object
       properties:
@@ -26949,6 +26950,7 @@ components:
       title: Google Cloud configuration
       x-speakeasy-plan-validators:
         - schedConfigConsistencyValidator
+        - AdditionalRegionsAwsOnlyValidator
     GoogleCloudPlatformMetaInfo:
       type: object
       properties:
@@ -28846,7 +28848,9 @@ components:
           description: Work directory path for storing intermediate workflow files. Trailing slashes are removed when the compute environment is saved.
           type: string
       title: Local execution configuration
-      x-speakeasy-plan-validators: BillingExportTableGoogleOnlyValidator
+      x-speakeasy-plan-validators:
+        - BillingExportTableGoogleOnlyValidator
+        - AdditionalRegionsAwsOnlyValidator
       required:
         - workDir
     LocalPlatformMetainfo:
@@ -30406,7 +30410,12 @@ components:
       type: object
       properties:
         additionalRegions:
-          description: Regions besides the compute environment region where the Seqera Scheduler may run the tasks of a run, each with the network its instances use there. AWS only. A region without a network uses its default VPC. null means the run uses only the compute environment region.
+          description: |
+            Regions besides the compute environment region where the Seqera
+            Scheduler may run the tasks of a run, each with the network its
+            instances use there. AWS only. A region without a network uses its
+            default VPC. Omit it, or set it to `[]`, to run only in the compute
+            environment region.
           type: array
           items:
             $ref: '#/components/schemas/SchedConfig.AdditionalRegion'
@@ -30497,7 +30506,7 @@ components:
           example: "spotFirst"
           x-speakeasy-param-force-new: true
       x-speakeasy-transform-from-api:
-        jq: '.machineTypes = (.machineTypes // [])'
+        jq: '.machineTypes = (.machineTypes // []) | .additionalRegions = (.additionalRegions // [])'
     SchedConfig.AdditionalRegion:
       type: object
       properties:
@@ -30507,8 +30516,11 @@ components:
             - $ref: '#/components/schemas/SchedConfig.Network'
           nullable: true
         region:
-          description: The region, e.g. 'eu-west-2'. Must be in the AWS partition and on the continent of the compute environment region.
+          description: |
+            The AWS region, in lower case, e.g. `eu-west-2`. Must be in the AWS
+            partition and on the continent of the compute environment region.
           type: string
+          x-speakeasy-plan-validators: AdditionalRegionNameValidator
       required:
         - region
     SchedConfig.Network:
@@ -30530,6 +30542,7 @@ components:
           description: The VPC. When subnetIds is given, it must be the VPC of the subnets.
           type: string
           nullable: true
+      x-speakeasy-plan-validators: AdditionalRegionNetworkValidator
     SchedConfig.Pool:
       type: object
       properties:

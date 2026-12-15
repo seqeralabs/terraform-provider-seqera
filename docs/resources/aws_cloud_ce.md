@@ -316,7 +316,12 @@ Default: false; Requires replacement if changed.
 
 Optional:
 
-- `additional_regions` (Attributes List) Regions besides the compute environment region where the Seqera Scheduler may run the tasks of a run, each with the network its instances use there. AWS only. A region without a network uses its default VPC. null means the run uses only the compute environment region. Requires replacement if changed. (see [below for nested schema](#nestedatt--config--intelligent_compute_config--additional_regions))
+- `additional_regions` (Attributes List) Regions besides the compute environment region where the Seqera
+Scheduler may run the tasks of a run, each with the network its
+instances use there. AWS only. A region without a network uses its
+default VPC. Omit it, or set it to `[]`, to run only in the compute
+environment region.
+Requires replacement if changed. (see [below for nested schema](#nestedatt--config--intelligent_compute_config--additional_regions))
 - `billing_export_table` (String) Fully-qualified BigQuery table holding the Cloud Billing export, as 'project.dataset.table'. Enables billed-cost retrieval for runs on this compute environment. Google Cloud only. The export is not retroactive, so cost is unavailable for runs that predate it. null means cost retrieval is unavailable. Requires replacement if changed.
 - `disk_allocation` (String) Disk-allocation strategy for Intelligent Compute nodes. Set to `nvme` to
 restrict to instance types that provide local SSD (NVMe) storage. Leave
@@ -363,7 +368,9 @@ Default: "spotFirst"; must be one of ["spot", "spotFirst", "ondemand"]; Requires
 Optional:
 
 - `network` (Attributes) The network the instances use in this region. null means the default VPC of the region. Requires replacement if changed. (see [below for nested schema](#nestedatt--config--intelligent_compute_config--additional_regions--network))
-- `region` (String) The region, e.g. 'eu-west-2'. Must be in the AWS partition and on the continent of the compute environment region. Not Null; Requires replacement if changed.
+- `region` (String) The AWS region, in lower case, e.g. `eu-west-2`. Must be in the AWS
+partition and on the continent of the compute environment region.
+Not Null; Requires replacement if changed.
 
 <a id="nestedatt--config--intelligent_compute_config--additional_regions--network"></a>
 ### Nested Schema for `config.intelligent_compute_config.additional_regions.network`

@@ -436,10 +436,15 @@ actions:
 
   # schedConfigConsistencyValidator rejects intelligent_compute_config when
   # intelligent_compute_enabled is false, matching AWS Cloud.
+  #
+  # additional_regions (multi-region scheduling) is AWS only. It lives on the
+  # shared SchedConfig schema, which cannot drop a field for one platform, so
+  # AdditionalRegionsAwsOnlyValidator rejects it at plan time instead.
   - target: $.components.schemas.GoogleCloudConfig
     update:
       x-speakeasy-plan-validators:
         - schedConfigConsistencyValidator
+        - AdditionalRegionsAwsOnlyValidator
 
   # Plan-time soft-warn when pre/post-run scripts exceed Platform Cloud's
   # 1024-byte limit. Enterprise installs can raise the limit via platform
