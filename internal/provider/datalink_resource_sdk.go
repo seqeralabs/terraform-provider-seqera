@@ -20,6 +20,8 @@ func (r *DataLinkResourceModel) RefreshFromSharedDataLinkDto(ctx context.Context
 		for _, credentialsItem := range resp.Credentials {
 			var credentials tfTypes.DataLinkCredentials
 
+			credentials.BindingID = types.StringPointerValue(credentialsItem.BindingID)
+			credentials.BindingName = types.StringPointerValue(credentialsItem.BindingName)
 			credentials.ID = types.StringValue(credentialsItem.ID)
 			credentials.Name = types.StringValue(credentialsItem.Name)
 			credentials.ProviderType = types.StringValue(string(credentialsItem.ProviderType))
@@ -134,10 +136,17 @@ func (r *DataLinkResourceModel) ToOperationsDescribeDataLinkRequest(ctx context.
 	} else {
 		credentialsID = nil
 	}
+	workloadIdentityBindingID := new(string)
+	if !r.WorkloadIdentityBindingID.IsUnknown() && !r.WorkloadIdentityBindingID.IsNull() {
+		*workloadIdentityBindingID = r.WorkloadIdentityBindingID.ValueString()
+	} else {
+		workloadIdentityBindingID = nil
+	}
 	out := operations.DescribeDataLinkRequest{
-		DataLinkID:    dataLinkID,
-		WorkspaceID:   workspaceID,
-		CredentialsID: credentialsID,
+		DataLinkID:                dataLinkID,
+		WorkspaceID:               workspaceID,
+		CredentialsID:             credentialsID,
+		WorkloadIdentityBindingID: workloadIdentityBindingID,
 	}
 
 	return &out, diags
@@ -194,14 +203,21 @@ func (r *DataLinkResourceModel) ToSharedDataLinkCreateRequest(ctx context.Contex
 	resourceRef = r.ResourceRef.ValueString()
 
 	typeVar := shared.DataLinkType(r.Type.ValueString())
+	workloadIdentityBindingID := new(string)
+	if !r.WorkloadIdentityBindingID.IsUnknown() && !r.WorkloadIdentityBindingID.IsNull() {
+		*workloadIdentityBindingID = r.WorkloadIdentityBindingID.ValueString()
+	} else {
+		workloadIdentityBindingID = nil
+	}
 	out := shared.DataLinkCreateRequest{
-		CredentialsID:    credentialsID,
-		Description:      description,
-		Name:             name,
-		ProviderType:     providerType,
-		PublicAccessible: publicAccessible,
-		ResourceRef:      resourceRef,
-		Type:             typeVar,
+		CredentialsID:             credentialsID,
+		Description:               description,
+		Name:                      name,
+		ProviderType:              providerType,
+		PublicAccessible:          publicAccessible,
+		ResourceRef:               resourceRef,
+		Type:                      typeVar,
+		WorkloadIdentityBindingID: workloadIdentityBindingID,
 	}
 
 	return &out, diags
@@ -228,10 +244,17 @@ func (r *DataLinkResourceModel) ToSharedDataLinkUpdateRequest(ctx context.Contex
 	} else {
 		name = nil
 	}
+	workloadIdentityBindingID := new(string)
+	if !r.WorkloadIdentityBindingID.IsUnknown() && !r.WorkloadIdentityBindingID.IsNull() {
+		*workloadIdentityBindingID = r.WorkloadIdentityBindingID.ValueString()
+	} else {
+		workloadIdentityBindingID = nil
+	}
 	out := shared.DataLinkUpdateRequest{
-		CredentialsID: credentialsID,
-		Description:   description,
-		Name:          name,
+		CredentialsID:             credentialsID,
+		Description:               description,
+		Name:                      name,
+		WorkloadIdentityBindingID: workloadIdentityBindingID,
 	}
 
 	return &out, diags

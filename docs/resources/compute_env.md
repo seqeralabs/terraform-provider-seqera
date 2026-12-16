@@ -70,6 +70,7 @@ resource "seqera_compute_env" "my_computeenv" {
     message                           = "...my_message..."
     name                              = "...my_name..."
     platform                          = "google-lifesciences"
+    workload_identity_binding_id      = "...my_workload_identity_binding_id..."
   }
   force = true
   label_ids = [
@@ -114,6 +115,7 @@ Optional:
 - `description` (String) Compute environment description. Requires replacement if changed.
 - `fusion_metrics_collection_enabled` (Boolean) Requires replacement if changed.
 - `message` (String) Status message (null if no message). Requires replacement if changed.
+- `workload_identity_binding_id` (String) For Workload Identity credentials, the id of the binding the compute environment acts as (`keys.bindings[].id` of the credentials). Filled in when the credentials have one binding of the platform's cloud, required when they have more. Requires replacement if changed.
 
 Read-Only:
 

@@ -27,5 +27,6 @@ type ComputeEnvComputeConfig struct {
 	Primary                        types.Bool                      `tfsdk:"primary"`
 	Resources                      *ComputeEnvResponseDtoResources `tfsdk:"resources"`
 	Status                         types.String                    `tfsdk:"status"`
+	WorkloadIdentityBindingID      types.String                    `tfsdk:"workload_identity_binding_id"`
 	WorkspaceID                    types.Int64                     `tfsdk:"workspace_id"`
 }

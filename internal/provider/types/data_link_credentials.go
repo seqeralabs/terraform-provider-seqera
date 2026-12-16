@@ -7,6 +7,8 @@ import (
 )
 
 type DataLinkCredentials struct {
+	BindingID    types.String `tfsdk:"binding_id"`
+	BindingName  types.String `tfsdk:"binding_name"`
 	ID           types.String `tfsdk:"id"`
 	Name         types.String `tfsdk:"name"`
 	ProviderType types.String `tfsdk:"provider_type"`

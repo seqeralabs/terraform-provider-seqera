@@ -17,6 +17,8 @@ type ExploreDataLinkTreeRequest struct {
 	WorkspaceID *int64 `queryParam:"style=form,explode=true,name=workspaceId"`
 	// Credentials string identifier
 	CredentialsID *string `queryParam:"style=form,explode=true,name=credentialsId"`
+	// Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+	WorkloadIdentityBindingID *string `queryParam:"style=form,explode=true,name=workloadIdentityBindingId"`
 	// List of paths
 	Paths []Path `queryParam:"style=form,explode=true,name=paths"`
 }
@@ -40,6 +42,13 @@ func (e *ExploreDataLinkTreeRequest) GetCredentialsID() *string {
 		return nil
 	}
 	return e.CredentialsID
+}
+
+func (e *ExploreDataLinkTreeRequest) GetWorkloadIdentityBindingID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.WorkloadIdentityBindingID
 }
 
 func (e *ExploreDataLinkTreeRequest) GetPaths() []Path {

@@ -3,17 +3,56 @@
 package shared
 
 import (
+	"encoding/json"
+	"fmt"
 	"github.com/seqeralabs/terraform-provider-seqera/internal/sdk/internal/utils"
 	"time"
 )
 
+// TableType - Whether a TABLE item is a table or a view. Null for other items, and when the provider does not say.
+type TableType string
+
+const (
+	TableTypeTable TableType = "TABLE"
+	TableTypeView  TableType = "VIEW"
+)
+
+func (e TableType) ToPointer() *TableType {
+	return &e
+}
+
+// TableTypeValues returns every known TableType value in schema order.
+func TableTypeValues() []TableType {
+	return []TableType{
+		TableTypeTable,
+		TableTypeView,
+	}
+}
+func (e *TableType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "TABLE":
+		fallthrough
+	case "VIEW":
+		*e = TableType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TableType: %v", v)
+	}
+}
+
 type DataLinkItem struct {
 	// Last-modified timestamp of the object (ISO-8601, UTC). Null for folders.
-	LastModified *time.Time        `json:"lastModified,omitempty"`
-	MimeType     *string           `json:"mimeType,omitempty"`
-	Name         *string           `json:"name,omitempty"`
-	Size         *int64            `json:"size,omitempty"`
-	Type         *DataLinkItemType `json:"type,omitempty"`
+	LastModified *time.Time `json:"lastModified,omitempty"`
+	MimeType     *string    `json:"mimeType,omitempty"`
+	Name         *string    `json:"name,omitempty"`
+	Size         *int64     `json:"size,omitempty"`
+	// Whether a TABLE item is a table or a view. Null for other items, and when the provider does not say.
+	TableType *TableType        `json:"tableType,omitempty"`
+	Type      *DataLinkItemType `json:"type,omitempty"`
 }
 
 func (d DataLinkItem) MarshalJSON() ([]byte, error) {
@@ -53,6 +92,13 @@ func (d *DataLinkItem) GetSize() *int64 {
 		return nil
 	}
 	return d.Size
+}
+
+func (d *DataLinkItem) GetTableType() *TableType {
+	if d == nil {
+		return nil
+	}
+	return d.TableType
 }
 
 func (d *DataLinkItem) GetType() *DataLinkItemType {

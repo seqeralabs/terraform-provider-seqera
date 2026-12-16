@@ -13,6 +13,8 @@ type UpdateComputeEnvRequest struct {
 	Name          *string `json:"name,omitempty"`
 	// Whether launches on this compute environment override the Fusion version provided by the Nextflow launcher container. Can only be enabled when the compute environment runs Wave and Fusion v2. When null the current value is left unchanged.
 	OverrideNextflowFusionVersion *bool `json:"overrideNextflowFusionVersion,omitempty"`
+	// For Workload Identity credentials, the id of the binding the compute environment acts as (`keys.bindings[].id` of the credentials). Can be changed once the current binding is gone from the credentials, or with new credentials. When null the current value is left unchanged.
+	WorkloadIdentityBindingID *string `json:"workloadIdentityBindingId,omitempty"`
 }
 
 func (u *UpdateComputeEnvRequest) GetCredentialsID() *string {
@@ -62,4 +64,11 @@ func (u *UpdateComputeEnvRequest) GetOverrideNextflowFusionVersion() *bool {
 		return nil
 	}
 	return u.OverrideNextflowFusionVersion
+}
+
+func (u *UpdateComputeEnvRequest) GetWorkloadIdentityBindingID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.WorkloadIdentityBindingID
 }

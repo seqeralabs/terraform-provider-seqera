@@ -7,7 +7,9 @@ import (
 )
 
 type AwsCloudPlatformMetainfo struct {
-	Buckets []Bucket `json:"buckets,omitempty"`
+	// Regions that can be Intelligent Compute additional regions of the described region. Not set when describing an additional region.
+	AdditionalRegions []string `json:"additionalRegions,omitempty"`
+	Buckets           []Bucket `json:"buckets,omitempty"`
 	// property to select the platform metainfo type
 	Discriminator  *string         `json:"discriminator,omitempty"`
 	Images         []Image         `json:"images,omitempty"`
@@ -28,6 +30,13 @@ func (a *AwsCloudPlatformMetainfo) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (a *AwsCloudPlatformMetainfo) GetAdditionalRegions() []string {
+	if a == nil {
+		return nil
+	}
+	return a.AdditionalRegions
 }
 
 func (a *AwsCloudPlatformMetainfo) GetBuckets() []Bucket {

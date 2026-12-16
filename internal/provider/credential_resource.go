@@ -679,7 +679,7 @@ func (r *CredentialResource) Schema(ctx context.Context, req resource.SchemaRequ
 							"token_audience": schema.StringAttribute{
 								Computed:    true,
 								Optional:    true,
-								Description: `Optional custom audience for the Workload Identity Federation OIDC token exchange. Defaults to the Workload Identity Provider resource name. Must not be an audience Seqera Platform or its services accept: ` + "`" + `platform` + "`" + ` (or the installation's configured access-token audience), ` + "`" + `sched` + "`" + `, ` + "`" + `consumption` + "`" + `, the Platform API URL, or its ` + "`" + `/token` + "`" + ` endpoint.`,
+								Description: `Optional custom audience for the Workload Identity Federation OIDC token exchange. Defaults to the Workload Identity Provider resource name. Must not be an audience Seqera Platform or its services accept: ` + "`" + `platform` + "`" + ` (or the installation's configured access-token audience), ` + "`" + `sched` + "`" + `, ` + "`" + `consumption` + "`" + `, ` + "`" + `mcp` + "`" + `, ` + "`" + `portal` + "`" + `, the Platform API URL, or its ` + "`" + `/token` + "`" + ` endpoint.`,
 							},
 							"workload_identity_provider": schema.StringAttribute{
 								Computed:    true,

@@ -31,6 +31,7 @@ resource "seqera_compute_env" "my_computeenv" {
     message                           = "...my_message..."
     name                              = "...my_name..."
     platform                          = "google-lifesciences"
+    workload_identity_binding_id      = "...my_workload_identity_binding_id..."
   }
   force = true
   label_ids = [

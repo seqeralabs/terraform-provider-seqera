@@ -8,6 +8,36 @@ import (
 	"github.com/seqeralabs/terraform-provider-seqera/internal/sdk/internal/utils"
 )
 
+type DataLinkDtoDatabricks struct {
+	WarehouseID   *string `json:"warehouseId,omitempty"`
+	WarehouseName *string `json:"warehouseName,omitempty"`
+}
+
+func (d *DataLinkDtoDatabricks) GetWarehouseID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.WarehouseID
+}
+
+func (d *DataLinkDtoDatabricks) GetWarehouseName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.WarehouseName
+}
+
+type ProviderSettings struct {
+	Databricks *DataLinkDtoDatabricks `json:"databricks,omitempty"`
+}
+
+func (p *ProviderSettings) GetDatabricks() *DataLinkDtoDatabricks {
+	if p == nil {
+		return nil
+	}
+	return p.Databricks
+}
+
 type DataLinkDtoStatus string
 
 const (
@@ -94,9 +124,10 @@ type DataLinkDto struct {
 	ID      *string `json:"id,omitempty"`
 	Message *string `json:"message,omitempty"`
 	// Display name for the data link connection
-	Name             *string       `json:"name,omitempty"`
-	ProviderType     *ProviderType `json:"provider,omitempty"`
-	PublicAccessible *bool         `json:"publicAccessible,omitempty"`
+	Name             *string           `json:"name,omitempty"`
+	ProviderType     *ProviderType     `json:"provider,omitempty"`
+	ProviderSettings *ProviderSettings `json:"providerSettings,omitempty"`
+	PublicAccessible *bool             `json:"publicAccessible,omitempty"`
 	// Geographic region where the data link is hosted
 	Region *string `json:"region,omitempty"`
 	// Reference identifier for the external resource
@@ -172,6 +203,13 @@ func (d *DataLinkDto) GetProviderType() *ProviderType {
 		return nil
 	}
 	return d.ProviderType
+}
+
+func (d *DataLinkDto) GetProviderSettings() *ProviderSettings {
+	if d == nil {
+		return nil
+	}
+	return d.ProviderSettings
 }
 
 func (d *DataLinkDto) GetPublicAccessible() *bool {

@@ -20,6 +20,8 @@ type ListComputeEnvsRequest struct {
 	Max *int `queryParam:"style=form,explode=true,name=max"`
 	// Pagination offset. Requires `max`, since the listing is unpaged without it
 	Offset *int `queryParam:"style=form,explode=true,name=offset"`
+	// Only the compute environments acting as this Workload Identity binding (`keys.bindings[].id` of their credentials)
+	WorkloadIdentityBindingID *string `queryParam:"style=form,explode=true,name=workloadIdentityBindingId"`
 }
 
 func (l *ListComputeEnvsRequest) GetStatus() *string {
@@ -62,6 +64,13 @@ func (l *ListComputeEnvsRequest) GetOffset() *int {
 		return nil
 	}
 	return l.Offset
+}
+
+func (l *ListComputeEnvsRequest) GetWorkloadIdentityBindingID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.WorkloadIdentityBindingID
 }
 
 type ListComputeEnvsResponse struct {

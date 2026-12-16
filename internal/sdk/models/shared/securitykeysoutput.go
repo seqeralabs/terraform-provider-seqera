@@ -678,7 +678,7 @@ type GoogleCredentialsOutput struct {
 	Discriminator *string `json:"discriminator,omitempty"`
 	// Service account email to impersonate (Workload Identity Federation mode).
 	ServiceAccountEmail *string `json:"serviceAccountEmail,omitempty"`
-	// Optional custom audience for the Workload Identity Federation OIDC token exchange. Defaults to the Workload Identity Provider resource name. Must not be an audience Seqera Platform or its services accept: `platform` (or the installation's configured access-token audience), `sched`, `consumption`, the Platform API URL, or its `/token` endpoint.
+	// Optional custom audience for the Workload Identity Federation OIDC token exchange. Defaults to the Workload Identity Provider resource name. Must not be an audience Seqera Platform or its services accept: `platform` (or the installation's configured access-token audience), `sched`, `consumption`, `mcp`, `portal`, the Platform API URL, or its `/token` endpoint.
 	TokenAudience *string `json:"tokenAudience,omitempty"`
 	// Full resource name of the Workload Identity Federation OIDC provider.
 	WorkloadIdentityProvider *string `json:"workloadIdentityProvider,omitempty"`
@@ -2215,7 +2215,7 @@ type GoogleCredentials struct {
 	Discriminator *string `json:"discriminator,omitempty"`
 	// Service account email to impersonate (Workload Identity Federation mode).
 	ServiceAccountEmail *string `json:"serviceAccountEmail,omitempty"`
-	// Optional custom audience for the Workload Identity Federation OIDC token exchange. Defaults to the Workload Identity Provider resource name. Must not be an audience Seqera Platform or its services accept: `platform` (or the installation's configured access-token audience), `sched`, `consumption`, the Platform API URL, or its `/token` endpoint.
+	// Optional custom audience for the Workload Identity Federation OIDC token exchange. Defaults to the Workload Identity Provider resource name. Must not be an audience Seqera Platform or its services accept: `platform` (or the installation's configured access-token audience), `sched`, `consumption`, `mcp`, `portal`, the Platform API URL, or its `/token` endpoint.
 	TokenAudience *string `json:"tokenAudience,omitempty"`
 	// Full resource name of the Workload Identity Federation OIDC provider.
 	WorkloadIdentityProvider *string `json:"workloadIdentityProvider,omitempty"`

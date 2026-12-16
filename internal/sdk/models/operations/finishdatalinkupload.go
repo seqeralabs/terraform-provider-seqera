@@ -12,6 +12,8 @@ type FinishDataLinkUploadRequest struct {
 	DataLinkID string `pathParam:"style=simple,explode=false,name=dataLinkId"`
 	// Credentials string identifier
 	CredentialsID *string `queryParam:"style=form,explode=true,name=credentialsId"`
+	// Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+	WorkloadIdentityBindingID *string `queryParam:"style=form,explode=true,name=workloadIdentityBindingId"`
 	// Workspace numeric identifier
 	WorkspaceID                          *int64                                      `queryParam:"style=form,explode=true,name=workspaceId"`
 	DataLinkFinishMultiPartUploadRequest shared.DataLinkFinishMultiPartUploadRequest `request:"mediaType=application/json"`
@@ -29,6 +31,13 @@ func (f *FinishDataLinkUploadRequest) GetCredentialsID() *string {
 		return nil
 	}
 	return f.CredentialsID
+}
+
+func (f *FinishDataLinkUploadRequest) GetWorkloadIdentityBindingID() *string {
+	if f == nil {
+		return nil
+	}
+	return f.WorkloadIdentityBindingID
 }
 
 func (f *FinishDataLinkUploadRequest) GetWorkspaceID() *int64 {

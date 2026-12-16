@@ -15,6 +15,8 @@ type DescribeDataLinkRequest struct {
 	WorkspaceID *int64 `queryParam:"style=form,explode=true,name=workspaceId"`
 	// Credentials string identifier
 	CredentialsID *string `queryParam:"style=form,explode=true,name=credentialsId"`
+	// Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+	WorkloadIdentityBindingID *string `queryParam:"style=form,explode=true,name=workloadIdentityBindingId"`
 	// When true, enrich the response with the bucket versioning status (extra provider round-trip)
 	IncludeVersioning *bool `default:"true" queryParam:"style=form,explode=true,name=includeVersioning"`
 }
@@ -49,6 +51,13 @@ func (d *DescribeDataLinkRequest) GetCredentialsID() *string {
 		return nil
 	}
 	return d.CredentialsID
+}
+
+func (d *DescribeDataLinkRequest) GetWorkloadIdentityBindingID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.WorkloadIdentityBindingID
 }
 
 func (d *DescribeDataLinkRequest) GetIncludeVersioning() *bool {

@@ -3,9 +3,27 @@
 package shared
 
 type DataLinkCredentials struct {
+	// Id of the Workload Identity binding the credentials reach the data link as, as in the credentials' `keys.bindings[].id`; absent for other credentials
+	BindingID *string `json:"bindingId,omitempty"`
+	// Name of that Workload Identity binding
+	BindingName  *string      `json:"bindingName,omitempty"`
 	ID           string       `json:"id"`
 	Name         string       `json:"name"`
 	ProviderType ProviderType `json:"provider"`
+}
+
+func (d *DataLinkCredentials) GetBindingID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.BindingID
+}
+
+func (d *DataLinkCredentials) GetBindingName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.BindingName
 }
 
 func (d *DataLinkCredentials) GetID() string {

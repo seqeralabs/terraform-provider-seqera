@@ -1153,14 +1153,15 @@ func (n *NewStateOrgSSOConnectionAuditImage) GetTicketURL() *string {
 }
 
 type NewStateOrganizationAuditImage struct {
-	AuditImageType AuditImageType `json:"auditImageType"`
-	Description    *string        `json:"description,omitempty"`
-	FullName       *string        `json:"fullName,omitempty"`
-	Location       *string        `json:"location,omitempty"`
-	LogoID         *string        `json:"logoId,omitempty"`
-	Name           *string        `json:"name,omitempty"`
-	Type           *OrgType       `json:"type,omitempty"`
-	Website        *string        `json:"website,omitempty"`
+	AuditImageType       AuditImageType `json:"auditImageType"`
+	Description          *string        `json:"description,omitempty"`
+	FullName             *string        `json:"fullName,omitempty"`
+	Location             *string        `json:"location,omitempty"`
+	LogoID               *string        `json:"logoId,omitempty"`
+	Name                 *string        `json:"name,omitempty"`
+	Type                 *OrgType       `json:"type,omitempty"`
+	WaveRetentionSeconds *int64         `json:"waveRetentionSeconds,omitempty"`
+	Website              *string        `json:"website,omitempty"`
 }
 
 func (n NewStateOrganizationAuditImage) MarshalJSON() ([]byte, error) {
@@ -1221,6 +1222,13 @@ func (n *NewStateOrganizationAuditImage) GetType() *OrgType {
 		return nil
 	}
 	return n.Type
+}
+
+func (n *NewStateOrganizationAuditImage) GetWaveRetentionSeconds() *int64 {
+	if n == nil {
+		return nil
+	}
+	return n.WaveRetentionSeconds
 }
 
 func (n *NewStateOrganizationAuditImage) GetWebsite() *string {
@@ -5718,14 +5726,15 @@ func (p *PreviousStateOrgSSOConnectionAuditImage) GetTicketURL() *string {
 }
 
 type PreviousStateOrganizationAuditImage struct {
-	AuditImageType AuditImageType `json:"auditImageType"`
-	Description    *string        `json:"description,omitempty"`
-	FullName       *string        `json:"fullName,omitempty"`
-	Location       *string        `json:"location,omitempty"`
-	LogoID         *string        `json:"logoId,omitempty"`
-	Name           *string        `json:"name,omitempty"`
-	Type           *OrgType       `json:"type,omitempty"`
-	Website        *string        `json:"website,omitempty"`
+	AuditImageType       AuditImageType `json:"auditImageType"`
+	Description          *string        `json:"description,omitempty"`
+	FullName             *string        `json:"fullName,omitempty"`
+	Location             *string        `json:"location,omitempty"`
+	LogoID               *string        `json:"logoId,omitempty"`
+	Name                 *string        `json:"name,omitempty"`
+	Type                 *OrgType       `json:"type,omitempty"`
+	WaveRetentionSeconds *int64         `json:"waveRetentionSeconds,omitempty"`
+	Website              *string        `json:"website,omitempty"`
 }
 
 func (p PreviousStateOrganizationAuditImage) MarshalJSON() ([]byte, error) {
@@ -5786,6 +5795,13 @@ func (p *PreviousStateOrganizationAuditImage) GetType() *OrgType {
 		return nil
 	}
 	return p.Type
+}
+
+func (p *PreviousStateOrganizationAuditImage) GetWaveRetentionSeconds() *int64 {
+	if p == nil {
+		return nil
+	}
+	return p.WaveRetentionSeconds
 }
 
 func (p *PreviousStateOrganizationAuditImage) GetWebsite() *string {

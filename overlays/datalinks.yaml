@@ -147,3 +147,20 @@ actions:
         Versioning status of the underlying bucket (`ENABLED`, `SUSPENDED` or `DISABLED`),
         as reported by the cloud provider. Versioning is managed on the bucket itself, not
         through Seqera. Null when the provider does not report it.
+
+  # Provider-specific settings currently only carry Databricks options, and
+  # `databricks` is not an accepted provider_type (see the DataLinkProvider enum
+  # above; Databricks is also behind a Platform feature flag and its credentials
+  # are not in the published spec). Keep the field in the SDK model so
+  # responses still decode, but out of the Terraform schema until Databricks
+  # data links can be managed.
+  - target: $.components.schemas.DataLinkCreateRequest.properties.providerSettings
+    update:
+      x-speakeasy-terraform-ignore: true
+  - target: $.components.schemas.DataLinkUpdateRequest.properties.providerSettings
+    update:
+      x-speakeasy-terraform-ignore: true
+  - target: $.components.schemas.DataLinkDto.properties.providerSettings
+    update:
+      x-speakeasy-param-readonly: true
+      x-speakeasy-terraform-ignore: true

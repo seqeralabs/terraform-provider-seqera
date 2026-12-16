@@ -1,8 +1,8 @@
 lockVersion: 2.0.0
 id: 9eba9f63-fbb7-47c2-b957-92fb58cab346
 management:
-  docChecksum: 065adf6ac02e2170d4702831cfc05cac
-  docVersion: 1.283.0
+  docChecksum: 560ad429b51215cf05cca26ef346235f
+  docVersion: 1.289.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
   releaseVersion: 0.47.0
@@ -128,9 +128,6 @@ trackedFiles:
   examples/resources/seqera_data_link/import.sh:
     id: b9beb539f9b3
     pristine_git_object: 9f05b46f07a7e0b71aa67ed2c041ca7be5ca45c3
-  examples/resources/seqera_data_link/resource.tf:
-    id: ff9c8bbcc1c8
-    pristine_git_object: 45e98634becf704bc9c1b53859559db680ff50ba
   examples/resources/seqera_datasets/resource.tf:
     id: 0be316b4ec4e
     pristine_git_object: 2f4f755594534c9f293d6f99f5cfc93dcad9948a
@@ -2279,6 +2276,7 @@ trackedFiles:
   internal/sdk/models/shared/datalinkmultipartuploadresponse.go:
     id: 56054d65ea1e
     pristine_git_object: c51fbd79bc5170930ef1c437a64b01d607026ee9
+  internal/sdk/models/shared/datalinkprovidersettings.go: {}
   internal/sdk/models/shared/datalinkresponse.go:
     id: 4eca9400d4c9
     pristine_git_object: 4c2591defa1f84c899704fc22112ed42a402781b
@@ -3126,7 +3124,7 @@ trackedFiles:
     id: 357b47045cd2
     pristine_git_object: 3c4a5fc9c65c36bfa47f6f0627643a8dc89d5ee5
   internal/sdk/models/shared/workflowtypeversion.go: {}
-  internal/sdk/models/shared/workloadidentityrolevalidation.go: {}
+  internal/sdk/models/shared/workloadidentitybindingvalidation.go: {}
   internal/sdk/models/shared/workspace.go:
     id: e51ad67224b2
     pristine_git_object: 112cad1c5a5eab2368f338715ebe28dc1f993f89

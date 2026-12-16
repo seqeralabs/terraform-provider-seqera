@@ -16,6 +16,8 @@ type ExploreDataLinkWithPathRequest struct {
 	WorkspaceID *int64 `queryParam:"style=form,explode=true,name=workspaceId"`
 	// Credentials string identifier
 	CredentialsID *string `queryParam:"style=form,explode=true,name=credentialsId"`
+	// Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+	WorkloadIdentityBindingID *string `queryParam:"style=form,explode=true,name=workloadIdentityBindingId"`
 	// Optional prefix search of data-link content.
 	Search *string `queryParam:"style=form,explode=true,name=search"`
 	// Token used to fetch the next page of items
@@ -50,6 +52,13 @@ func (e *ExploreDataLinkWithPathRequest) GetCredentialsID() *string {
 		return nil
 	}
 	return e.CredentialsID
+}
+
+func (e *ExploreDataLinkWithPathRequest) GetWorkloadIdentityBindingID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.WorkloadIdentityBindingID
 }
 
 func (e *ExploreDataLinkWithPathRequest) GetSearch() *string {

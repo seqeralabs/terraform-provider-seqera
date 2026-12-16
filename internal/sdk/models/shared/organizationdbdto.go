@@ -67,6 +67,8 @@ type OrganizationDbDto struct {
 	Name *string `json:"name,omitempty"`
 	// Unique numeric identifier for the organization
 	OrgID *int64 `json:"orgId,omitempty"`
+	// How long Wave keeps this organization's container data, in seconds; null when no retention period is set, which keeps it indefinitely.
+	WaveRetentionSeconds *int64 `json:"waveRetentionSeconds,omitempty"`
 	// Official website URL for the organization
 	Website *string `json:"website,omitempty"`
 	// Alias of `org_id` for Terraform convention.
@@ -136,6 +138,13 @@ func (o *OrganizationDbDto) GetOrgID() *int64 {
 		return nil
 	}
 	return o.OrgID
+}
+
+func (o *OrganizationDbDto) GetWaveRetentionSeconds() *int64 {
+	if o == nil {
+		return nil
+	}
+	return o.WaveRetentionSeconds
 }
 
 func (o *OrganizationDbDto) GetWebsite() *string {
