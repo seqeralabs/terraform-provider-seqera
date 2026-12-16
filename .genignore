@@ -13,6 +13,7 @@ internal/provider/budget_import_test.go
 # Custom SDK hooks for polling and error handling
 internal/sdk/internal/hooks/registration.go
 internal/sdk/internal/hooks/compute_env_status_hook.go
+internal/sdk/internal/hooks/compute_env_status_hook_sdk_test.go
 internal/sdk/internal/hooks/credential_error_hook.go
 internal/sdk/internal/hooks/generic_resource_error_hook.go
 internal/sdk/internal/hooks/conflict_error_hook.go

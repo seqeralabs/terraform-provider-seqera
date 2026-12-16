@@ -34,6 +34,9 @@ For Compute Environment Deletion:
     * The deleted field in the response is true
   - Note: Earlier versions of Seqera have no DELETING status phase - the resource goes
     directly from existing to 404/deleted
+  - A failed deletion leaves the compute environment ERRORED or INVALID, which Platform
+    then only force-deletes: typed resources stop polling there with Platform's message.
+    The generic DeleteComputeEnv keeps polling.
   - Same polling configuration as creation operations
 
 This hook ensures Terraform operations are synchronous, preventing state inconsistencies
@@ -52,6 +55,10 @@ const (
 	// ComputeEnvOverallTimeout defines maximum total time for polling operations
 	ComputeEnvOverallTimeout = 15 * time.Minute
 )
+
+// genericComputeEnvDeleteOperation is the delete of the generic
+// seqera_compute_env resource, which keeps polling through ERRORED and INVALID.
+const genericComputeEnvDeleteOperation = "DeleteComputeEnv"
 
 // ComputeEnvStatusHook polls compute environment status:
 // - For create operations: polls until AVAILABLE
@@ -133,6 +140,7 @@ func (h *ComputeEnvStatusHook) AfterSuccess(hookCtx AfterSuccessContext, res *ht
 		workspaceID,
 		res.Request.Header.Get("Authorization"),
 		isDeleteOperation,
+		opID != genericComputeEnvDeleteOperation,
 	)
 	if err != nil {
 		return res, fmt.Errorf("failed to poll compute environment status: %w", err)
@@ -206,6 +214,7 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 	workspaceID string,
 	authHeader string,
 	isDeleteOperation bool,
+	failOnFailedDelete bool,
 ) (string, error) {
 	if authHeader == "" {
 		return "", fmt.Errorf("authorization header is empty")
@@ -299,6 +308,7 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 		var describeResponse struct {
 			ComputeEnv struct {
 				Status  string `json:"status"`
+				Message string `json:"message"`
 				Deleted bool   `json:"deleted"`
 			} `json:"computeEnv"`
 		}
@@ -316,6 +326,12 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 			if deleted {
 				return "", nil // Successfully deleted
 			}
+			if failOnFailedDelete && isFailedStatus(status) {
+				return status, fmt.Errorf("compute environment deletion failed, status %s: %s. "+
+					"Seqera Platform can now only force-delete this compute environment, which does not remove the cloud resources it created: "+
+					"force-delete it in Seqera Platform, clean up its cloud resources, then remove it from the Terraform state with terraform state rm",
+					status, describeResponse.ComputeEnv.Message)
+			}
 			// Continue polling
 		} else {
 			// Handle create operations
@@ -323,7 +339,7 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 				return status, nil
 			}
 			// Check for error states
-			if status == string(shared.ComputeEnvStatusErrored) || status == string(shared.ComputeEnvStatusInvalid) {
+			if isFailedStatus(status) {
 				return status, fmt.Errorf("compute environment entered error state: %s. The errored compute environment must be manually deleted from the Seqera Platform before Terraform can recreate it", status)
 			}
 		}
@@ -335,4 +351,10 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 			return "", fmt.Errorf("timeout waiting for compute environment (last status: %s): %w", lastStatus, ctx.Err())
 		}
 	}
+}
+
+// isFailedStatus tells whether a compute environment is in a failure status it
+// does not leave on its own.
+func isFailedStatus(status string) bool {
+	return status == string(shared.ComputeEnvStatusErrored) || status == string(shared.ComputeEnvStatusInvalid)
 }
