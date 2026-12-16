@@ -86,7 +86,9 @@ type ListComputeEnvsResponseEntry struct {
 	Visibility     *string                                `json:"visibility,omitempty"`
 	WaveEnabled    *bool                                  `json:"waveEnabled,omitempty"`
 	WorkDir        *string                                `json:"workDir,omitempty"`
-	WorkspaceName  *string                                `json:"workspaceName,omitempty"`
+	// For Workload Identity credentials, the id of the binding the compute environment acts as (`keys.bindings[].id` of the credentials). Kept when the binding is removed from the credentials: the compute environment is then invalid.
+	WorkloadIdentityBindingID *string `json:"workloadIdentityBindingId,omitempty"`
+	WorkspaceName             *string `json:"workspaceName,omitempty"`
 }
 
 func (l ListComputeEnvsResponseEntry) MarshalJSON() ([]byte, error) {
@@ -224,6 +226,13 @@ func (l *ListComputeEnvsResponseEntry) GetWorkDir() *string {
 		return nil
 	}
 	return l.WorkDir
+}
+
+func (l *ListComputeEnvsResponseEntry) GetWorkloadIdentityBindingID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.WorkloadIdentityBindingID
 }
 
 func (l *ListComputeEnvsResponseEntry) GetWorkspaceName() *string {

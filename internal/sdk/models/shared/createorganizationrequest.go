@@ -4,6 +4,8 @@ package shared
 
 type CreateOrganizationRequest struct {
 	Organization *Organization `json:"organization,omitempty"`
+	// How long Wave keeps this organization's container data, in seconds, with a minimum of one day. Omit it to keep the data indefinitely.
+	WaveRetentionSeconds *int64 `json:"waveRetentionSeconds,omitempty"`
 }
 
 func (c *CreateOrganizationRequest) GetOrganization() *Organization {
@@ -11,4 +13,11 @@ func (c *CreateOrganizationRequest) GetOrganization() *Organization {
 		return nil
 	}
 	return c.Organization
+}
+
+func (c *CreateOrganizationRequest) GetWaveRetentionSeconds() *int64 {
+	if c == nil {
+		return nil
+	}
+	return c.WaveRetentionSeconds
 }

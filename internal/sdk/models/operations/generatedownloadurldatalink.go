@@ -14,6 +14,8 @@ type GenerateDownloadURLDataLinkRequest struct {
 	FilePath *string `queryParam:"style=form,explode=true,name=filePath"`
 	// Credentials string identifier
 	CredentialsID *string `queryParam:"style=form,explode=true,name=credentialsId"`
+	// Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+	WorkloadIdentityBindingID *string `queryParam:"style=form,explode=true,name=workloadIdentityBindingId"`
 	// Workspace numeric identifier
 	WorkspaceID *int64 `queryParam:"style=form,explode=true,name=workspaceId"`
 	// Whether to generate the URL for preview purposes or direct download (default: false)
@@ -41,6 +43,13 @@ func (g *GenerateDownloadURLDataLinkRequest) GetCredentialsID() *string {
 		return nil
 	}
 	return g.CredentialsID
+}
+
+func (g *GenerateDownloadURLDataLinkRequest) GetWorkloadIdentityBindingID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.WorkloadIdentityBindingID
 }
 
 func (g *GenerateDownloadURLDataLinkRequest) GetWorkspaceID() *int64 {

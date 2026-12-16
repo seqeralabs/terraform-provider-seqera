@@ -3,13 +3,16 @@
 package shared
 
 type DataLinkCreateRequest struct {
-	CredentialsID    *string      `json:"credentialsId,omitempty"`
-	Description      string       `json:"description"`
-	Name             string       `json:"name"`
-	ProviderType     ProviderType `json:"provider"`
-	PublicAccessible bool         `json:"publicAccessible"`
-	ResourceRef      string       `json:"resourceRef"`
-	Type             DataLinkType `json:"type"`
+	CredentialsID    *string                   `json:"credentialsId,omitempty"`
+	Description      string                    `json:"description"`
+	Name             string                    `json:"name"`
+	ProviderType     ProviderType              `json:"provider"`
+	ProviderSettings *DataLinkProviderSettings `json:"providerSettings,omitempty"`
+	PublicAccessible bool                      `json:"publicAccessible"`
+	ResourceRef      string                    `json:"resourceRef"`
+	Type             DataLinkType              `json:"type"`
+	// Workload Identity binding of the credentials the data link uses, as in the credentials' `keys.bindings[].id`. Required when the credentials have several bindings of the data link's provider
+	WorkloadIdentityBindingID *string `json:"workloadIdentityBindingId,omitempty"`
 }
 
 func (d *DataLinkCreateRequest) GetCredentialsID() *string {
@@ -40,6 +43,13 @@ func (d *DataLinkCreateRequest) GetProviderType() ProviderType {
 	return d.ProviderType
 }
 
+func (d *DataLinkCreateRequest) GetProviderSettings() *DataLinkProviderSettings {
+	if d == nil {
+		return nil
+	}
+	return d.ProviderSettings
+}
+
 func (d *DataLinkCreateRequest) GetPublicAccessible() bool {
 	if d == nil {
 		return false
@@ -59,4 +69,11 @@ func (d *DataLinkCreateRequest) GetType() DataLinkType {
 		return DataLinkType("")
 	}
 	return d.Type
+}
+
+func (d *DataLinkCreateRequest) GetWorkloadIdentityBindingID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.WorkloadIdentityBindingID
 }

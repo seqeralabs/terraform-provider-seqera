@@ -6587,6 +6587,15 @@ func (r *ComputeEnvResource) Schema(ctx context.Context, req resource.SchemaRequ
 							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 						},
 					},
+					"workload_identity_binding_id": schema.StringAttribute{
+						Computed: true,
+						Optional: true,
+						PlanModifiers: []planmodifier.String{
+							stringplanmodifier.RequiresReplaceIfConfigured(),
+							speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
+						},
+						Description: `For Workload Identity credentials, the id of the binding the compute environment acts as (` + "`" + `keys.bindings[].id` + "`" + ` of the credentials). Filled in when the credentials have one binding of the platform's cloud, required when they have more. Requires replacement if changed.`,
+					},
 					"workspace_id": schema.Int64Attribute{
 						Computed: true,
 						PlanModifiers: []planmodifier.Int64{

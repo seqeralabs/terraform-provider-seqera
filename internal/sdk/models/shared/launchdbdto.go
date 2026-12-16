@@ -172,7 +172,9 @@ type ComputeEnv struct {
 	Platform                       LaunchDbDtoPlatform `json:"platform"`
 	Primary                        *bool               `json:"primary,omitempty"`
 	Status                         *LaunchDbDtoStatus  `json:"status,omitempty"`
-	WorkspaceID                    *int64              `json:"workspaceId,omitempty"`
+	// For Workload Identity credentials, the id of the binding the compute environment acts as (`keys.bindings[].id` of the credentials). Filled in when the credentials have one binding of the platform's cloud, required when they have more.
+	WorkloadIdentityBindingID *string `json:"workloadIdentityBindingId,omitempty"`
+	WorkspaceID               *int64  `json:"workspaceId,omitempty"`
 }
 
 func (c ComputeEnv) MarshalJSON() ([]byte, error) {
@@ -357,6 +359,13 @@ func (c *ComputeEnv) GetStatus() *LaunchDbDtoStatus {
 		return nil
 	}
 	return c.Status
+}
+
+func (c *ComputeEnv) GetWorkloadIdentityBindingID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.WorkloadIdentityBindingID
 }
 
 func (c *ComputeEnv) GetWorkspaceID() *int64 {

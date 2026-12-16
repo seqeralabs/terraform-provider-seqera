@@ -1,9 +1,18 @@
 # Unreleased
 
+FEATURES:
+
+- **Wave retention period on `seqera_orgs`.** New optional `wave_retention_seconds`: how long Wave keeps the organization's container data, in seconds. The minimum is one day (`86400`), enforced at `terraform validate`. Leaving it unset on a new organization keeps the data indefinitely.
+- **Workload Identity bindings on compute environments and data links.** New optional `workload_identity_binding_id` on `seqera_compute_env` and `seqera_data_link`: for Platform's multi-binding Workload Identity credentials, the id of the binding (`keys.bindings[].id`) the resource acts as. Platform fills it in when the credentials have one binding for the cloud, and requires it when they have more. On `seqera_compute_env`, changing it forces replacement. `seqera_data_link` also reports the binding of each credential in `credentials[].binding_id` and `binding_name`, and the `seqera_data_links` data source can filter on `workload_identity_binding_id`. These credentials are behind a Platform feature flag and cannot be created with this provider yet.
+
 BUG FIXES:
 
 - **Updating a `seqera_orgs` in place no longer replaces the resources that reference its `org_id`.** Every in-place update of an organization, for example a new `description`, planned `org_id`, `member_id` and `member_role` as known after apply. Resources whose `org_id` forces replacement, such as `seqera_custom_role`, `seqera_service_account`, `seqera_org_budget`, the workspace budget and settings resources and the organization and workspace member resources, were then planned for replacement when they took `org_id` from `seqera_orgs`. These attributes never change once the organization exists, so plans now keep their current values.
 - **`seqera_custom_role` no longer plans a change when `permissions` is in a different order.** Platform returns a role's permissions in the order they were granted, with new ones added at the end, so a configuration listing them in any other order, for example alphabetically, planned an in-place update on every plan that never converged. `permissions` is now a set: its order is ignored, and adding or removing a permission still plans a change. Existing state is upgraded automatically on the next plan, without planning a change. Because sets have no order, `permissions` can no longer be indexed (`seqera_custom_role.example.permissions[0]`); use `tolist()` or a `for` expression instead. A permission listed twice is now merged into one instead of failing validation. See [#329](https://github.com/seqeralabs/terraform-provider-seqera/issues/329).
+
+NOTES:
+
+- **Seqera Platform API spec updated to 1.289.0.** Data links can now point at Databricks, through a new `databricks` provider and `provider_settings` with the SQL warehouse to use. Databricks is behind a Platform feature flag and `databricks` is not an accepted `provider_type` yet, so `provider_settings` is not exposed on `seqera_data_link`. Available in the SDK only: the Workload Identity binding query parameters on the data link and platform endpoints, the Intelligent Compute `additionalRegions` of the AWS platform description, and the `TABLE` data link item type. The Workload Identity credential validation response now reports `bindings` instead of `roles`.
 
 # v0.47.0
 

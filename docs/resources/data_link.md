@@ -45,6 +45,7 @@ resource "seqera_data_link" "my_datalink" {
 ### Optional
 
 - `credentials_id` (String)
+- `workload_identity_binding_id` (String) Workload Identity binding of the credentials the data link uses, as in the credentials' `keys.bindings[].id`. Required when the credentials have several bindings of the data link's provider
 
 ### Read-Only
 
@@ -62,6 +63,8 @@ resource "seqera_data_link" "my_datalink" {
 
 Read-Only:
 
+- `binding_id` (String) Id of the Workload Identity binding the credentials reach the data link as, as in the credentials' `keys.bindings[].id`; absent for other credentials
+- `binding_name` (String) Name of that Workload Identity binding
 - `id` (String)
 - `name` (String)
 - `provider_type` (String)

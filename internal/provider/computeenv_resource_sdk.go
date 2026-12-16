@@ -1170,6 +1170,7 @@ func (r *ComputeEnvResourceModel) RefreshFromSharedDescribeComputeEnvResponse(ct
 			} else {
 				r.ComputeEnv.Status = types.StringNull()
 			}
+			r.ComputeEnv.WorkloadIdentityBindingID = types.StringPointerValue(resp.ComputeEnv.WorkloadIdentityBindingID)
 			r.ComputeEnv.WorkspaceID = types.Int64PointerValue(resp.ComputeEnv.WorkspaceID)
 		}
 	}
@@ -5186,6 +5187,12 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 	name17 = r.ComputeEnv.Name.ValueString()
 
 	platform := shared.ComputeEnvComputeConfigPlatform(r.ComputeEnv.Platform.ValueString())
+	workloadIdentityBindingID := new(string)
+	if !r.ComputeEnv.WorkloadIdentityBindingID.IsUnknown() && !r.ComputeEnv.WorkloadIdentityBindingID.IsNull() {
+		*workloadIdentityBindingID = r.ComputeEnv.WorkloadIdentityBindingID.ValueString()
+	} else {
+		workloadIdentityBindingID = nil
+	}
 	computeEnv := shared.ComputeEnvComputeConfigInput{
 		Config:                         config,
 		CredentialsID:                  credentialsID,
@@ -5194,6 +5201,7 @@ func (r *ComputeEnvResourceModel) ToSharedCreateComputeEnvRequest(ctx context.Co
 		Message:                        message,
 		Name:                           name17,
 		Platform:                       platform,
+		WorkloadIdentityBindingID:      workloadIdentityBindingID,
 	}
 	labelIds := make([]int64, 0, len(r.LabelIds))
 	for labelIdsIndex := range r.LabelIds {

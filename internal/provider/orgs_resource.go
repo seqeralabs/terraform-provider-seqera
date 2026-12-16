@@ -5,6 +5,7 @@ package provider
 import (
 	"context"
 	"fmt"
+	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -36,15 +37,16 @@ type OrgsResource struct {
 
 // OrgsResourceModel describes the resource data model.
 type OrgsResourceModel struct {
-	Description types.String `tfsdk:"description"`
-	FullName    types.String `tfsdk:"full_name"`
-	ID          types.Int64  `tfsdk:"id"`
-	Location    types.String `tfsdk:"location"`
-	MemberID    types.Int64  `tfsdk:"member_id"`
-	MemberRole  types.String `tfsdk:"member_role"`
-	Name        types.String `tfsdk:"name"`
-	OrgID       types.Int64  `tfsdk:"org_id"`
-	Website     types.String `tfsdk:"website"`
+	Description          types.String `tfsdk:"description"`
+	FullName             types.String `tfsdk:"full_name"`
+	ID                   types.Int64  `tfsdk:"id"`
+	Location             types.String `tfsdk:"location"`
+	MemberID             types.Int64  `tfsdk:"member_id"`
+	MemberRole           types.String `tfsdk:"member_role"`
+	Name                 types.String `tfsdk:"name"`
+	OrgID                types.Int64  `tfsdk:"org_id"`
+	WaveRetentionSeconds types.Int64  `tfsdk:"wave_retention_seconds"`
+	Website              types.String `tfsdk:"website"`
 }
 
 func (r *OrgsResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -112,6 +114,14 @@ func (r *OrgsResource) Schema(ctx context.Context, req resource.SchemaRequest, r
 					speakeasy_int64planmodifier.SuppressDiff(speakeasy_int64planmodifier.ExplicitSuppress),
 				},
 				Description: `Organization numeric identifier`,
+			},
+			"wave_retention_seconds": schema.Int64Attribute{
+				Computed:    true,
+				Optional:    true,
+				Description: `How long Wave keeps this organization's container data, in seconds, with a minimum of one day. Omit it to keep the data indefinitely.`,
+				Validators: []validator.Int64{
+					int64validator.AtLeast(86400),
+				},
 			},
 			"website": schema.StringAttribute{
 				Computed:    true,

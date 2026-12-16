@@ -15,9 +15,13 @@ type DescribePlatformRequest struct {
 	// When true, narrow the catalog to Scheduler-compatible instance types (AWS only).
 	Sched *bool `queryParam:"style=form,explode=true,name=sched"`
 	// When true, narrow the catalog to NVMe-equipped instance types (AWS only).
-	Nvme          *bool  `queryParam:"style=form,explode=true,name=nvme"`
-	RegionID      string `queryParam:"style=form,explode=false,name=regionId"`
-	CredentialsID string `queryParam:"style=form,explode=false,name=credentialsId"`
+	Nvme *bool `queryParam:"style=form,explode=true,name=nvme"`
+	// For Workload Identity credentials, the id of the binding to describe the platform as (`keys.bindings[].id` of the credentials). Required when the credentials are Workload Identity credentials.
+	WorkloadIdentityBindingID *string `queryParam:"style=form,explode=true,name=workloadIdentityBindingId"`
+	// The compute environment region, to describe `regionId` as one of its Intelligent Compute additional regions: only its VPCs, subnets and security groups are returned. AWS Cloud only.
+	AdditionalRegionOf *string `queryParam:"style=form,explode=true,name=additionalRegionOf"`
+	RegionID           string  `queryParam:"style=form,explode=false,name=regionId"`
+	CredentialsID      string  `queryParam:"style=form,explode=false,name=credentialsId"`
 }
 
 func (d *DescribePlatformRequest) GetPlatformID() string {
@@ -46,6 +50,20 @@ func (d *DescribePlatformRequest) GetNvme() *bool {
 		return nil
 	}
 	return d.Nvme
+}
+
+func (d *DescribePlatformRequest) GetWorkloadIdentityBindingID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.WorkloadIdentityBindingID
+}
+
+func (d *DescribePlatformRequest) GetAdditionalRegionOf() *string {
+	if d == nil {
+		return nil
+	}
+	return d.AdditionalRegionOf
 }
 
 func (d *DescribePlatformRequest) GetRegionID() string {

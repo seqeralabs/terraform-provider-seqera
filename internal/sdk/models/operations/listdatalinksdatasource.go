@@ -10,6 +10,8 @@ import (
 type ListDataLinksDataSourceRequest struct {
 	// Workspace numeric identifier
 	WorkspaceID *int64 `queryParam:"style=form,explode=true,name=workspaceId"`
+	// Keep the data links this Workload Identity binding of `credentialsId` reaches
+	WorkloadIdentityBindingID *string `queryParam:"style=form,explode=true,name=workloadIdentityBindingId"`
 	// Filter results by creation source: `user` for manually created data-links, `cloud` for data-links discovered from credentials
 	CreationSource *string `queryParam:"style=form,explode=true,name=creationSource"`
 }
@@ -19,6 +21,13 @@ func (l *ListDataLinksDataSourceRequest) GetWorkspaceID() *int64 {
 		return nil
 	}
 	return l.WorkspaceID
+}
+
+func (l *ListDataLinksDataSourceRequest) GetWorkloadIdentityBindingID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.WorkloadIdentityBindingID
 }
 
 func (l *ListDataLinksDataSourceRequest) GetCreationSource() *string {

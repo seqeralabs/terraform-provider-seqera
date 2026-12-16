@@ -14,6 +14,8 @@ type DownloadDataLinkRequest struct {
 	FilePath string `pathParam:"style=simple,explode=false,name=filePath"`
 	// Credentials string identifier
 	CredentialsID *string `queryParam:"style=form,explode=true,name=credentialsId"`
+	// Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+	WorkloadIdentityBindingID *string `queryParam:"style=form,explode=true,name=workloadIdentityBindingId"`
 	// Workspace numeric identifier
 	WorkspaceID *int64 `queryParam:"style=form,explode=true,name=workspaceId"`
 }
@@ -37,6 +39,13 @@ func (d *DownloadDataLinkRequest) GetCredentialsID() *string {
 		return nil
 	}
 	return d.CredentialsID
+}
+
+func (d *DownloadDataLinkRequest) GetWorkloadIdentityBindingID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.WorkloadIdentityBindingID
 }
 
 func (d *DownloadDataLinkRequest) GetWorkspaceID() *int64 {

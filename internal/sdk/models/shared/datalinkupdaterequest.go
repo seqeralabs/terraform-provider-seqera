@@ -3,9 +3,12 @@
 package shared
 
 type DataLinkUpdateRequest struct {
-	CredentialsID *string `json:"credentialsId,omitempty"`
-	Description   *string `json:"description,omitempty"`
-	Name          *string `json:"name,omitempty"`
+	CredentialsID    *string                   `json:"credentialsId,omitempty"`
+	Description      *string                   `json:"description,omitempty"`
+	Name             *string                   `json:"name,omitempty"`
+	ProviderSettings *DataLinkProviderSettings `json:"providerSettings,omitempty"`
+	// Workload Identity binding of the credentials the data link uses, as in the credentials' `keys.bindings[].id`. Required when the credentials have several bindings of the data link's provider; replaces the binding once the credentials no longer have it
+	WorkloadIdentityBindingID *string `json:"workloadIdentityBindingId,omitempty"`
 }
 
 func (d *DataLinkUpdateRequest) GetCredentialsID() *string {
@@ -27,4 +30,18 @@ func (d *DataLinkUpdateRequest) GetName() *string {
 		return nil
 	}
 	return d.Name
+}
+
+func (d *DataLinkUpdateRequest) GetProviderSettings() *DataLinkProviderSettings {
+	if d == nil {
+		return nil
+	}
+	return d.ProviderSettings
+}
+
+func (d *DataLinkUpdateRequest) GetWorkloadIdentityBindingID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.WorkloadIdentityBindingID
 }

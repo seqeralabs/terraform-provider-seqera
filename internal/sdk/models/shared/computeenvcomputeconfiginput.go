@@ -110,6 +110,8 @@ type ComputeEnvComputeConfigInput struct {
 	Message                        *string                         `json:"message,omitempty"`
 	Name                           string                          `json:"name"`
 	Platform                       ComputeEnvComputeConfigPlatform `json:"platform"`
+	// For Workload Identity credentials, the id of the binding the compute environment acts as (`keys.bindings[].id` of the credentials). Filled in when the credentials have one binding of the platform's cloud, required when they have more.
+	WorkloadIdentityBindingID *string `json:"workloadIdentityBindingId,omitempty"`
 }
 
 func (c *ComputeEnvComputeConfigInput) GetConfig() ComputeConfigInput {
@@ -229,6 +231,13 @@ func (c *ComputeEnvComputeConfigInput) GetPlatform() ComputeEnvComputeConfigPlat
 	return c.Platform
 }
 
+func (c *ComputeEnvComputeConfigInput) GetWorkloadIdentityBindingID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.WorkloadIdentityBindingID
+}
+
 type ComputeEnvComputeConfigStatus string
 
 const (
@@ -302,7 +311,9 @@ type ComputeEnvComputeConfig struct {
 	Platform                       ComputeEnvComputeConfigPlatform `json:"platform"`
 	Primary                        *bool                           `json:"primary,omitempty"`
 	Status                         *ComputeEnvComputeConfigStatus  `json:"status,omitempty"`
-	WorkspaceID                    *int64                          `json:"workspaceId,omitempty"`
+	// For Workload Identity credentials, the id of the binding the compute environment acts as (`keys.bindings[].id` of the credentials). Filled in when the credentials have one binding of the platform's cloud, required when they have more.
+	WorkloadIdentityBindingID *string `json:"workloadIdentityBindingId,omitempty"`
+	WorkspaceID               *int64  `json:"workspaceId,omitempty"`
 }
 
 func (c ComputeEnvComputeConfig) MarshalJSON() ([]byte, error) {
@@ -487,6 +498,13 @@ func (c *ComputeEnvComputeConfig) GetStatus() *ComputeEnvComputeConfigStatus {
 		return nil
 	}
 	return c.Status
+}
+
+func (c *ComputeEnvComputeConfig) GetWorkloadIdentityBindingID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.WorkloadIdentityBindingID
 }
 
 func (c *ComputeEnvComputeConfig) GetWorkspaceID() *int64 {

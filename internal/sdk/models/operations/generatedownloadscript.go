@@ -20,6 +20,8 @@ type GenerateDownloadScriptRequest struct {
 	WorkspaceID *int64 `queryParam:"style=form,explode=true,name=workspaceId"`
 	// Credentials string identifier
 	CredentialsID *string `queryParam:"style=form,explode=true,name=credentialsId"`
+	// Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+	WorkloadIdentityBindingID *string `queryParam:"style=form,explode=true,name=workloadIdentityBindingId"`
 	// List of paths to directories to download
 	Dirs []Dir `queryParam:"style=form,explode=true,name=dirs"`
 	// List of paths to files to download
@@ -45,6 +47,13 @@ func (g *GenerateDownloadScriptRequest) GetCredentialsID() *string {
 		return nil
 	}
 	return g.CredentialsID
+}
+
+func (g *GenerateDownloadScriptRequest) GetWorkloadIdentityBindingID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.WorkloadIdentityBindingID
 }
 
 func (g *GenerateDownloadScriptRequest) GetDirs() []Dir {

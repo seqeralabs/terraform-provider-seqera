@@ -37,22 +37,23 @@ type DataLinkResource struct {
 
 // DataLinkResourceModel describes the resource data model.
 type DataLinkResourceModel struct {
-	Credentials      []tfTypes.DataLinkCredentials `tfsdk:"credentials"`
-	CredentialsID    types.String                  `tfsdk:"credentials_id"`
-	DataLinkID       types.String                  `tfsdk:"data_link_id"`
-	Description      types.String                  `tfsdk:"description"`
-	Hidden           types.Bool                    `tfsdk:"hidden"`
-	ID               types.String                  `tfsdk:"id"`
-	Message          types.String                  `tfsdk:"message"`
-	Name             types.String                  `tfsdk:"name"`
-	ProviderType     types.String                  `tfsdk:"provider_type"`
-	PublicAccessible types.Bool                    `tfsdk:"public_accessible"`
-	Region           types.String                  `tfsdk:"region"`
-	ResourceRef      types.String                  `tfsdk:"resource_ref"`
-	Status           types.String                  `tfsdk:"status"`
-	Type             types.String                  `tfsdk:"type"`
-	Versioning       types.String                  `tfsdk:"versioning"`
-	WorkspaceID      types.Int64                   `queryParam:"style=form,explode=true,name=workspaceId" tfsdk:"workspace_id"`
+	Credentials               []tfTypes.DataLinkCredentials `tfsdk:"credentials"`
+	CredentialsID             types.String                  `tfsdk:"credentials_id"`
+	DataLinkID                types.String                  `tfsdk:"data_link_id"`
+	Description               types.String                  `tfsdk:"description"`
+	Hidden                    types.Bool                    `tfsdk:"hidden"`
+	ID                        types.String                  `tfsdk:"id"`
+	Message                   types.String                  `tfsdk:"message"`
+	Name                      types.String                  `tfsdk:"name"`
+	ProviderType              types.String                  `tfsdk:"provider_type"`
+	PublicAccessible          types.Bool                    `tfsdk:"public_accessible"`
+	Region                    types.String                  `tfsdk:"region"`
+	ResourceRef               types.String                  `tfsdk:"resource_ref"`
+	Status                    types.String                  `tfsdk:"status"`
+	Type                      types.String                  `tfsdk:"type"`
+	Versioning                types.String                  `tfsdk:"versioning"`
+	WorkloadIdentityBindingID types.String                  `tfsdk:"workload_identity_binding_id"`
+	WorkspaceID               types.Int64                   `queryParam:"style=form,explode=true,name=workspaceId" tfsdk:"workspace_id"`
 }
 
 func (r *DataLinkResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -67,6 +68,14 @@ func (r *DataLinkResource) Schema(ctx context.Context, req resource.SchemaReques
 				Computed: true,
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
+						"binding_id": schema.StringAttribute{
+							Computed:    true,
+							Description: `Id of the Workload Identity binding the credentials reach the data link as, as in the credentials' ` + "`" + `keys.bindings[].id` + "`" + `; absent for other credentials`,
+						},
+						"binding_name": schema.StringAttribute{
+							Computed:    true,
+							Description: `Name of that Workload Identity binding`,
+						},
 						"id": schema.StringAttribute{
 							Computed: true,
 						},
@@ -162,6 +171,10 @@ func (r *DataLinkResource) Schema(ctx context.Context, req resource.SchemaReques
 			"versioning": schema.StringAttribute{
 				Computed:    true,
 				Description: `Versioning status of the underlying bucket (` + "`" + `ENABLED` + "`" + `, ` + "`" + `SUSPENDED` + "`" + ` or ` + "`" + `DISABLED` + "`" + `), as reported by the cloud provider. Versioning is managed on the bucket itself, not through Seqera. Null when the provider does not report it.`,
+			},
+			"workload_identity_binding_id": schema.StringAttribute{
+				Optional:    true,
+				Description: `Workload Identity binding of the credentials the data link uses, as in the credentials' ` + "`" + `keys.bindings[].id` + "`" + `. Required when the credentials have several bindings of the data link's provider`,
 			},
 			"workspace_id": schema.Int64Attribute{
 				Required:    true,

@@ -12,6 +12,8 @@ type CreateDataLinkFolderRequest struct {
 	DataLinkID string `pathParam:"style=simple,explode=false,name=dataLinkId"`
 	// Credentials string identifier
 	CredentialsID *string `queryParam:"style=form,explode=true,name=credentialsId"`
+	// Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+	WorkloadIdentityBindingID *string `queryParam:"style=form,explode=true,name=workloadIdentityBindingId"`
 	// Workspace numeric identifier
 	WorkspaceID                 *int64                             `queryParam:"style=form,explode=true,name=workspaceId"`
 	DataLinkCreateFolderRequest shared.DataLinkCreateFolderRequest `request:"mediaType=application/json"`
@@ -29,6 +31,13 @@ func (c *CreateDataLinkFolderRequest) GetCredentialsID() *string {
 		return nil
 	}
 	return c.CredentialsID
+}
+
+func (c *CreateDataLinkFolderRequest) GetWorkloadIdentityBindingID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.WorkloadIdentityBindingID
 }
 
 func (c *CreateDataLinkFolderRequest) GetWorkspaceID() *int64 {

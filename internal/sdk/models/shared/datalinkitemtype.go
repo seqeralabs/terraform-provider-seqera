@@ -13,6 +13,7 @@ const (
 	DataLinkItemTypeFolder            DataLinkItemType = "FOLDER"
 	DataLinkItemTypeFile              DataLinkItemType = "FILE"
 	DataLinkItemTypeFusionSymlinkFile DataLinkItemType = "FUSION_SYMLINK_FILE"
+	DataLinkItemTypeTable             DataLinkItemType = "TABLE"
 )
 
 func (e DataLinkItemType) ToPointer() *DataLinkItemType {
@@ -25,6 +26,7 @@ func DataLinkItemTypeValues() []DataLinkItemType {
 		DataLinkItemTypeFolder,
 		DataLinkItemTypeFile,
 		DataLinkItemTypeFusionSymlinkFile,
+		DataLinkItemTypeTable,
 	}
 }
 func (e *DataLinkItemType) UnmarshalJSON(data []byte) error {
@@ -38,6 +40,8 @@ func (e *DataLinkItemType) UnmarshalJSON(data []byte) error {
 	case "FILE":
 		fallthrough
 	case "FUSION_SYMLINK_FILE":
+		fallthrough
+	case "TABLE":
 		*e = DataLinkItemType(v)
 		return nil
 	default:

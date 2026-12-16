@@ -288,7 +288,7 @@ Optional:
 
 - `data` (String, Sensitive) Service account JSON key (service-account key mode).
 - `service_account_email` (String) Service account email to impersonate (Workload Identity Federation mode).
-- `token_audience` (String) Optional custom audience for the Workload Identity Federation OIDC token exchange. Defaults to the Workload Identity Provider resource name. Must not be an audience Seqera Platform or its services accept: `platform` (or the installation's configured access-token audience), `sched`, `consumption`, the Platform API URL, or its `/token` endpoint.
+- `token_audience` (String) Optional custom audience for the Workload Identity Federation OIDC token exchange. Defaults to the Workload Identity Provider resource name. Must not be an audience Seqera Platform or its services accept: `platform` (or the installation's configured access-token audience), `sched`, `consumption`, `mcp`, `portal`, the Platform API URL, or its `/token` endpoint.
 - `workload_identity_provider` (String) Full resource name of the Workload Identity Federation OIDC provider.
 
 

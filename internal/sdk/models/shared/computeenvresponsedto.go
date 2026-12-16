@@ -191,10 +191,12 @@ type ComputeEnvResponseDto struct {
 	OrgID    *int64                         `json:"orgId,omitempty"`
 	Platform *ComputeEnvResponseDtoPlatform `json:"platform,omitempty"`
 	// Whether this is the primary compute environment
-	Primary     *bool                           `json:"primary,omitempty"`
-	Resources   *ComputeEnvResponseDtoResources `json:"resources,omitempty"`
-	Status      *ComputeEnvStatus               `json:"status,omitempty"`
-	WorkspaceID *int64                          `json:"workspaceId,omitempty"`
+	Primary   *bool                           `json:"primary,omitempty"`
+	Resources *ComputeEnvResponseDtoResources `json:"resources,omitempty"`
+	Status    *ComputeEnvStatus               `json:"status,omitempty"`
+	// For Workload Identity credentials, the id of the binding the compute environment acts as, one of the credentials' `keys.bindings[].id`. Kept when the binding is removed from the credentials: the compute environment is then invalid.
+	WorkloadIdentityBindingID *string `json:"workloadIdentityBindingId,omitempty"`
+	WorkspaceID               *int64  `json:"workspaceId,omitempty"`
 }
 
 func (c ComputeEnvResponseDto) MarshalJSON() ([]byte, error) {
@@ -465,6 +467,13 @@ func (c *ComputeEnvResponseDto) GetStatus() *ComputeEnvStatus {
 		return nil
 	}
 	return c.Status
+}
+
+func (c *ComputeEnvResponseDto) GetWorkloadIdentityBindingID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.WorkloadIdentityBindingID
 }
 
 func (c *ComputeEnvResponseDto) GetWorkspaceID() *int64 {

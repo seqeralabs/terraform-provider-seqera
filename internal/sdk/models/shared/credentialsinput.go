@@ -257,7 +257,7 @@ func (c *CredentialsInput) GetProviderType() CredentialsProviderType {
 	return c.ProviderType
 }
 
-// CredentialsStatus1 - Validation health for these credentials. AVAILABLE = last probe succeeded (or no probe has been attempted yet). INVALID = the last probe was authoritatively rejected by the provider (see message). PARTIALLY_INVALID = some roles of Workload Identity credentials were rejected, not all (see message and each role). Transient probe failures (network / 5xx) leave this field untouched.
+// CredentialsStatus1 - Validation health for these credentials. AVAILABLE = last probe succeeded (or no probe has been attempted yet). INVALID = the last probe was authoritatively rejected by the provider (see message). PARTIALLY_INVALID = some bindings of Workload Identity credentials were rejected, not all (see message and each binding). Transient probe failures (network / 5xx) leave this field untouched.
 type CredentialsStatus1 string
 
 const (
@@ -329,7 +329,7 @@ type CredentialsOutput struct {
 	// - `azure-cloud`  → `keys.azure_cloud`  (Azure Cloud / SingleVM, Entra service principal)
 	//
 	ProviderType CredentialsProviderType `json:"provider"`
-	// Validation health for these credentials. AVAILABLE = last probe succeeded (or no probe has been attempted yet). INVALID = the last probe was authoritatively rejected by the provider (see message). PARTIALLY_INVALID = some roles of Workload Identity credentials were rejected, not all (see message and each role). Transient probe failures (network / 5xx) leave this field untouched.
+	// Validation health for these credentials. AVAILABLE = last probe succeeded (or no probe has been attempted yet). INVALID = the last probe was authoritatively rejected by the provider (see message). PARTIALLY_INVALID = some bindings of Workload Identity credentials were rejected, not all (see message and each binding). Transient probe failures (network / 5xx) leave this field untouched.
 	Status *CredentialsStatus1 `json:"status,omitempty"`
 }
 

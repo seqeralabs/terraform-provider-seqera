@@ -29,9 +29,10 @@ type DataLinksDataSource struct {
 
 // DataLinksDataSourceModel describes the data model.
 type DataLinksDataSourceModel struct {
-	CreationSource types.String       `queryParam:"style=form,explode=true,name=creationSource" tfsdk:"creation_source"`
-	DataLinks      []tfTypes.DataLink `tfsdk:"data_links"`
-	WorkspaceID    types.Int64        `queryParam:"style=form,explode=true,name=workspaceId" tfsdk:"workspace_id"`
+	CreationSource            types.String       `queryParam:"style=form,explode=true,name=creationSource" tfsdk:"creation_source"`
+	DataLinks                 []tfTypes.DataLink `tfsdk:"data_links"`
+	WorkloadIdentityBindingID types.String       `queryParam:"style=form,explode=true,name=workloadIdentityBindingId" tfsdk:"workload_identity_binding_id"`
+	WorkspaceID               types.Int64        `queryParam:"style=form,explode=true,name=workspaceId" tfsdk:"workspace_id"`
 }
 
 // Metadata returns the data source type name.
@@ -76,6 +77,10 @@ func (r *DataLinksDataSource) Schema(ctx context.Context, req datasource.SchemaR
 					},
 				},
 				Description: `List of data links`,
+			},
+			"workload_identity_binding_id": schema.StringAttribute{
+				Optional:    true,
+				Description: `Keep the data links this Workload Identity binding of ` + "`" + `credentialsId` + "`" + ` reaches`,
 			},
 			"workspace_id": schema.Int64Attribute{
 				Computed:    true,

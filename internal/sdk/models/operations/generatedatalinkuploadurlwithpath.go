@@ -14,6 +14,8 @@ type GenerateDataLinkUploadURLWithPathRequest struct {
 	DirPath string `pathParam:"style=simple,explode=false,name=dirPath"`
 	// Credentials string identifier
 	CredentialsID *string `queryParam:"style=form,explode=true,name=credentialsId"`
+	// Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+	WorkloadIdentityBindingID *string `queryParam:"style=form,explode=true,name=workloadIdentityBindingId"`
 	// Workspace numeric identifier
 	WorkspaceID                    *int64                                `queryParam:"style=form,explode=true,name=workspaceId"`
 	Origin                         *string                               `header:"style=simple,explode=false,name=Origin"`
@@ -39,6 +41,13 @@ func (g *GenerateDataLinkUploadURLWithPathRequest) GetCredentialsID() *string {
 		return nil
 	}
 	return g.CredentialsID
+}
+
+func (g *GenerateDataLinkUploadURLWithPathRequest) GetWorkloadIdentityBindingID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.WorkloadIdentityBindingID
 }
 
 func (g *GenerateDataLinkUploadURLWithPathRequest) GetWorkspaceID() *int64 {

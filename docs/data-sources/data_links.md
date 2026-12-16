@@ -79,6 +79,7 @@ resource "seqera_pipeline" "example" {
 ### Optional
 
 - `creation_source` (String) Filter results by creation source: `user` for manually created data-links, `cloud` for data-links discovered from credentials
+- `workload_identity_binding_id` (String) Keep the data links this Workload Identity binding of `credentialsId` reaches
 - `workspace_id` (Number) Workspace ID used for filtering
 
 ### Read-Only

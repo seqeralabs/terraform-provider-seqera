@@ -5,7 +5,7 @@ info:
     url: https://seqera.io
   description: Seqera Platform services API
   title: Seqera API
-  version: 1.283.0
+  version: 1.289.0
 tags:
   - name: actions
     description: Pipeline actions
@@ -1499,6 +1499,11 @@ paths:
           schema:
             type: integer
             format: int32
+        - name: workloadIdentityBindingId
+          in: query
+          description: Only the compute environments acting as this Workload Identity binding (`keys.bindings[].id` of their credentials)
+          schema:
+            type: string
       responses:
         '200':
           description: OK
@@ -2369,6 +2374,11 @@ paths:
           description: Credentials identifier
           schema:
             type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Keep the data links this Workload Identity binding of `credentialsId` reaches
+          schema:
+            type: string
         - name: search
           in: query
           description: Optional data-link search query. Free text matches the data-link name. Supports the `region`, `provider`, and `resourceRef` keywords, and `containsPath` to return only the most specific data link containing a cloud path (for example, a task work directory).
@@ -2566,6 +2576,11 @@ paths:
           description: Credentials string identifier
           schema:
             type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+          schema:
+            type: string
         - name: includeVersioning
           in: query
           description: When true, enrich the response with the bucket versioning status (extra provider round-trip)
@@ -2668,6 +2683,11 @@ paths:
           description: Credentials string identifier
           schema:
             type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+          schema:
+            type: string
         - name: search
           in: query
           description: Optional prefix search of data-link content.
@@ -2738,6 +2758,11 @@ paths:
           description: Credentials string identifier
           schema:
             type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+          schema:
+            type: string
         - name: search
           in: query
           description: Optional prefix search of data-link content.
@@ -2802,6 +2827,11 @@ paths:
           description: Credentials string identifier
           schema:
             type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+          schema:
+            type: string
         - name: paths
           in: query
           description: List of paths
@@ -2855,6 +2885,11 @@ paths:
         - name: credentialsId
           in: query
           description: Credentials string identifier
+          schema:
+            type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
           schema:
             type: string
       requestBody:
@@ -2911,6 +2946,11 @@ paths:
           description: Credentials string identifier
           schema:
             type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+          schema:
+            type: string
         - name: workspaceId
           in: query
           description: Workspace numeric identifier
@@ -2958,6 +2998,11 @@ paths:
         - name: credentialsId
           in: query
           description: Credentials string identifier
+          schema:
+            type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
           schema:
             type: string
         - name: workspaceId
@@ -3013,6 +3058,11 @@ paths:
         - name: credentialsId
           in: query
           description: Credentials string identifier
+          schema:
+            type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
           schema:
             type: string
         - name: workspaceId
@@ -3079,6 +3129,11 @@ paths:
           description: Credentials string identifier
           schema:
             type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+          schema:
+            type: string
         - name: dirs
           in: query
           description: List of paths to directories to download
@@ -3135,6 +3190,11 @@ paths:
         - name: credentialsId
           in: query
           description: Credentials string identifier
+          schema:
+            type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
           schema:
             type: string
         - name: workspaceId
@@ -3194,6 +3254,11 @@ paths:
         - name: credentialsId
           in: query
           description: Credentials string identifier
+          schema:
+            type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
           schema:
             type: string
         - name: workspaceId
@@ -3258,6 +3323,11 @@ paths:
           description: Credentials string identifier
           schema:
             type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
+          schema:
+            type: string
         - name: workspaceId
           in: query
           description: Workspace numeric identifier
@@ -3320,6 +3390,11 @@ paths:
         - name: credentialsId
           in: query
           description: Credentials string identifier
+          schema:
+            type: string
+        - name: workloadIdentityBindingId
+          in: query
+          description: Workload Identity binding of the credentials to act as, from the data link's `credentials[].bindingId`. Required when several bindings of the credentials reach the data link
           schema:
             type: string
         - name: workspaceId
@@ -9921,6 +9996,16 @@ paths:
           description: When true, narrow the catalog to NVMe-equipped instance types (AWS only).
           schema:
             type: boolean
+        - name: workloadIdentityBindingId
+          in: query
+          description: For Workload Identity credentials, the id of the binding to describe the platform as (`keys.bindings[].id` of the credentials). Required when the credentials are Workload Identity credentials.
+          schema:
+            type: string
+        - name: additionalRegionOf
+          in: query
+          description: 'The compute environment region, to describe `regionId` as one of its Intelligent Compute additional regions: only its VPCs, subnets and security groups are returned. AWS Cloud only.'
+          schema:
+            type: string
         - name: regionId
           in: query
           required: true
@@ -15233,6 +15318,11 @@ components:
     AwsCloudPlatformMetainfo:
       type: object
       properties:
+        additionalRegions:
+          description: Regions that can be Intelligent Compute additional regions of the described region. Not set when describing an additional region.
+          type: array
+          items:
+            type: string
         buckets:
           type: array
           items:
@@ -16355,6 +16445,10 @@ components:
           nullable: true
         status:
           $ref: '#/components/schemas/ComputeEnv.Status'
+        workloadIdentityBindingId:
+          description: "For Workload Identity credentials, the id of the binding the compute environment acts as, one of the credentials' `keys.bindings[].id`. Kept when the binding is removed from the credentials: the compute environment is then invalid."
+          type: string
+          nullable: true
         workspaceId:
           type: integer
           format: int64
@@ -16433,6 +16527,9 @@ components:
             - $ref: '#/components/schemas/ComputeEnv.Status'
           nullable: true
           readOnly: true
+        workloadIdentityBindingId:
+          description: For Workload Identity credentials, the id of the binding the compute environment acts as (`keys.bindings[].id` of the credentials). Filled in when the credentials have one binding of the platform's cloud, required when they have more.
+          type: string
         workspaceId:
           type: integer
           format: int64
@@ -16770,6 +16867,12 @@ components:
           type: string
         organization:
           $ref: '#/components/schemas/Organization'
+        waveRetentionSeconds:
+          description: How long Wave keeps this organization's container data, in seconds, with a minimum of one day. Omit it to keep the data indefinitely.
+          type: integer
+          format: int64
+          minimum: 86400
+          nullable: true
     CreateOrganizationResponse:
       type: object
       properties:
@@ -17006,7 +17109,7 @@ components:
             - s3
           maxLength: 16
         status:
-          description: Validation health for these credentials. AVAILABLE = last probe succeeded (or no probe has been attempted yet). INVALID = the last probe was authoritatively rejected by the provider (see message). PARTIALLY_INVALID = some roles of Workload Identity credentials were rejected, not all (see message and each role). Transient probe failures (network / 5xx) leave this field untouched.
+          description: Validation health for these credentials. AVAILABLE = last probe succeeded (or no probe has been attempted yet). INVALID = the last probe was authoritatively rejected by the provider (see message). PARTIALLY_INVALID = some bindings of Workload Identity credentials were rejected, not all (see message and each binding). Transient probe failures (network / 5xx) leave this field untouched.
           allOf:
             - $ref: '#/components/schemas/Credentials.Status'
           readOnly: true
@@ -17204,15 +17307,29 @@ components:
           type: string
         provider:
           $ref: '#/components/schemas/DataLinkProvider'
+        providerSettings:
+          $ref: '#/components/schemas/DataLinkProviderSettings'
         publicAccessible:
           type: boolean
         resourceRef:
           type: string
         type:
           $ref: '#/components/schemas/DataLinkType'
+        workloadIdentityBindingId:
+          description: Workload Identity binding of the credentials the data link uses, as in the credentials' `keys.bindings[].id`. Required when the credentials have several bindings of the data link's provider
+          type: string
+          nullable: true
     DataLinkCredentials:
       type: object
       properties:
+        bindingId:
+          description: Id of the Workload Identity binding the credentials reach the data link as, as in the credentials' `keys.bindings[].id`; absent for other credentials
+          type: string
+          nullable: true
+        bindingName:
+          description: Name of that Workload Identity binding
+          type: string
+          nullable: true
         id:
           type: string
         name:
@@ -17278,6 +17395,10 @@ components:
           type: string
         provider:
           $ref: '#/components/schemas/DataLinkProvider'
+        providerSettings:
+          allOf:
+            - $ref: '#/components/schemas/DataLinkProviderSettings'
+          nullable: true
         publicAccessible:
           type: boolean
         region:
@@ -17367,6 +17488,11 @@ components:
           type: integer
           format: int64
           nullable: true
+        tableType:
+          description: Whether a TABLE item is a table or a view. Null for other items, and when the provider does not say.
+          allOf:
+            - $ref: '#/components/schemas/DataLinkTableType'
+          nullable: true
         type:
           $ref: '#/components/schemas/DataLinkItemType'
     DataLinkItemDeletionFailure:
@@ -17385,6 +17511,7 @@ components:
         - FOLDER
         - FILE
         - FUSION_SYMLINK_FILE
+        - TABLE
     DataLinkMetadataImage:
       type: object
       properties:
@@ -17431,6 +17558,14 @@ components:
         - azure-cloud
         - seqeracompute
         - s3
+        - databricks
+    DataLinkProviderSettings:
+      type: object
+      properties:
+        databricks:
+          allOf:
+            - $ref: '#/components/schemas/DatabricksDataLinkSettings'
+          nullable: true
     DataLinkResponse:
       type: object
       properties:
@@ -17447,6 +17582,11 @@ components:
       required:
         - path
         - size
+    DataLinkTableType:
+      type: string
+      enum:
+        - TABLE
+        - VIEW
     DataLinkType:
       type: string
       enum:
@@ -17462,6 +17602,12 @@ components:
           type: string
         name:
           type: string
+        providerSettings:
+          $ref: '#/components/schemas/DataLinkProviderSettings'
+        workloadIdentityBindingId:
+          description: Workload Identity binding of the credentials the data link uses, as in the credentials' `keys.bindings[].id`. Required when the credentials have several bindings of the data link's provider; replaces the binding once the credentials no longer have it
+          type: string
+          nullable: true
     DataLinksListResponse:
       type: object
       properties:
@@ -18163,6 +18309,16 @@ components:
         wspId:
           type: integer
           format: int64
+    DatabricksDataLinkSettings:
+      type: object
+      properties:
+        warehouseId:
+          type: string
+          nullable: true
+        warehouseName:
+          type: string
+          nullable: true
+          readOnly: true
     DatasetDto:
       type: object
       properties:
@@ -19578,7 +19734,7 @@ components:
           description: Service account email to impersonate (Workload Identity Federation mode).
           type: string
         tokenAudience:
-          description: "Optional custom audience for the Workload Identity Federation OIDC token exchange. Defaults to the Workload Identity Provider resource name. Must not be an audience Seqera Platform or its services accept: `platform` (or the installation's configured access-token audience), `sched`, `consumption`, the Platform API URL, or its `/token` endpoint."
+          description: "Optional custom audience for the Workload Identity Federation OIDC token exchange. Defaults to the Workload Identity Provider resource name. Must not be an audience Seqera Platform or its services accept: `platform` (or the installation's configured access-token audience), `sched`, `consumption`, `mcp`, `portal`, the Platform API URL, or its `/token` endpoint."
           type: string
         workloadIdentityProvider:
           description: Full resource name of the Workload Identity Federation OIDC provider.
@@ -20581,6 +20737,10 @@ components:
           nullable: true
         workDir:
           type: string
+        workloadIdentityBindingId:
+          description: 'For Workload Identity credentials, the id of the binding the compute environment acts as (`keys.bindings[].id` of the credentials). Kept when the binding is removed from the credentials: the compute environment is then invalid.'
+          type: string
+          nullable: true
         workspaceName:
           type: string
     ListCredentialsResponse:
@@ -21660,6 +21820,11 @@ components:
           deprecated: true
         type:
           $ref: '#/components/schemas/OrgType'
+        waveRetentionSeconds:
+          description: How long Wave keeps this organization's container data, in seconds; null when no retention period is set, which keeps it indefinitely.
+          type: integer
+          format: int64
+          nullable: true
         website:
           type: string
           nullable: true
@@ -21680,6 +21845,9 @@ components:
           type: string
         type:
           $ref: '#/components/schemas/OrgType'
+        waveRetentionSeconds:
+          type: integer
+          format: int64
         website:
           type: string
       required:
@@ -23958,6 +24126,10 @@ components:
           description: Whether launches on this compute environment override the Fusion version provided by the Nextflow launcher container. Can only be enabled when the compute environment runs Wave and Fusion v2. When null the current value is left unchanged.
           type: boolean
           nullable: true
+        workloadIdentityBindingId:
+          description: For Workload Identity credentials, the id of the binding the compute environment acts as (`keys.bindings[].id` of the credentials). Can be changed once the current binding is gone from the credentials, or with new credentials. When null the current value is left unchanged.
+          type: string
+          nullable: true
     UpdateCredentialsRequest:
       type: object
       properties:
@@ -24033,6 +24205,11 @@ components:
         type:
           allOf:
             - $ref: '#/components/schemas/OrgType'
+          nullable: true
+        waveRetentionSeconds:
+          description: How long Wave keeps this organization's container data, in seconds, with a minimum of one day (86400). Unlike the other fields of this request, omitting it leaves the current value unchanged; send 0 to clear the period and keep the data indefinitely.
+          type: integer
+          format: int64
           nullable: true
         website:
           type: string
@@ -24410,18 +24587,18 @@ components:
     ValidateCredentialsResponse:
       type: object
       properties:
+        bindings:
+          description: Outcome of each binding of Workload Identity credentials, in the order the bindings are tried. Null for other credential types.
+          type: array
+          items:
+            $ref: '#/components/schemas/WorkloadIdentityBindingValidation'
+          nullable: true
         message:
           description: Provider-supplied error detail. Null when the credentials are valid.
           type: string
           nullable: true
-        roles:
-          description: Outcome of each role of Workload Identity credentials, in the order the roles are tried. Null for other credential types.
-          type: array
-          items:
-            $ref: '#/components/schemas/WorkloadIdentityRoleValidation'
-          nullable: true
         status:
-          description: Validation health resulting from the probe. AVAILABLE = the probe succeeded; INVALID = the provider authoritatively rejected the credentials; PARTIALLY_INVALID = some roles of Workload Identity credentials are invalid, not all; on a transient failure this carries the unchanged persisted status.
+          description: Validation health resulting from the probe. AVAILABLE = the probe succeeded; INVALID = the provider authoritatively rejected the credentials; PARTIALLY_INVALID = some bindings of Workload Identity credentials are invalid, not all; on a transient failure this carries the unchanged persisted status.
           allOf:
             - $ref: '#/components/schemas/Credentials.Status'
         transientError:
@@ -25634,25 +25811,29 @@ components:
           type: array
           items:
             type: string
-    WorkloadIdentityRole.Status:
+    WorkloadIdentityBinding.Status:
       type: string
       enum:
         - AVAILABLE
         - INVALID
-    WorkloadIdentityRoleValidation:
+    WorkloadIdentityBindingValidation:
       type: object
       properties:
+        id:
+          description: Stable id of the binding, as in the credentials keys. Null when the credentials were not saved yet.
+          type: string
+          nullable: true
         message:
           description: Why the last check failed. Null unless the status is INVALID.
           type: string
           nullable: true
         name:
-          description: Name of the role, unique within the credentials.
+          description: Name of the binding, unique within the credentials.
           type: string
         status:
-          description: Outcome of the last check of the role against its provider. Null until the role is first checked.
+          description: Outcome of the last check of the binding against its provider. Null until the binding is first checked.
           allOf:
-            - $ref: '#/components/schemas/WorkloadIdentityRole.Status'
+            - $ref: '#/components/schemas/WorkloadIdentityBinding.Status'
           nullable: true
     Workspace:
       type: object

@@ -56,6 +56,7 @@ func (r *OrgsResourceModel) RefreshFromSharedOrganizationDbDto(ctx context.Conte
 		}
 		r.Name = types.StringPointerValue(resp.Name)
 		r.OrgID = types.Int64PointerValue(resp.OrgID)
+		r.WaveRetentionSeconds = types.Int64PointerValue(resp.WaveRetentionSeconds)
 		r.Website = types.StringPointerValue(resp.Website)
 	}
 
@@ -119,8 +120,15 @@ func (r *OrgsResourceModel) ToSharedCreateOrganizationRequest(ctx context.Contex
 		return nil, diags
 	}
 
+	waveRetentionSeconds := new(int64)
+	if !r.WaveRetentionSeconds.IsUnknown() && !r.WaveRetentionSeconds.IsNull() {
+		*waveRetentionSeconds = r.WaveRetentionSeconds.ValueInt64()
+	} else {
+		waveRetentionSeconds = nil
+	}
 	out := shared.CreateOrganizationRequest{
-		Organization: organization,
+		Organization:         organization,
+		WaveRetentionSeconds: waveRetentionSeconds,
 	}
 
 	return &out, diags
@@ -191,6 +199,12 @@ func (r *OrgsResourceModel) ToSharedUpdateOrganizationRequest(ctx context.Contex
 	} else {
 		name = nil
 	}
+	waveRetentionSeconds := new(int64)
+	if !r.WaveRetentionSeconds.IsUnknown() && !r.WaveRetentionSeconds.IsNull() {
+		*waveRetentionSeconds = r.WaveRetentionSeconds.ValueInt64()
+	} else {
+		waveRetentionSeconds = nil
+	}
 	website := new(string)
 	if !r.Website.IsUnknown() && !r.Website.IsNull() {
 		*website = r.Website.ValueString()
@@ -198,11 +212,12 @@ func (r *OrgsResourceModel) ToSharedUpdateOrganizationRequest(ctx context.Contex
 		website = nil
 	}
 	out := shared.UpdateOrganizationRequest{
-		Description: description,
-		FullName:    fullName,
-		Location:    location,
-		Name:        name,
-		Website:     website,
+		Description:          description,
+		FullName:             fullName,
+		Location:             location,
+		Name:                 name,
+		WaveRetentionSeconds: waveRetentionSeconds,
+		Website:              website,
 	}
 
 	return &out, diags

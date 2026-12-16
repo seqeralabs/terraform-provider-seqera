@@ -43,6 +43,12 @@ func (r *DataLinksDataSourceModel) ToOperationsListDataLinksDataSourceRequest(ct
 	} else {
 		workspaceID = nil
 	}
+	workloadIdentityBindingID := new(string)
+	if !r.WorkloadIdentityBindingID.IsUnknown() && !r.WorkloadIdentityBindingID.IsNull() {
+		*workloadIdentityBindingID = r.WorkloadIdentityBindingID.ValueString()
+	} else {
+		workloadIdentityBindingID = nil
+	}
 	creationSource := new(string)
 	if !r.CreationSource.IsUnknown() && !r.CreationSource.IsNull() {
 		*creationSource = r.CreationSource.ValueString()
@@ -50,8 +56,9 @@ func (r *DataLinksDataSourceModel) ToOperationsListDataLinksDataSourceRequest(ct
 		creationSource = nil
 	}
 	out := operations.ListDataLinksDataSourceRequest{
-		WorkspaceID:    workspaceID,
-		CreationSource: creationSource,
+		WorkspaceID:               workspaceID,
+		WorkloadIdentityBindingID: workloadIdentityBindingID,
+		CreationSource:            creationSource,
 	}
 
 	return &out, diags
