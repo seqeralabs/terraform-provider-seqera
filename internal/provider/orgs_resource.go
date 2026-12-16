@@ -117,7 +117,7 @@ func (r *OrgsResource) Schema(ctx context.Context, req resource.SchemaRequest, r
 			},
 			"wave_retention_seconds": schema.Int64Attribute{
 				Optional:    true,
-				Description: `How long Wave keeps this organization's container data, in seconds, with a minimum of one day. Omit it to keep the data indefinitely.`,
+				Description: `How long Wave keeps this organization's container data, in seconds, with a minimum of one day (` + "`" + `86400` + "`" + `). Leave it unset to keep the data indefinitely: removing it from the configuration of an existing organization clears the retention period. To keep a retention period managed outside Terraform, for example in the Platform UI, add ` + "`" + `wave_retention_seconds` + "`" + ` to ` + "`" + `lifecycle.ignore_changes` + "`" + `.`,
 				Validators: []validator.Int64{
 					int64validator.AtLeast(86400),
 				},

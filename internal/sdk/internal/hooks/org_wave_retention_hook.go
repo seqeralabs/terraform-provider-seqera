@@ -23,6 +23,13 @@ do not carry a value. The attribute is plain Optional (see overlays/orgs.yaml),
 so a null attribute always means "no retention period" and sending 0 is a no-op
 when none is set. Create is left alone: omitting the field there already keeps
 the data indefinitely, and the Platform rejects 0 on create.
+
+The hook applies to every UpdateOrganization call and assumes every caller
+sends the retention period it wants: a request without one clears it. Today
+seqera_orgs is the only caller, and it always sends its planned value. A new
+resource or data path that calls UpdateOrganization without carrying the
+current retention period would silently clear it, so it must either send the
+current value or be excluded here.
 */
 
 const orgWaveRetentionOperationID = "UpdateOrganization"
