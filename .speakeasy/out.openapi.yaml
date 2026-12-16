@@ -23712,6 +23712,7 @@ components:
           format: int64
           minimum: 86400
           nullable: true
+          x-speakeasy-param-computed: false
     CreateOrganizationResponse:
       type: object
       properties:
@@ -29643,6 +29644,7 @@ components:
           type: integer
           format: int64
           nullable: true
+          x-speakeasy-param-computed: false
         website:
           type: string
           nullable: true
@@ -32224,6 +32226,7 @@ components:
           type: integer
           format: int64
           nullable: true
+          x-speakeasy-param-computed: false
         website:
           type: string
     UpdateParticipantRoleRequest:

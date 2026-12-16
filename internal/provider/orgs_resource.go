@@ -116,7 +116,6 @@ func (r *OrgsResource) Schema(ctx context.Context, req resource.SchemaRequest, r
 				Description: `Organization numeric identifier`,
 			},
 			"wave_retention_seconds": schema.Int64Attribute{
-				Computed:    true,
 				Optional:    true,
 				Description: `How long Wave keeps this organization's container data, in seconds, with a minimum of one day. Omit it to keep the data indefinitely.`,
 				Validators: []validator.Int64{

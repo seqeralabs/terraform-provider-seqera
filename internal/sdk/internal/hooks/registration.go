@@ -52,6 +52,12 @@ func initHooks(h *Hooks) {
 	h.registerBeforeRequestHook(budgetReadHook)
 	h.registerAfterSuccessHook(budgetReadHook)
 
+	// Register organization wave retention hook: a seqera_orgs update without
+	// wave_retention_seconds sends 0, which the Platform reads as "clear the
+	// retention period" (a missing value would leave the current one unchanged)
+	orgWaveRetentionHook := &OrgWaveRetentionHook{}
+	h.registerBeforeRequestHook(orgWaveRetentionHook)
+
 	// exampleHook := &ExampleHook{}
 
 	// h.registerSDKInitHook(exampleHook)
