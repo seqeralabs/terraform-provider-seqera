@@ -2,7 +2,7 @@
 
 FEATURES:
 
-- **Wave retention period on `seqera_orgs`.** New optional `wave_retention_seconds`: how long Wave keeps the organization's container data, in seconds. The minimum is one day (`86400`), enforced at `terraform validate`. Leaving it unset on a new organization keeps the data indefinitely.
+- **Wave retention period on `seqera_orgs`.** New optional `wave_retention_seconds`: how long Wave keeps the organization's container data, in seconds. The minimum is one day (`86400`), enforced at `terraform validate`. Leaving it unset keeps the data indefinitely, and removing it from the configuration of an existing organization clears the retention period. A retention period set outside Terraform, for example in the Platform UI, is cleared on the next apply unless the configuration sets it; to keep managing it outside Terraform, add `lifecycle { ignore_changes = [wave_retention_seconds] }` to the `seqera_orgs` resource.
 - **Workload Identity bindings on compute environments and data links.** New optional `workload_identity_binding_id` on `seqera_compute_env` and `seqera_data_link`: for Platform's multi-binding Workload Identity credentials, the id of the binding (`keys.bindings[].id`) the resource acts as. Platform fills it in when the credentials have one binding for the cloud, and requires it when they have more. On `seqera_compute_env`, changing it forces replacement. `seqera_data_link` also reports the binding of each credential in `credentials[].binding_id` and `binding_name`, and the `seqera_data_links` data source can filter on `workload_identity_binding_id`. These credentials are behind a Platform feature flag and cannot be created with this provider yet.
 
 BUG FIXES:

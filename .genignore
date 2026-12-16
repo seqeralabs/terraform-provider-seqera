@@ -29,6 +29,8 @@ internal/sdk/internal/hooks/lineage_settings_not_configured_hook_test.go
 internal/sdk/internal/hooks/budget_read_hook.go
 internal/sdk/internal/hooks/budget_read_hook_test.go
 internal/sdk/internal/hooks/budget_read_hook_sdk_test.go
+internal/sdk/internal/hooks/org_wave_retention_hook.go
+internal/sdk/internal/hooks/org_wave_retention_hook_test.go
 
 
 # Custom validators
