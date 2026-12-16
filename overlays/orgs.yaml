@@ -79,6 +79,20 @@ actions:
           x-speakeasy-param-readonly: true
           x-speakeasy-param-suppress-computed-diff: true
 
+  # Server-assigned values an organization update never changes. Without the
+  # suppression every in-place update plans them as "known after apply", and
+  # the unknown org_id forces replacement of every resource whose org_id
+  # requires replacement (custom roles, service accounts, budgets, members...).
+  - target: $["components"]["schemas"]["OrganizationDbDto"]["properties"]["orgId"]
+    update:
+      x-speakeasy-param-suppress-computed-diff: true
+  - target: $["components"]["schemas"]["OrganizationDbDto"]["properties"]["memberId"]
+    update:
+      x-speakeasy-param-suppress-computed-diff: true
+  - target: $["components"]["schemas"]["OrganizationDbDto"]["properties"]["memberRole"]
+    update:
+      x-speakeasy-param-suppress-computed-diff: true
+
   # ============================================================================
   # ENTITY OPERATIONS (CRUD)
   # ============================================================================
