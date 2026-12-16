@@ -329,8 +329,8 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 			if failOnFailedDelete && isFailedStatus(status) {
 				return status, fmt.Errorf("compute environment deletion failed, status %s: %s. "+
 					"Fix the cause and destroy again to retry removing its cloud resources, "+
-					"or force-delete it in Seqera Platform, which leaves its cloud resources behind, "+
-					"then remove it from the Terraform state with terraform state rm",
+					"or force-delete it in Seqera Platform, which leaves its cloud resources behind; "+
+					"the next plan then drops it from the Terraform state",
 					status, describeResponse.ComputeEnv.Message)
 			}
 			// Continue polling
