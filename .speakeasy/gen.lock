@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 9eba9f63-fbb7-47c2-b957-92fb58cab346
 management:
-  docChecksum: 22ecc3762c233e98b02828215b9af69f
+  docChecksum: 065adf6ac02e2170d4702831cfc05cac
   docVersion: 1.283.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3

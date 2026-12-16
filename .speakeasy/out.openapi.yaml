@@ -29461,16 +29461,19 @@ components:
           format: int64
           nullable: true
           description: Member ID (can be null for collaborators)
+          x-speakeasy-param-suppress-computed-diff: true
         memberRole:
           allOf:
             - $ref: '#/components/schemas/OrgRole'
           nullable: true
+          x-speakeasy-param-suppress-computed-diff: true
         name:
           type: string
           description: Short name or handle for the organization (used in URLs and paths)
         orgId:
           type: integer
           format: int64
+          x-speakeasy-param-suppress-computed-diff: true
           description: Unique numeric identifier for the organization
         website:
           type: string
