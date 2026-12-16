@@ -34,8 +34,8 @@ For Compute Environment Deletion:
     * The deleted field in the response is true
   - Note: Earlier versions of Seqera have no DELETING status phase - the resource goes
     directly from existing to 404/deleted
-  - A failed deletion leaves the compute environment ERRORED or INVALID, which Platform
-    then only force-deletes: typed resources stop polling there with Platform's message.
+  - A failed deletion leaves the compute environment ERRORED or INVALID, where it stays
+    until deleted again: typed resources stop polling there with Platform's message.
     The generic DeleteComputeEnv keeps polling.
   - Same polling configuration as creation operations
 
@@ -328,8 +328,9 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 			}
 			if failOnFailedDelete && isFailedStatus(status) {
 				return status, fmt.Errorf("compute environment deletion failed, status %s: %s. "+
-					"Seqera Platform can now only force-delete this compute environment, which does not remove the cloud resources it created: "+
-					"force-delete it in Seqera Platform, clean up its cloud resources, then remove it from the Terraform state with terraform state rm",
+					"Fix the cause and destroy again to retry removing its cloud resources, "+
+					"or force-delete it in Seqera Platform, which leaves its cloud resources behind, "+
+					"then remove it from the Terraform state with terraform state rm",
 					status, describeResponse.ComputeEnv.Message)
 			}
 			// Continue polling

@@ -33,7 +33,7 @@ func newStubClient(url string) *sdk.Seqera {
 }
 
 // A typed compute environment whose deletion fails moves to ERRORED or INVALID
-// and stays there: Platform then only force-deletes it. The delete must fail
+// and stays there until deleted again. The delete must fail
 // at once with the Platform's message instead of polling until the timeout.
 func TestTypedCEDeleteFailsWhenDeletionFails(t *testing.T) {
 	t.Parallel()
