@@ -32,46 +32,78 @@ func newStubClient(url string) *sdk.Seqera {
 	return sdk.New(sdk.WithServerURL(url), sdk.WithSecurity(shared.Security{BearerAuth: sdk.Pointer("token")}))
 }
 
-// A typed compute environment whose deletion fails moves to ERRORED or INVALID
-// and stays there until deleted again. The delete must fail
-// at once with the Platform's message instead of polling until the timeout.
+// deleteCE runs one of the SDK's compute environment deletes.
+type deleteCE func(ctx context.Context, c *sdk.Seqera) error
+
+var (
+	deleteAWSBatchCE = func(ctx context.Context, c *sdk.Seqera) error {
+		_, err := c.ComputeEnvs.DeleteAWSBatchCE(ctx, operations.DeleteAWSBatchCERequest{ComputeEnvID: "ce1", WorkspaceID: 1})
+		return err
+	}
+	deleteSlurmCE = func(ctx context.Context, c *sdk.Seqera) error {
+		_, err := c.ComputeEnvs.DeleteSlurmCE(ctx, operations.DeleteSlurmCERequest{ComputeEnvID: "ce1", WorkspaceID: 1})
+		return err
+	}
+	deleteGenericCE = func(ctx context.Context, c *sdk.Seqera) error {
+		ws := int64(1)
+		_, err := c.ComputeEnvs.DeleteComputeEnv(ctx, operations.DeleteComputeEnvRequest{ComputeEnvID: "ce1", WorkspaceID: &ws})
+		return err
+	}
+	deleteAWSComputeEnv = func(ctx context.Context, c *sdk.Seqera) error {
+		_, err := c.ComputeEnvs.DeleteAWSComputeEnv(ctx, operations.DeleteAWSComputeEnvRequest{ComputeEnvID: "ce1", WorkspaceID: 1})
+		return err
+	}
+)
+
+// A compute environment whose deletion fails moves to ERRORED or INVALID and
+// stays there until deleted again. Resources whose Read drops a soft-deleted
+// compute environment must fail at once with Platform's message instead of
+// polling until the timeout.
 func TestTypedCEDeleteFailsWhenDeletionFails(t *testing.T) {
 	t.Parallel()
-	for _, status := range []string{"ERRORED", "INVALID"} {
-		t.Run(status, func(t *testing.T) {
-			t.Parallel()
-			srv := newDeleteStub(status)
-			defer srv.Close()
+	for name, del := range map[string]deleteCE{"DeleteAWSBatchCE": deleteAWSBatchCE, "DeleteSlurmCE": deleteSlurmCE} {
+		for _, status := range []string{"ERRORED", "INVALID"} {
+			t.Run(name+"/"+status, func(t *testing.T) {
+				t.Parallel()
+				srv := newDeleteStub(status)
+				defer srv.Close()
 
-			ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
-			defer cancel()
-			_, err := newStubClient(srv.URL).ComputeEnvs.DeleteAWSBatchCE(ctx, operations.DeleteAWSBatchCERequest{ComputeEnvID: "ce1", WorkspaceID: 1})
+				ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
+				defer cancel()
+				err := del(ctx, newStubClient(srv.URL))
 
-			if err == nil {
-				t.Fatal("expected the delete to fail")
-			}
-			for _, want := range []string{status, disposalFailedMessage, "force"} {
-				if !strings.Contains(err.Error(), want) {
-					t.Errorf("error %q does not contain %q", err, want)
+				if err == nil {
+					t.Fatal("expected the delete to fail")
 				}
-			}
-		})
+				for _, want := range []string{"deletion failed, status " + status, disposalFailedMessage, "force"} {
+					if !strings.Contains(err.Error(), want) {
+						t.Errorf("error %q does not contain %q", err, want)
+					}
+				}
+			})
+		}
 	}
 }
 
-// The generic seqera_compute_env resource keeps its current behaviour: it
-// polls on until the compute environment is gone or the timeout is reached.
-func TestGenericCEDeleteKeepsPollingWhenErrored(t *testing.T) {
+// seqera_compute_env and the deprecated seqera_aws_compute_env only drop a
+// compute environment from state on 404, so the force-delete advice would not
+// hold for them: they keep polling until the compute environment is gone or
+// the timeout is reached.
+func TestCEDeleteKeepsPollingWhenErroredWithoutSoftDeleteRead(t *testing.T) {
 	t.Parallel()
-	srv := newDeleteStub("ERRORED")
-	defer srv.Close()
+	for name, del := range map[string]deleteCE{"DeleteComputeEnv": deleteGenericCE, "DeleteAWSComputeEnv": deleteAWSComputeEnv} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			srv := newDeleteStub("ERRORED")
+			defer srv.Close()
 
-	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
-	defer cancel()
-	ws := int64(1)
-	_, err := newStubClient(srv.URL).ComputeEnvs.DeleteComputeEnv(ctx, operations.DeleteComputeEnvRequest{ComputeEnvID: "ce1", WorkspaceID: &ws})
+			ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+			defer cancel()
+			err := del(ctx, newStubClient(srv.URL))
 
-	if err == nil || strings.Contains(err.Error(), disposalFailedMessage) {
-		t.Fatalf("expected the generic delete to keep polling until the context deadline, got: %v", err)
+			if err == nil || !strings.Contains(err.Error(), "timeout waiting for compute environment (last status: ERRORED)") {
+				t.Fatalf("expected the delete to keep polling until the context deadline, got: %v", err)
+			}
+		})
 	}
 }

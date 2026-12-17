@@ -35,8 +35,8 @@ For Compute Environment Deletion:
   - Note: Earlier versions of Seqera have no DELETING status phase - the resource goes
     directly from existing to 404/deleted
   - A failed deletion leaves the compute environment ERRORED or INVALID, where it stays
-    until deleted again: typed resources stop polling there with Platform's message.
-    The generic DeleteComputeEnv keeps polling.
+    until deleted again: the resources in failFastDeleteOperations stop polling there
+    with Platform's message. The others keep polling until the timeout.
   - Same polling configuration as creation operations
 
 This hook ensures Terraform operations are synchronous, preventing state inconsistencies
@@ -56,9 +56,24 @@ const (
 	ComputeEnvOverallTimeout = 15 * time.Minute
 )
 
-// genericComputeEnvDeleteOperation is the delete of the generic
-// seqera_compute_env resource, which keeps polling through ERRORED and INVALID.
-const genericComputeEnvDeleteOperation = "DeleteComputeEnv"
+// failFastDeleteOperations are the deletes that fail as soon as the compute
+// environment turns ERRORED or INVALID. The error tells the user they can
+// force-delete it in Seqera Platform and the next plan drops it from state, so
+// only resources whose Read removes a soft-deleted (`deleted: true`) compute
+// environment belong here. The generic DeleteComputeEnv (seqera_compute_env) and
+// the deprecated DeleteAWSComputeEnv (seqera_aws_compute_env) only drop on 404,
+// so a force-deleted compute environment would stay in their state: they keep
+// polling until the timeout.
+var failFastDeleteOperations = map[string]bool{
+	"DeleteAWSBatchCE":       true,
+	"DeleteAwsCloudCE":       true,
+	"DeleteAzureBatchCE":     true,
+	"DeleteAzureCloudCE":     true,
+	"DeleteGCPBatchCE":       true,
+	"DeleteGCPCloudCE":       true,
+	"DeleteManagedComputeCE": true,
+	"DeleteSlurmCE":          true,
+}
 
 // ComputeEnvStatusHook polls compute environment status:
 // - For create operations: polls until AVAILABLE
@@ -140,7 +155,7 @@ func (h *ComputeEnvStatusHook) AfterSuccess(hookCtx AfterSuccessContext, res *ht
 		workspaceID,
 		res.Request.Header.Get("Authorization"),
 		isDeleteOperation,
-		opID != genericComputeEnvDeleteOperation,
+		failFastDeleteOperations[opID],
 	)
 	if err != nil {
 		return res, fmt.Errorf("failed to poll compute environment status: %w", err)
