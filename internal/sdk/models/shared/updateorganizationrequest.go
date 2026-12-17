@@ -62,7 +62,7 @@ type UpdateOrganizationRequest struct {
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Paying *bool                          `json:"paying,omitempty"`
 	Type   *UpdateOrganizationRequestType `json:"type,omitempty"`
-	// How long Wave keeps this organization's container data, in seconds, with a minimum of one day (86400). Unlike the other fields of this request, omitting it leaves the current value unchanged; send 0 to clear the period and keep the data indefinitely.
+	// How long Wave keeps this organization's container data, in seconds, with a minimum of one day (`86400`). Leave it unset to keep the data indefinitely: removing it from the configuration of an existing organization clears the retention period. To keep a retention period managed outside Terraform, for example in the Platform UI, add `wave_retention_seconds` to `lifecycle.ignore_changes`.
 	WaveRetentionSeconds *int64  `json:"waveRetentionSeconds,omitempty"`
 	Website              *string `json:"website,omitempty"`
 }

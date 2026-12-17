@@ -463,3 +463,31 @@ actions:
 
   - target: $["components"]["schemas"]["OrganizationDbDto"]["properties"]["type"]
     remove: true
+
+  # ============================================================================
+  # WAVE RETENTION
+  # ============================================================================
+
+  # Omitting waveRetentionSeconds from the configuration means "keep the data
+  # indefinitely". Plain Optional (not Computed) so removing it from the
+  # configuration plans a change to null instead of keeping the prior value.
+  # The Platform update treats a missing value as "unchanged" and 0 as "clear",
+  # so the UpdateOrganization request hook
+  # (internal/sdk/internal/hooks/org_wave_retention_hook.go) sends 0 when the
+  # attribute is null. Create keeps the spec's minimum of 86400 and needs no
+  # translation: omitting the field there already keeps the data indefinitely.
+  # The extension must be on the request schemas AND the response schema, or
+  # the merged attribute stays Computed. The description is set on all three
+  # so the documentation says the same thing whichever one Speakeasy picks.
+  - target: $.components.schemas.CreateOrganizationRequest.properties.waveRetentionSeconds
+    update:
+      x-speakeasy-param-computed: false
+      description: "How long Wave keeps this organization's container data, in seconds, with a minimum of one day (`86400`). Leave it unset to keep the data indefinitely: removing it from the configuration of an existing organization clears the retention period. To keep a retention period managed outside Terraform, for example in the Platform UI, add `wave_retention_seconds` to `lifecycle.ignore_changes`."
+  - target: $.components.schemas.UpdateOrganizationRequest.properties.waveRetentionSeconds
+    update:
+      x-speakeasy-param-computed: false
+      description: "How long Wave keeps this organization's container data, in seconds, with a minimum of one day (`86400`). Leave it unset to keep the data indefinitely: removing it from the configuration of an existing organization clears the retention period. To keep a retention period managed outside Terraform, for example in the Platform UI, add `wave_retention_seconds` to `lifecycle.ignore_changes`."
+  - target: $.components.schemas.OrganizationDbDto.properties.waveRetentionSeconds
+    update:
+      x-speakeasy-param-computed: false
+      description: "How long Wave keeps this organization's container data, in seconds, with a minimum of one day (`86400`). Leave it unset to keep the data indefinitely: removing it from the configuration of an existing organization clears the retention period. To keep a retention period managed outside Terraform, for example in the Platform UI, add `wave_retention_seconds` to `lifecycle.ignore_changes`."

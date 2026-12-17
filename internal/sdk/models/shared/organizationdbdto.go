@@ -67,7 +67,7 @@ type OrganizationDbDto struct {
 	Name *string `json:"name,omitempty"`
 	// Unique numeric identifier for the organization
 	OrgID *int64 `json:"orgId,omitempty"`
-	// How long Wave keeps this organization's container data, in seconds; null when no retention period is set, which keeps it indefinitely.
+	// How long Wave keeps this organization's container data, in seconds, with a minimum of one day (`86400`). Leave it unset to keep the data indefinitely: removing it from the configuration of an existing organization clears the retention period. To keep a retention period managed outside Terraform, for example in the Platform UI, add `wave_retention_seconds` to `lifecycle.ignore_changes`.
 	WaveRetentionSeconds *int64 `json:"waveRetentionSeconds,omitempty"`
 	// Official website URL for the organization
 	Website *string `json:"website,omitempty"`

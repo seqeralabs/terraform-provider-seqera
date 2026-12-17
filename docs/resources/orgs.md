@@ -88,7 +88,7 @@ resource "seqera_orgs" "research" {
 
 - `description` (String) Detailed description of the organization's purpose and activities.
 - `location` (String) Geographic location or address of the organization.
-- `wave_retention_seconds` (Number) How long Wave keeps this organization's container data, in seconds, with a minimum of one day. Omit it to keep the data indefinitely.
+- `wave_retention_seconds` (Number) How long Wave keeps this organization's container data, in seconds, with a minimum of one day (`86400`). Leave it unset to keep the data indefinitely: removing it from the configuration of an existing organization clears the retention period. To keep a retention period managed outside Terraform, for example in the Platform UI, add `wave_retention_seconds` to `lifecycle.ignore_changes`.
 - `website` (String) Official website URL for the organization.
 
 ### Read-Only
