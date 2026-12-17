@@ -57,7 +57,7 @@ type SlurmCEResourceModel struct {
 	ComputeQueue            types.String                `tfsdk:"compute_queue"`
 	CredentialsID           types.String                `tfsdk:"credentials_id"`
 	DateCreated             types.String                `tfsdk:"date_created"`
-	Deleted                 types.Bool                  `tfsdk:"deleted"`
+	Deleted                 types.Bool                  `tfsdk:"-"`
 	Description             types.String                `tfsdk:"description"`
 	Environment             []tfTypes.ConfigEnvVariable `tfsdk:"environment"`
 	HeadJobOptions          types.String                `tfsdk:"head_job_options"`
@@ -114,13 +114,6 @@ func (r *SlurmCEResource) Schema(ctx context.Context, req resource.SchemaRequest
 					speakeasy_stringplanmodifier.SuppressDiff(speakeasy_stringplanmodifier.ExplicitSuppress),
 				},
 				Description: `Timestamp when the compute environment was created`,
-			},
-			"deleted": schema.BoolAttribute{
-				Computed: true,
-				PlanModifiers: []planmodifier.Bool{
-					speakeasy_boolplanmodifier.SuppressDiff(speakeasy_boolplanmodifier.ExplicitSuppress),
-				},
-				Description: `Flag indicating if the compute environment has been deleted`,
 			},
 			"description": schema.StringAttribute{
 				Computed:    true,
@@ -550,6 +543,11 @@ func (r *SlurmCEResource) Read(ctx context.Context, req resource.ReadRequest, re
 	resp.Diagnostics.Append(data.RefreshFromSharedDescribeSlurmCEResponse(ctx, res.DescribeSlurmCEResponse)...)
 
 	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	if !data.Deleted.IsNull() {
+		resp.State.RemoveResource(ctx)
 		return
 	}
 

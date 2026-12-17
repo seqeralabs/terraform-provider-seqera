@@ -34,6 +34,9 @@ For Compute Environment Deletion:
     * The deleted field in the response is true
   - Note: Earlier versions of Seqera have no DELETING status phase - the resource goes
     directly from existing to 404/deleted
+  - A failed deletion leaves the compute environment ERRORED or INVALID, where it stays
+    until deleted again: the resources in failFastDeleteOperations stop polling there
+    with Platform's message. The others keep polling until the timeout.
   - Same polling configuration as creation operations
 
 This hook ensures Terraform operations are synchronous, preventing state inconsistencies
@@ -52,6 +55,25 @@ const (
 	// ComputeEnvOverallTimeout defines maximum total time for polling operations
 	ComputeEnvOverallTimeout = 15 * time.Minute
 )
+
+// failFastDeleteOperations are the deletes that fail as soon as the compute
+// environment turns ERRORED or INVALID. The error tells the user they can
+// force-delete it in Seqera Platform and the next plan drops it from state, so
+// only resources whose Read removes a soft-deleted (`deleted: true`) compute
+// environment belong here. The generic DeleteComputeEnv (seqera_compute_env) and
+// the deprecated DeleteAWSComputeEnv (seqera_aws_compute_env) only drop on 404,
+// so a force-deleted compute environment would stay in their state: they keep
+// polling until the timeout.
+var failFastDeleteOperations = map[string]bool{
+	"DeleteAWSBatchCE":       true,
+	"DeleteAwsCloudCE":       true,
+	"DeleteAzureBatchCE":     true,
+	"DeleteAzureCloudCE":     true,
+	"DeleteGCPBatchCE":       true,
+	"DeleteGCPCloudCE":       true,
+	"DeleteManagedComputeCE": true,
+	"DeleteSlurmCE":          true,
+}
 
 // ComputeEnvStatusHook polls compute environment status:
 // - For create operations: polls until AVAILABLE
@@ -133,6 +155,7 @@ func (h *ComputeEnvStatusHook) AfterSuccess(hookCtx AfterSuccessContext, res *ht
 		workspaceID,
 		res.Request.Header.Get("Authorization"),
 		isDeleteOperation,
+		failFastDeleteOperations[opID],
 	)
 	if err != nil {
 		return res, fmt.Errorf("failed to poll compute environment status: %w", err)
@@ -206,6 +229,7 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 	workspaceID string,
 	authHeader string,
 	isDeleteOperation bool,
+	failOnFailedDelete bool,
 ) (string, error) {
 	if authHeader == "" {
 		return "", fmt.Errorf("authorization header is empty")
@@ -299,6 +323,7 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 		var describeResponse struct {
 			ComputeEnv struct {
 				Status  string `json:"status"`
+				Message string `json:"message"`
 				Deleted bool   `json:"deleted"`
 			} `json:"computeEnv"`
 		}
@@ -316,6 +341,13 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 			if deleted {
 				return "", nil // Successfully deleted
 			}
+			if failOnFailedDelete && isFailedStatus(status) {
+				return status, fmt.Errorf("compute environment deletion failed, status %s: %s. "+
+					"Fix the cause and destroy again to retry removing its cloud resources, "+
+					"or force-delete it in Seqera Platform, which leaves its cloud resources behind; "+
+					"the next plan then drops it from the Terraform state",
+					status, describeResponse.ComputeEnv.Message)
+			}
 			// Continue polling
 		} else {
 			// Handle create operations
@@ -323,7 +355,7 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 				return status, nil
 			}
 			// Check for error states
-			if status == string(shared.ComputeEnvStatusErrored) || status == string(shared.ComputeEnvStatusInvalid) {
+			if isFailedStatus(status) {
 				return status, fmt.Errorf("compute environment entered error state: %s. The errored compute environment must be manually deleted from the Seqera Platform before Terraform can recreate it", status)
 			}
 		}
@@ -335,4 +367,10 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 			return "", fmt.Errorf("timeout waiting for compute environment (last status: %s): %w", lastStatus, ctx.Err())
 		}
 	}
+}
+
+// isFailedStatus tells whether a compute environment is in a failure status it
+// does not leave on its own.
+func isFailedStatus(status string) bool {
+	return status == string(shared.ComputeEnvStatusErrored) || status == string(shared.ComputeEnvStatusInvalid)
 }
