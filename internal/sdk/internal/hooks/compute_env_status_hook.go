@@ -66,6 +66,9 @@ const (
 // the deprecated DeleteAWSComputeEnv (seqera_aws_compute_env) only drop on 404,
 // so a force-deleted compute environment would stay in their state: they keep
 // polling until the timeout.
+//
+// Keep it in step with the soft-delete markers in overlays/compute-env.yaml
+// and with failFastDeletes in compute_env_status_hook_sdk_test.go.
 var failFastDeleteOperations = map[string]bool{
 	"DeleteAWSBatchCE":       true,
 	"DeleteAwsCloudCE":       true,

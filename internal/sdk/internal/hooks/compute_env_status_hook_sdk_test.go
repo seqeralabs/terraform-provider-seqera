@@ -41,15 +41,45 @@ func newStubClient(url string) *sdk.Seqera {
 // deleteCE runs one of the SDK's compute environment deletes.
 type deleteCE func(ctx context.Context, c *sdk.Seqera) error
 
-var (
-	deleteAWSBatchCE = func(ctx context.Context, c *sdk.Seqera) error {
+// failFastDeletes calls every delete in failFastDeleteOperations through the
+// SDK. A renamed operation then fails to compile here, or fails the fail-fast
+// test, instead of silently falling back to the 15-minute timeout.
+var failFastDeletes = map[string]deleteCE{
+	"DeleteAWSBatchCE": func(ctx context.Context, c *sdk.Seqera) error {
 		_, err := c.ComputeEnvs.DeleteAWSBatchCE(ctx, operations.DeleteAWSBatchCERequest{ComputeEnvID: "ce1", WorkspaceID: 1})
 		return err
-	}
-	deleteSlurmCE = func(ctx context.Context, c *sdk.Seqera) error {
+	},
+	"DeleteAwsCloudCE": func(ctx context.Context, c *sdk.Seqera) error {
+		_, err := c.ComputeEnvs.DeleteAwsCloudCE(ctx, operations.DeleteAwsCloudCERequest{ComputeEnvID: "ce1", WorkspaceID: 1})
+		return err
+	},
+	"DeleteAzureBatchCE": func(ctx context.Context, c *sdk.Seqera) error {
+		_, err := c.ComputeEnvs.DeleteAzureBatchCE(ctx, operations.DeleteAzureBatchCERequest{ComputeEnvID: "ce1", WorkspaceID: 1})
+		return err
+	},
+	"DeleteAzureCloudCE": func(ctx context.Context, c *sdk.Seqera) error {
+		_, err := c.ComputeEnvs.DeleteAzureCloudCE(ctx, operations.DeleteAzureCloudCERequest{ComputeEnvID: "ce1", WorkspaceID: 1})
+		return err
+	},
+	"DeleteGCPBatchCE": func(ctx context.Context, c *sdk.Seqera) error {
+		_, err := c.ComputeEnvs.DeleteGCPBatchCE(ctx, operations.DeleteGCPBatchCERequest{ComputeEnvID: "ce1", WorkspaceID: 1})
+		return err
+	},
+	"DeleteGCPCloudCE": func(ctx context.Context, c *sdk.Seqera) error {
+		_, err := c.ComputeEnvs.DeleteGCPCloudCE(ctx, operations.DeleteGCPCloudCERequest{ComputeEnvID: "ce1", WorkspaceID: 1})
+		return err
+	},
+	"DeleteManagedComputeCE": func(ctx context.Context, c *sdk.Seqera) error {
+		_, err := c.ComputeEnvs.DeleteManagedComputeCE(ctx, operations.DeleteManagedComputeCERequest{ComputeEnvID: "ce1", WorkspaceID: 1})
+		return err
+	},
+	"DeleteSlurmCE": func(ctx context.Context, c *sdk.Seqera) error {
 		_, err := c.ComputeEnvs.DeleteSlurmCE(ctx, operations.DeleteSlurmCERequest{ComputeEnvID: "ce1", WorkspaceID: 1})
 		return err
-	}
+	},
+}
+
+var (
 	deleteGenericCE = func(ctx context.Context, c *sdk.Seqera) error {
 		ws := int64(1)
 		_, err := c.ComputeEnvs.DeleteComputeEnv(ctx, operations.DeleteComputeEnvRequest{ComputeEnvID: "ce1", WorkspaceID: &ws})
@@ -67,7 +97,7 @@ var (
 // polling until the timeout.
 func TestTypedCEDeleteFailsWhenDeletionFails(t *testing.T) {
 	t.Parallel()
-	for name, del := range map[string]deleteCE{"DeleteAWSBatchCE": deleteAWSBatchCE, "DeleteSlurmCE": deleteSlurmCE} {
+	for name, del := range failFastDeletes {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			srv := newDeleteStub("ERRORED")
@@ -122,7 +152,7 @@ func TestTypedCEDeleteKeepsPollingWhenInvalid(t *testing.T) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
-	err := deleteAWSBatchCE(ctx, newStubClient(srv.URL))
+	err := failFastDeletes["DeleteAWSBatchCE"](ctx, newStubClient(srv.URL))
 
 	if err == nil || !strings.Contains(err.Error(), "timeout waiting for compute environment (last status: INVALID)") {
 		t.Fatalf("expected the delete to keep polling until the context deadline, got: %v", err)
@@ -137,7 +167,7 @@ func TestTypedCEDeleteFailsWithoutPlatformMessage(t *testing.T) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
 	defer cancel()
-	err := deleteAWSBatchCE(ctx, newStubClient(srv.URL))
+	err := failFastDeletes["DeleteAWSBatchCE"](ctx, newStubClient(srv.URL))
 
 	if err == nil || !strings.Contains(err.Error(), "status ERRORED: Seqera Platform gave no reason.") {
 		t.Fatalf("expected the error to fall back to a placeholder message, got: %v", err)

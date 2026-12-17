@@ -35800,8 +35800,6 @@ components:
           format: date-time
           description: Timestamp when the compute environment was last used
           x-speakeasy-param-readonly: true
-        # Soft-delete: Platform keeps answering 200 with `deleted: true` for a
-        # deleted (e.g. force-deleted) CE, so Read must drop it from state.
         deleted:
           type: boolean
           description: Flag indicating if the compute environment has been deleted
