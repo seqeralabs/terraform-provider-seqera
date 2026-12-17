@@ -34,9 +34,11 @@ For Compute Environment Deletion:
     * The deleted field in the response is true
   - Note: Earlier versions of Seqera have no DELETING status phase - the resource goes
     directly from existing to 404/deleted
-  - A failed deletion leaves the compute environment ERRORED or INVALID, where it stays
-    until deleted again: the resources in failFastDeleteOperations stop polling there
-    with Platform's message. The others keep polling until the timeout.
+  - A failed deletion leaves the compute environment ERRORED, where it stays until
+    deleted again: the resources in failFastDeleteOperations stop polling there with
+    Platform's message. The others keep polling until the timeout. INVALID does not
+    stop polling: a compute environment invalidated while DELETING (for example when
+    its credentials are deleted) is still being disposed of, and ends deleted or ERRORED.
   - Same polling configuration as creation operations
 
 This hook ensures Terraform operations are synchronous, preventing state inconsistencies
@@ -57,13 +59,16 @@ const (
 )
 
 // failFastDeleteOperations are the deletes that fail as soon as the compute
-// environment turns ERRORED or INVALID. The error tells the user they can
+// environment turns ERRORED. The error tells the user they can
 // force-delete it in Seqera Platform and the next plan drops it from state, so
 // only resources whose Read removes a soft-deleted (`deleted: true`) compute
 // environment belong here. The generic DeleteComputeEnv (seqera_compute_env) and
 // the deprecated DeleteAWSComputeEnv (seqera_aws_compute_env) only drop on 404,
 // so a force-deleted compute environment would stay in their state: they keep
 // polling until the timeout.
+//
+// Keep it in step with the soft-delete markers in overlays/compute-env.yaml
+// and with failFastDeletes in compute_env_status_hook_sdk_test.go.
 var failFastDeleteOperations = map[string]bool{
 	"DeleteAWSBatchCE":       true,
 	"DeleteAwsCloudCE":       true,
@@ -341,12 +346,12 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 			if deleted {
 				return "", nil // Successfully deleted
 			}
-			if failOnFailedDelete && isFailedStatus(status) {
+			if failOnFailedDelete && status == string(shared.ComputeEnvStatusErrored) {
 				return status, fmt.Errorf("compute environment deletion failed, status %s: %s. "+
 					"Fix the cause and destroy again to retry removing its cloud resources, "+
 					"or force-delete it in Seqera Platform, which leaves its cloud resources behind; "+
 					"the next plan then drops it from the Terraform state",
-					status, describeResponse.ComputeEnv.Message)
+					status, platformMessage(describeResponse.ComputeEnv.Message))
 			}
 			// Continue polling
 		} else {
@@ -367,6 +372,15 @@ func (h *ComputeEnvStatusHook) pollComputeEnvStatus(
 			return "", fmt.Errorf("timeout waiting for compute environment (last status: %s): %w", lastStatus, ctx.Err())
 		}
 	}
+}
+
+// platformMessage returns Platform's status message, or a placeholder when it
+// sent none, so the error never ends in a bare "status ERRORED: ".
+func platformMessage(message string) string {
+	if strings.TrimSpace(message) == "" {
+		return "Seqera Platform gave no reason"
+	}
+	return message
 }
 
 // isFailedStatus tells whether a compute environment is in a failure status it

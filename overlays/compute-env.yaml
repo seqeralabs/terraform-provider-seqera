@@ -187,6 +187,9 @@ actions:
   - target: $.components.schemas.ManagedComputeCE_ComputeConfig.properties.deleted
     update:
       x-speakeasy-soft-delete-property: true
+  - target: $.components.schemas.SlurmCE_ComputeConfig.properties.deleted
+    update:
+      x-speakeasy-soft-delete-property: true
   - target: $.components.schemas.ComputeEnv_ComputeConfig_.properties.status
     update:
       x-speakeasy-param-readonly: true
