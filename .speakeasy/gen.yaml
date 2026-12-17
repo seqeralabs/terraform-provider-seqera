@@ -34,7 +34,7 @@ generation:
     generateNewTests: false
     skipResponseBodyAssertions: false
 terraform:
-  version: 0.47.0
+  version: 0.48.0
   additionalActions: []
   additionalDataSources:
     - datasource: custom_role_data.NewDataSource
