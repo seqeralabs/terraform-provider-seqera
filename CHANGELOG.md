@@ -1,3 +1,9 @@
+# Unreleased
+
+BUG FIXES:
+
+- **Destroying a per-platform compute environment no longer fails when it turns `INVALID` during the deletion.** Since v0.48.0, the destroy of `seqera_aws_batch_ce`, `seqera_aws_cloud_ce`, `seqera_azure_batch_ce`, `seqera_azure_cloud_ce`, `seqera_gcp_batch_ce`, `seqera_gcp_cloud_ce`, `seqera_slurm_ce` and `seqera_managed_compute_ce` failed as soon as the compute environment was `ERRORED` or `INVALID`. Seqera Platform can mark a compute environment `INVALID` while it is still deleting it, for example when its credentials are deleted at the same time. The destroy now keeps waiting in that case and fails only on `ERRORED`, where a failed deletion ends. When Seqera Platform gives no reason for the failure, the error now says so instead of ending with an empty message.
+
 # v0.48.0
 
 FEATURES:

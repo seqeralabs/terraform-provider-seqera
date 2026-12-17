@@ -16,15 +16,21 @@ import (
 const disposalFailedMessage = "Failed to dispose compute environment resources. Access denied"
 
 // newDeleteStub answers the DELETE with 204 and every describe with the given
-// compute environment status and message.
+// compute environment status and disposalFailedMessage.
 func newDeleteStub(status string) *httptest.Server {
+	return newDeleteStubWithMessage(status, disposalFailedMessage)
+}
+
+// newDeleteStubWithMessage answers the DELETE with 204 and every describe with
+// the given compute environment status and message.
+func newDeleteStubWithMessage(status, message string) *httptest.Server {
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodDelete {
 			w.WriteHeader(http.StatusNoContent)
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"computeEnv":{"id":"ce1","status":"` + status + `","message":"` + disposalFailedMessage + `"}}`))
+		_, _ = w.Write([]byte(`{"computeEnv":{"id":"ce1","status":"` + status + `","message":"` + message + `"}}`))
 	}))
 }
 
@@ -55,33 +61,31 @@ var (
 	}
 )
 
-// A compute environment whose deletion fails moves to ERRORED or INVALID and
-// stays there until deleted again. Resources whose Read drops a soft-deleted
+// A compute environment whose deletion fails moves to ERRORED and stays there
+// until deleted again. Resources whose Read drops a soft-deleted
 // compute environment must fail at once with Platform's message instead of
 // polling until the timeout.
 func TestTypedCEDeleteFailsWhenDeletionFails(t *testing.T) {
 	t.Parallel()
 	for name, del := range map[string]deleteCE{"DeleteAWSBatchCE": deleteAWSBatchCE, "DeleteSlurmCE": deleteSlurmCE} {
-		for _, status := range []string{"ERRORED", "INVALID"} {
-			t.Run(name+"/"+status, func(t *testing.T) {
-				t.Parallel()
-				srv := newDeleteStub(status)
-				defer srv.Close()
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			srv := newDeleteStub("ERRORED")
+			defer srv.Close()
 
-				ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
-				defer cancel()
-				err := del(ctx, newStubClient(srv.URL))
+			ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
+			defer cancel()
+			err := del(ctx, newStubClient(srv.URL))
 
-				if err == nil {
-					t.Fatal("expected the delete to fail")
+			if err == nil {
+				t.Fatal("expected the delete to fail")
+			}
+			for _, want := range []string{"deletion failed, status ERRORED", disposalFailedMessage, "force"} {
+				if !strings.Contains(err.Error(), want) {
+					t.Errorf("error %q does not contain %q", err, want)
 				}
-				for _, want := range []string{"deletion failed, status " + status, disposalFailedMessage, "force"} {
-					if !strings.Contains(err.Error(), want) {
-						t.Errorf("error %q does not contain %q", err, want)
-					}
-				}
-			})
-		}
+			}
+		})
 	}
 }
 
@@ -105,5 +109,37 @@ func TestCEDeleteKeepsPollingWhenErroredWithoutSoftDeleteRead(t *testing.T) {
 				t.Fatalf("expected the delete to keep polling until the context deadline, got: %v", err)
 			}
 		})
+	}
+}
+
+// A compute environment invalidated while DELETING, for example because its
+// credentials were deleted, is still being disposed of: the delete keeps
+// polling instead of failing.
+func TestTypedCEDeleteKeepsPollingWhenInvalid(t *testing.T) {
+	t.Parallel()
+	srv := newDeleteStub("INVALID")
+	defer srv.Close()
+
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	err := deleteAWSBatchCE(ctx, newStubClient(srv.URL))
+
+	if err == nil || !strings.Contains(err.Error(), "timeout waiting for compute environment (last status: INVALID)") {
+		t.Fatalf("expected the delete to keep polling until the context deadline, got: %v", err)
+	}
+}
+
+// Without a message from Platform the error still says why it stopped.
+func TestTypedCEDeleteFailsWithoutPlatformMessage(t *testing.T) {
+	t.Parallel()
+	srv := newDeleteStubWithMessage("ERRORED", "")
+	defer srv.Close()
+
+	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
+	defer cancel()
+	err := deleteAWSBatchCE(ctx, newStubClient(srv.URL))
+
+	if err == nil || !strings.Contains(err.Error(), "status ERRORED: Seqera Platform gave no reason.") {
+		t.Fatalf("expected the error to fall back to a placeholder message, got: %v", err)
 	}
 }
