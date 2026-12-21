@@ -2,7 +2,7 @@
 
 package sdk
 
-// Generated from OpenAPI doc version 1.289.0 and generator version 2.973.3
+// Generated from OpenAPI doc version 1.289.0 and generator version 2.973.8
 
 import (
 	"context"
@@ -185,9 +185,9 @@ func New(opts ...SDKOption) *Seqera {
 	sdk := &Seqera{
 		SDKVersion: "0.48.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 0.48.0 2.973.3 1.289.0 github.com/seqeralabs/terraform-provider-seqera/internal/sdk",
+			UserAgent:         "speakeasy-sdk/terraform 0.48.0 2.973.8 1.289.0 github.com/seqeralabs/terraform-provider-seqera/internal/sdk",
 			SDKVersion:        "0.48.0",
-			GenVersion:        "2.973.3",
+			GenVersion:        "2.973.8",
 			OpenAPIDocVersion: "1.289.0",
 			ServerList:        ServerList,
 		},
